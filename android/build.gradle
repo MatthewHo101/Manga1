@@ -1,0 +1,39 @@
+buildscript {
+    ext.kotlin_version = '1.6.10'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    // Older Flutter plugins declare their own, incompatible build tool versions.
+    buildscript.configurations.configureEach {
+        resolutionStrategy.force "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version",
+                'com.android.tools.build:gradle:7.4.2'
+    }
+    plugins.withId('com.android.library') {
+        androidComponents.finalizeDsl { it.compileSdk = 34 }
+    }
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
