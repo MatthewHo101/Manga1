@@ -969,7 +969,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
       },
       child: SafeArea(
         top: _ScreenHelper.safeAreaTop,
-        bottom: false,
+        bottom: _setting.pageSizePercent != 0,
         child: Scaffold(
           backgroundColor: Colors.black,
           extendBodyBehindAppBar: true,
@@ -1083,6 +1083,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                 Positioned.fill(
                   child: MangaGalleryView(
                     key: _mangaGalleryViewKey,
+                    pageSizePercent: _setting.pageSizePercent,
                     imageCount: _data!.pageCount,
                     imageUrlFutures: _urlFutures!,
                     imageFileFutures: _fileFutures!,

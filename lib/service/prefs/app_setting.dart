@@ -27,6 +27,7 @@ class AppSettingPrefs {
   // view setting
   // ============
 
+  static const _pageSizeKey = IntKey('AppSettingPrefs_pageSizePercent');
   static const _viewDirectionKey = IntKey('AppSettingPrefs_viewDirection');
   static const _showPageHintKey = BoolKey('AppSettingPrefs_showPageHint');
   static const _showClockKey = BoolKey('AppSettingPrefs_showClock');
@@ -41,6 +42,7 @@ class AppSettingPrefs {
   static const _keepAppBarWhenReplaceKey = BoolKey('AppSettingPrefs_keepAppBarWhenReplace');
 
   static List<TypedKey> get viewSettingKeys => [
+        _pageSizeKey,
         _viewDirectionKey,
         _showPageHintKey,
         _showClockKey,
@@ -58,7 +60,9 @@ class AppSettingPrefs {
   static Future<ViewSetting> _loadViewSetting() async {
     final prefs = await PrefsManager.instance.loadPrefs();
     var def = ViewSetting.defaultSetting;
+    final size = prefs.safeGet<int>(_pageSizeKey);
     return ViewSetting(
+      pageSizePercent: ViewSetting.pageSizeChoices.contains(size) ? size! : def.pageSizePercent,
       viewDirection: ViewDirectionExtension.fromInt(prefs.safeGet<int>(_viewDirectionKey) ?? def.viewDirection.toInt()),
       showPageHint: prefs.safeGet<bool>(_showPageHintKey) ?? def.showPageHint,
       showClock: prefs.safeGet<bool>(_showClockKey) ?? def.showClock,
@@ -77,6 +81,7 @@ class AppSettingPrefs {
   static Future<void> saveViewSetting() async {
     final prefs = await PrefsManager.instance.loadPrefs();
     var setting = AppSetting.instance.view;
+    await prefs.safeSet<int>(_pageSizeKey, setting.pageSizePercent);
     await prefs.safeSet<int>(_viewDirectionKey, setting.viewDirection.toInt());
     await prefs.safeSet<bool>(_showPageHintKey, setting.showPageHint);
     await prefs.safeSet<bool>(_showClockKey, setting.showClock);

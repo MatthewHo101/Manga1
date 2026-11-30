@@ -72,6 +72,7 @@ class AppSetting {
 
 class ViewSetting {
   const ViewSetting({
+    this.pageSizePercent = 0,
     required this.viewDirection,
     required this.pageNoPosition,
     required this.showPageHint,
@@ -85,6 +86,10 @@ class ViewSetting {
     required this.hideAppBarWhenEnter,
     required this.keepAppBarWhenReplace,
   });
+
+  // Zero preserves the original sizing, including fit-to-width in continuous mode.
+  static const pageSizeChoices = [0, 50, 60, 70, 80, 85, 90, 95, 100];
+  final int pageSizePercent;
 
   final ViewDirection viewDirection; // 阅读方向
   final bool showPageHint; // 显示阅读页面提示
@@ -115,6 +120,7 @@ class ViewSetting {
   );
 
   ViewSetting copyWith({
+    int? pageSizePercent,
     ViewDirection? viewDirection,
     bool? showPageHint,
     bool? showClock,
@@ -129,6 +135,7 @@ class ViewSetting {
     bool? keepAppBarWhenReplace,
   }) {
     return ViewSetting(
+      pageSizePercent: pageSizePercent ?? this.pageSizePercent,
       viewDirection: viewDirection ?? this.viewDirection,
       showPageHint: showPageHint ?? this.showPageHint,
       showClock: showClock ?? this.showClock,

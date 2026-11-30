@@ -14,6 +14,7 @@ import 'package:photo_view/photo_view.dart';
 class MangaGalleryView extends StatefulWidget {
   const MangaGalleryView({
     Key? key,
+    required this.pageSizePercent,
     required this.imageCount,
     required this.imageUrlFutures,
     required this.imageFileFutures,
@@ -34,6 +35,7 @@ class MangaGalleryView extends StatefulWidget {
     required this.lastPageBuilder,
   }) : super(key: key);
 
+  final int pageSizePercent;
   final int imageCount;
   final List<Future<String?>> imageUrlFutures;
   final List<Future<File?>> imageFileFutures;
@@ -59,14 +61,24 @@ class MangaGalleryView extends StatefulWidget {
 
 class MangaGalleryViewState extends State<MangaGalleryView> {
   final _cache = DefaultCacheManager();
-  final _horizontalGalleryKey = GlobalKey<HorizontalGalleryViewState>();
-  final _verticalGalleryKey = GlobalKey<VerticalGalleryViewState>();
+  var _horizontalGalleryKey = GlobalKey<HorizontalGalleryViewState>();
+  var _verticalGalleryKey = GlobalKey<VerticalGalleryViewState>();
 
   // current page index, include extra pages, start from 0.
   late var _currentPageIndex = widget.initialImageIndex + 1;
 
   // current image index, exclude extra pages, start from 0.
   int get _currentImageIndex => (_currentPageIndex - 1).clamp(0, widget.imageCount - 1);
+
+  @override
+  void didUpdateWidget(MangaGalleryView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.pageSizePercent != widget.pageSizePercent) {
+      // Reset cached PhotoView zoom while reopening the currently visible page.
+      _horizontalGalleryKey = GlobalKey<HorizontalGalleryViewState>();
+      _verticalGalleryKey = GlobalKey<VerticalGalleryViewState>();
+    }
+  }
 
   Offset? _pointerDownPosition;
 
@@ -203,12 +215,18 @@ class MangaGalleryViewState extends State<MangaGalleryView> {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, bounds) => _buildGallery(context, bounds.biggest));
+  }
+
+  Widget _buildGallery(BuildContext context, Size viewport) {
+    final custom = widget.pageSizePercent != 0;
+    final scale = custom ? PhotoViewComputedScale.contained * (widget.pageSizePercent / 100) : PhotoViewComputedScale.contained;
     if (!widget.verticalScroll) {
       return HorizontalGalleryView(
         key: _horizontalGalleryKey,
         imageCount: widget.imageCount,
         preloadPagesCount: widget.preloadPagesCount,
-        initialPage: widget.initialImageIndex + 1 /* include extra pages, start from 0 */,
+        initialPage: _currentPageIndex /* include extra pages, start from 0 */,
         viewportFraction: widget.horizontalViewportFraction,
         reverse: widget.horizontalReverseScroll,
         onPageChanged: (pageIndex) {
@@ -223,7 +241,8 @@ class MangaGalleryViewState extends State<MangaGalleryView> {
         // 漫画页
         // ****************************************************************
         imagePageBuilder: (c, imageIndex) => ExtendedPhotoGalleryPageOptions(
-          initialScale: PhotoViewComputedScale.contained,
+          customSize: custom ? viewport : null,
+          initialScale: scale,
           minScale: PhotoViewComputedScale.contained / 2,
           maxScale: 1.5,
           backgroundDecoration: BoxDecoration(color: Colors.black),
@@ -286,7 +305,7 @@ class MangaGalleryViewState extends State<MangaGalleryView> {
       key: _verticalGalleryKey,
       imageCount: widget.imageCount,
       preloadPagesCount: widget.preloadPagesCount,
-      initialPage: widget.initialImageIndex + 1 /* include extra pages, start from 0 */,
+      initialPage: _currentPageIndex /* include extra pages, start from 0 */,
       viewportPageSpace: widget.verticalViewportPageSpace,
       onPageChanged: (pageIndex) {
         _currentPageIndex = pageIndex; // include extra pages, start from 0
@@ -300,7 +319,8 @@ class MangaGalleryViewState extends State<MangaGalleryView> {
       // 漫画页
       // ****************************************************************
       imagePageBuilder: (c, imageIndex) => ExtendedPhotoGalleryPageOptions(
-        initialScale: PhotoViewComputedScale.contained,
+        customSize: custom ? viewport : null,
+        initialScale: scale,
         minScale: PhotoViewComputedScale.contained / 2,
         maxScale: 1.5,
         backgroundDecoration: BoxDecoration(color: Colors.black),

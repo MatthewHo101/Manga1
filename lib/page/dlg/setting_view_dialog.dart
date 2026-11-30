@@ -36,6 +36,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
     super.dispose();
   }
 
+  late var _pageSizePercent = widget.setting.pageSizePercent;
   late var _viewDirection = widget.setting.viewDirection;
   late var _showPageHint = widget.setting.showPageHint;
   late var _showClock = widget.setting.showClock;
@@ -50,6 +51,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
   late var _keepAppBarWhenReplace = widget.setting.keepAppBarWhenReplace;
 
   ViewSetting get _newestSetting => ViewSetting(
+        pageSizePercent: _pageSizePercent,
         viewDirection: _viewDirection,
         showPageHint: _showPageHint,
         showClock: _showClock,
@@ -66,6 +68,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
 
   void _setToDefault() {
     var setting = ViewSetting.defaultSetting;
+    _pageSizePercent = setting.pageSizePercent;
     _viewDirection = setting.viewDirection;
     _showPageHint = setting.showPageHint;
     _showClock = setting.showClock;
@@ -86,6 +89,16 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
   Widget build(BuildContext context) {
     return SettingDialogView(
       children: [
+        SettingComboBoxView<int>(
+          title: '預設圖片大小',
+          value: _pageSizePercent,
+          values: ViewSetting.pageSizeChoices,
+          textBuilder: (size) => size == 0 ? '自動（原有大小）' : (size == 100 ? '符合整頁（100%）' : '整頁的 $size%'),
+          onChanged: (size) {
+            setState(() => _pageSizePercent = size);
+            widget.onSettingChanged(_newestSetting);
+          },
+        ),
         SettingComboBoxView<ViewDirection>(
           title: '閱讀方向',
           value: _viewDirection,
