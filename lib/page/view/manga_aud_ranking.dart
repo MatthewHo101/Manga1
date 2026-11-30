@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:manhuagui_flutter/model/common.dart';
@@ -127,11 +128,11 @@ class _MangaAudRankingViewState extends State<MangaAudRankingView> with SingleTi
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('漫画受众排行榜'),
+        title: Text('漫畫受眾排行榜'),
         children: [
           IconTextDialogOption(
             icon: Icon(Icons.whatshot),
-            text: Text('查看完整的排行榜'),
+            text: Text('檢視完整的排行榜'),
             onPressed: () {
               Navigator.of(c).pop();
               widget.onFullPressed?.call(type);
@@ -139,7 +140,7 @@ class _MangaAudRankingViewState extends State<MangaAudRankingView> with SingleTi
           ),
           IconTextDialogOption(
             icon: Icon(Icons.settings),
-            text: Text('受众排行榜显示设置'),
+            text: Text('受眾排行榜顯示設定'),
             onPressed: () {
               Navigator.of(c).pop();
               showUiSettingDialog(context: context);
@@ -290,9 +291,9 @@ class _MangaAudRankingViewState extends State<MangaAudRankingView> with SingleTi
           ? null // 全部漫画则显示提示
           : () => showYesNoAlertDialog(
                 context: context,
-                title: Text('漫画排行榜提示'),
-                content: Text('提示：漫画柜中少年漫画排行榜与全部漫画排行榜基本一致，主页不单独显示少年漫画。'),
-                yesText: Text('确定'),
+                title: Text('漫畫排行榜提示'),
+                content: Text('提示：漫畫櫃中少年漫畫排行榜與全部漫畫排行榜基本一致，主頁不單獨顯示少年漫畫。'),
+                yesText: Text('確定'),
                 noText: null,
               ),
       onMorePressed: widget.onMorePressed,
@@ -310,8 +311,8 @@ class _MangaAudRankingViewState extends State<MangaAudRankingView> with SingleTi
               tabs: [
                 for (var t in [
                   Tuple2(Icons.whatshot, '全部/少年'),
-                  Tuple2(Icons.wc, '青年漫画'),
-                  Tuple2(Icons.female, '少女漫画'),
+                  Tuple2(Icons.wc, '青年漫畫'),
+                  Tuple2(Icons.female, '少女漫畫'),
                 ])
                   Tab(
                     height: 40,
@@ -383,7 +384,7 @@ class _MangaAudRankingViewState extends State<MangaAudRankingView> with SingleTi
                           progressSize: 42,
                           iconSize: 42,
                           textStyle: Theme.of(context).textTheme.subtitle1!.copyWith(color: Colors.grey[600]),
-                        ).copyWithChinese(),
+                        ).copyWithTraditionalChinese(),
                         childBuilder: (_) => Column(
                           children: [
                             SizedBox(height: 3),
@@ -406,7 +407,7 @@ class _MangaAudRankingViewState extends State<MangaAudRankingView> with SingleTi
               child: Container(
                 height: 36,
                 child: OutlinedButton(
-                  child: Text('查看完整排行榜'),
+                  child: Text('檢視完整排行榜'),
                   onPressed: () => widget.onFullPressed?.call(_indexToType(_currentPageIndex)),
                   onLongPress: () => _showFullButtonPopupMenu(_indexToType(_currentPageIndex)),
                 ),

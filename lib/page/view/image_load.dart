@@ -109,7 +109,7 @@ class ImageLoadFailedView extends StatelessWidget {
             child: Text(
               errorFormatter?.call(error) ??
                   (error == null //
-                      ? '未知错误'
+                      ? '未知錯誤'
                       : wrapError(error, StackTrace.empty).text),
               style: TextStyle(color: Colors.grey),
               textAlign: TextAlign.center,

@@ -59,7 +59,7 @@ class CategoryGridView extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(top: 3, bottom: 4),
                 child: Text(
-                  category.title == '全部' ? '全部漫画' : category.title,
+                  category.title == '全部' ? '全部漫畫' : category.title,
                   style: Theme.of(context).textTheme.bodyText1,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

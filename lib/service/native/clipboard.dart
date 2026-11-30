@@ -10,7 +10,7 @@ Future<void> copyText(
     await Clipboard.setData(data);
     if (showToast) {
       await Fluttertoast.cancel();
-      Fluttertoast.showToast(msg: '"$text" 已经复制到剪贴板');
+      Fluttertoast.showToast(msg: '"$text" 已經複製到剪貼簿');
     }
   } catch (_) {}
 }

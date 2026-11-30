@@ -37,12 +37,12 @@ class _SepShelfPageState extends State<SepShelfPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('我的书架'),
+        title: Text('我的書架'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: true),
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

@@ -235,7 +235,7 @@ class DownloadMangaQueueTask extends QueueTask<void> {
     } catch (e, s) {
       // 唯一可能的原因，在 PublicStorageDirectory 中创建文件时出错
       globalLogger.e('DownloadMangaQueueTask_createNomediaFile', e, s);
-      Fluttertoast.showToast(msg: '无法执行下载操作：$e');
+      Fluttertoast.showToast(msg: '無法執行下載操作：$e');
       return false;
     }
     var oldManga = await DownloadDao.getManga(mid: mangaId);
@@ -255,16 +255,16 @@ class DownloadMangaQueueTask extends QueueTask<void> {
       manga = (await client.getManga(mid: mangaId)).data;
       if (manga.title == '') {
         if (!manga.copyright) {
-          throw SpecialException('该漫画暂无版权');
+          throw SpecialException('該漫畫暫無版權');
         }
-        throw SpecialException('未知错误'); // <<< 获取的漫画数据有问题
+        throw SpecialException('未知錯誤'); // <<< 获取的漫画数据有问题
       }
     } catch (e, s) {
       // 请求错误 => 更新漫画下载表为下载错误，然后直接返回
       var we = wrapError(e, s);
       globalLogger.e('DownloadMangaQueueTask_manga: ${we.text}', e, s);
       await Fluttertoast.cancel();
-      Fluttertoast.showToast(msg: '获取《$mangaTitle》信息出错：${we.text}');
+      Fluttertoast.showToast(msg: '獲取《$mangaTitle》資訊出錯：${we.text}');
       if (oldManga != null) {
         await DownloadDao.addOrUpdateManga(
           manga: oldManga.copyWith(error: true), // 漫画数据获取失败
@@ -670,7 +670,7 @@ Future<DownloadMangaQueueTask?> quickBuildDownloadMangaQueueTask({
 }) async {
   // 1. 构造漫画下载任务
   if (chapterIds.isEmpty) {
-    Fluttertoast.showToast(msg: '该漫画没有需要下载的章节');
+    Fluttertoast.showToast(msg: '該漫畫沒有需要下載的章節');
     return null;
   }
   if (!AppSetting.instance.dl.invertDownloadOrder) {

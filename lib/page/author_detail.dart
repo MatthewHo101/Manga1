@@ -29,7 +29,7 @@ class _AuthorDetailPageState extends State<AuthorDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('作者详情'),
+        title: Text('作者詳情'),
         leading: AppBarActionButton.leading(context: context),
       ),
       body: ExtendedScrollbar(
@@ -46,17 +46,17 @@ class _AuthorDetailPageState extends State<AuthorDetailPage> {
               rows: [
                 DetailRow('aid', widget.data.aid.toString()),
                 DetailRow('作者名', widget.data.name),
-                DetailRow('作者别名', widget.data.alias.trim().isNotEmpty ? widget.data.alias.trim() : '暂无'),
-                DetailRow('所属地区', widget.data.zone),
-                DetailRow('网页链接', widget.data.url),
-                DetailRow('人气指数', widget.data.popularity.toString()),
-                DetailRow('收录漫画数', widget.data.mangaCount.toString()),
-                DetailRow('收录更新时间', widget.data.formattedNewestDate),
-                DetailRow('最新收录漫画', '《${widget.data.newestMangaTitle}》mid: ${widget.data.newestMangaId}'),
-                DetailRow('评分最高漫画', '《${widget.data.highestMangaTitle}》mid: ${widget.data.highestMangaId}'),
-                DetailRow('最高评分', widget.data.highestScore.toString()),
-                DetailRow('平均评分', widget.data.averageScore.toString()),
-                DetailRow('作者介绍', widget.data.introduction.trim().isNotEmpty ? widget.data.introduction.trim() : '暂无'),
+                DetailRow('作者別名', widget.data.alias.trim().isNotEmpty ? widget.data.alias.trim() : '暫無'),
+                DetailRow('所屬地區', widget.data.zone),
+                DetailRow('網頁連結', widget.data.url),
+                DetailRow('人氣指數', widget.data.popularity.toString()),
+                DetailRow('收錄漫畫數', widget.data.mangaCount.toString()),
+                DetailRow('收錄更新時間', widget.data.formattedNewestDate),
+                DetailRow('最新收錄漫畫', '《${widget.data.newestMangaTitle}》mid: ${widget.data.newestMangaId}'),
+                DetailRow('評分最高漫畫', '《${widget.data.highestMangaTitle}》mid: ${widget.data.highestMangaId}'),
+                DetailRow('最高評分', widget.data.highestScore.toString()),
+                DetailRow('平均評分', widget.data.averageScore.toString()),
+                DetailRow('作者介紹', widget.data.introduction.trim().isNotEmpty ? widget.data.introduction.trim() : '暫無'),
               ],
               tableWidth: MediaQuery.of(context).size.width - MediaQuery.of(context).padding.horizontal - 40,
             ),

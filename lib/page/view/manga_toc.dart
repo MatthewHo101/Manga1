@@ -71,7 +71,7 @@ class _MangaTocViewState extends State<MangaTocView> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          widget.tocTitle ?? '章节列表',
+          widget.tocTitle ?? '章節列表',
           style: Theme.of(context).textTheme.subtitle1,
         ),
         Material(
@@ -83,7 +83,7 @@ class _MangaTocViewState extends State<MangaTocView> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     child: Text(
-                      '查看全部',
+                      '檢視全部',
                       style: Theme.of(context).textTheme.bodyText1?.copyWith(color: Theme.of(context).primaryColor),
                     ),
                   ),
@@ -185,7 +185,7 @@ class _MangaTocViewState extends State<MangaTocView> {
           Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
             child: Center(
-              child: Text('暂无章节', style: Theme.of(context).textTheme.subtitle1),
+              child: Text('暫無章節', style: Theme.of(context).textTheme.subtitle1),
             ),
           ),
         if (!isEmpty) SizedBox(height: 10),

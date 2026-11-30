@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -82,7 +83,7 @@ class _OverallSubPageState extends State<OverallSubPage> with AutomaticKeepAlive
           interactiveScrollbar: true,
           scrollbarMainAxisMargin: 2,
           scrollbarCrossAxisMargin: 2,
-          placeholderSetting: PlaceholderSetting().copyWithChinese(),
+          placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
           onPlaceholderStateChanged: (_, __) => _fabController.hide(),
           refreshFirst: true /* <<< refresh first */,
           clearWhenRefresh: false,
@@ -109,7 +110,7 @@ class _OverallSubPageState extends State<OverallSubPage> with AutomaticKeepAlive
         extra: UpdatableDataViewExtraWidgets(
           innerTopWidgets: [
             ListHintView.textText(
-              leftText: '全部漫画 (按收录时间排序)',
+              leftText: '全部漫畫 (按收錄時間排序)',
               rightText: '共 $_total 部',
             ),
           ],

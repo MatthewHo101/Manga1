@@ -52,7 +52,7 @@ class ChapterGridView extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(top: 1),
                     child: Text(
-                      '共${chapter.pageCount}页',
+                      '共${chapter.pageCount}頁',
                       style: Theme.of(context).textTheme.overline?.copyWith(color: Colors.grey[800]),
                     ),
                   ),

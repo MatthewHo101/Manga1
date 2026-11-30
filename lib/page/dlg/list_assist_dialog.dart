@@ -13,13 +13,13 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 Future<Tuple2<String, bool>?> showKeywordDialogForSearching({
   required BuildContext context,
   required String title,
-  String textLabel = '搜索关键词',
+  String textLabel = '搜尋關鍵詞',
   String textValue = '',
-  String optionTitle = '仅搜索漫画标题',
+  String optionTitle = '僅搜尋漫畫標題',
   bool optionValue = true,
   String Function(bool)? optionHint,
-  String emptyToast = '请输入搜索关键词',
-  String sameToast = '输入的搜索关键词没有变更',
+  String emptyToast = '請輸入搜尋關鍵詞',
+  String sameToast = '輸入的搜尋關鍵詞沒有變更',
 }) async {
   var controller = TextEditingController()..text = textValue;
   var shownOptionValue = optionValue;
@@ -71,7 +71,7 @@ Future<Tuple2<String, bool>?> showKeywordDialogForSearching({
         ),
         actions: [
           TextButton(
-            child: Text('确定'),
+            child: Text('確定'),
             onPressed: () {
               if (controller.text.trim().isEmpty) {
                 Fluttertoast.showToast(msg: emptyToast);
@@ -152,7 +152,7 @@ Future<SortMethod?> showSortMethodDialogForSorting({
         actionsAlignment: MainAxisAlignment.spaceBetween,
         actions: [
           TextButton(
-            child: Text('默认'),
+            child: Text('預設'),
             onPressed: () {
               desc = defaultMethod.isDesc();
               value = defaultMethod.toAsc();
@@ -162,7 +162,7 @@ Future<SortMethod?> showSortMethodDialogForSorting({
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop(true)),
+              TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop(true)),
               TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
             ],
           ),
@@ -203,10 +203,10 @@ extension SortMethodExtension on SortMethod {
 Future<int?> showIdInputDialogForFinding({
   required BuildContext context,
   required String title,
-  String textLabel = '漫画作者 aid',
+  String textLabel = '漫畫作者 aid',
   String textValue = '',
-  String emptyToast = '请输入作者 aid',
-  String invalidToast = '输入的作者 aid 有误',
+  String emptyToast = '請輸入作者 aid',
+  String invalidToast = '輸入的作者 aid 有誤',
 }) async {
   var controller = TextEditingController()..text = textValue;
   var ok = await showDialog<bool>(
@@ -230,7 +230,7 @@ Future<int?> showIdInputDialogForFinding({
       ),
       actions: [
         TextButton(
-          child: Text('确定'),
+          child: Text('確定'),
           onPressed: () async {
             var text = controller.text.trim();
             if (text.isEmpty) {

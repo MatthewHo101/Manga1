@@ -39,11 +39,11 @@ class MessageLineView extends StatelessWidget {
     await showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('消息选项'),
+        title: Text('訊息選項'),
         children: [
           IconTextDialogOption(
             icon: Icon(MdiIcons.bellOutline), // use MdiIcons to align height
-            text: Text('查看详情'),
+            text: Text('檢視詳情'),
             onPressed: () async {
               Navigator.of(c).pop();
               await _showDetail(context);
@@ -52,7 +52,7 @@ class MessageLineView extends StatelessWidget {
           if (hasRead)
             IconTextDialogOption(
               icon: Icon(MdiIcons.bellPlus),
-              text: Text('标记为未阅读'),
+              text: Text('標記為未閱讀'),
               onPressed: () async {
                 Navigator.of(c).pop();
                 await ReadMessagePrefs.removeReadMessage(message.mid);
@@ -62,7 +62,7 @@ class MessageLineView extends StatelessWidget {
           if (!hasRead)
             IconTextDialogOption(
               icon: Icon(MdiIcons.bellCheck),
-              text: Text('标记为已阅读'),
+              text: Text('標記為已閱讀'),
               onPressed: () async {
                 Navigator.of(c).pop();
                 await ReadMessagePrefs.addReadMessage(message.mid);
@@ -120,7 +120,7 @@ class MessageLineView extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    '发布于：${message.createdAtString}',
+                    '釋出於：${message.createdAtString}',
                     style: Theme.of(context).textTheme.bodyText2?.copyWith(
                           fontSize: 13,
                           color: Colors.grey,

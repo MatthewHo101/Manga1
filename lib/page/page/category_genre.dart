@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -167,7 +168,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                   key: PageStorageKey<String>('GenreSubPage_CategoryGridView_Column'),
                   children: [
                     ListHintView.textText(
-                      leftText: '选择一个类别筛选漫画',
+                      leftText: '選擇一個類別篩選漫畫',
                       rightText: '',
                     ),
                     Expanded(
@@ -184,7 +185,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                           children: [
                             Padding(
                               padding: EdgeInsets.only(top: 9, bottom: 10),
-                              child: Text('・漫画剧情・', textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle1),
+                              child: Text('・漫畫劇情・', textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle1),
                             ),
                             CategoryGridView(
                               categories: _genres.map((g) => g.toCategory(cover: globalCategoryList!.genres.where((el) => el.name == g.name).firstOrNull?.cover)).toList(),
@@ -193,7 +194,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                             ),
                             Padding(
                               padding: EdgeInsets.only(top: 9, bottom: 10),
-                              child: Text('・漫画受众・', textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle1),
+                              child: Text('・漫畫受眾・', textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle1),
                             ),
                             CategoryGridView(
                               categories: allAges.sublist(1).map((g) => g.toCategory(cover: globalCategoryList!.ages.where((el) => el.name == g.name).firstOrNull?.cover)).toList(),
@@ -202,7 +203,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                             ),
                             Padding(
                               padding: EdgeInsets.only(top: 9, bottom: 10),
-                              child: Text('・漫画地区・', textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle1),
+                              child: Text('・漫畫地區・', textAlign: TextAlign.center, style: Theme.of(context).textTheme.subtitle1),
                             ),
                             CategoryGridView(
                               categories: allZones.sublist(1).map((g) => g.toCategory(cover: globalCategoryList!.zones.where((el) => el.name == g.name).firstOrNull?.cover)).toList(),
@@ -216,7 +217,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                     ),
                   ],
                 ),
-        ).copyWithChinese(),
+        ).copyWithTraditionalChinese(),
         childBuilder: (c) => PaginationDataView<TinyManga>(
           key: _pdvKey,
           style: !AppSetting.instance.ui.showTwoColumns ? UpdatableDataViewStyle.listView : UpdatableDataViewStyle.gridView,
@@ -232,7 +233,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
             interactiveScrollbar: true,
             scrollbarMainAxisMargin: 2,
             scrollbarCrossAxisMargin: 2,
-            placeholderSetting: PlaceholderSetting().copyWithChinese(),
+            placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
             onPlaceholderStateChanged: (_, __) => _fabController.hasClient.ifTrue(() => _fabController.hide()),
             refreshFirst: true /* <<< refresh first */,
             clearWhenRefresh: false,
@@ -278,7 +279,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                   OptionPopupView<TinyCategory>(
                     items: _genres,
                     value: _currGenre,
-                    titleBuilder: (c, v) => v.isAll() ? '剧情' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '劇情' : v.title,
                     enable: !_getting,
                     onSelect: (g) {
                       if (_currGenre != g) {
@@ -292,7 +293,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                   OptionPopupView<TinyCategory>(
                     items: allAges,
                     value: _currAge,
-                    titleBuilder: (c, v) => v.isAll() ? '受众' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '受眾' : v.title,
                     enable: !_getting,
                     onSelect: (a) {
                       if (_currAge != a) {
@@ -306,7 +307,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                   OptionPopupView<TinyCategory>(
                     items: allZones,
                     value: _currZone,
-                    titleBuilder: (c, v) => v.isAll() ? '地区' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '地區' : v.title,
                     enable: !_getting,
                     onSelect: (z) {
                       if (_currZone != z) {
@@ -320,7 +321,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
                   OptionPopupView<TinyCategory>(
                     items: allStatuses,
                     value: _currStatus,
-                    titleBuilder: (c, v) => v.isAll() ? '进度' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '進度' : v.title,
                     enable: !_getting,
                     onSelect: (s) {
                       if (_currStatus != s) {
@@ -336,7 +337,7 @@ class _GenreSubPageState extends State<GenreSubPage> with AutomaticKeepAliveClie
             ],
             innerTopWidgets: [
               ListHintView.textWidget(
-                leftText: '筛选结果 (共 $_total 部)',
+                leftText: '篩選結果 (共 $_total 部)',
                 rightWidget: OptionPopupView<MangaOrder>(
                   items: const [MangaOrder.byPopular, MangaOrder.byNew, MangaOrder.byUpdate],
                   value: _currOrder,

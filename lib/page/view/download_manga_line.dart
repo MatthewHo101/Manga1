@@ -46,22 +46,22 @@ class DownloadMangaLineView extends StatelessWidget {
           title: mangaEntity.mangaTitle,
           icon1: Icons.download,
           text1: progress.status == DownloadMangaLineStatus.waiting
-              ? '等待下载中'
+              ? '等待下載中'
               : progress.status == DownloadMangaLineStatus.paused
-                  ? '下载已暂停 (${progress.notFinishedChapterCount!} 章节共 ${progress.notFinishedPageCount!} 页未完成)'
+                  ? '下載已暫停 (${progress.notFinishedChapterCount!} 章節共 ${progress.notFinishedPageCount!} 頁未完成)'
                   : progress.status == DownloadMangaLineStatus.succeeded
-                      ? '下载已完成'
+                      ? '下載已完成'
                       : progress.status == DownloadMangaLineStatus.nupdate
-                          ? '${progress.succeededChapterCount == progress.totalChapterCount ? '下载已完成' : '下载未完成'} (需要更新数据)'
+                          ? '${progress.succeededChapterCount == progress.totalChapterCount ? '下载已完成' : '下载未完成'} (需要更新資料)'
                           : progress.notFinishedPageCount! < 0
-                              ? '下载出错 (获取漫画信息失败)'
-                              : '下载出错 (${progress.notFinishedChapterCount!} 章节共 ${progress.notFinishedPageCount!} 页未完成)',
+                              ? '下載出錯 (獲取漫畫資訊失敗)'
+                              : '下載出錯 (${progress.notFinishedChapterCount!} 章節共 ${progress.notFinishedPageCount!} 頁未完成)',
           icon2: Icons.bar_chart,
           text2: progress.succeededChapterCount == progress.totalChapterCount //
-              ? '已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} 章节 ($downloadedSize)'
-              : '已开始 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
+              ? '已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} 章節 ($downloadedSize)'
+              : '已開始 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
           icon3: Icons.access_time,
-          text3: '任务创建于 ${mangaEntity.formattedUpdatedAtWithDuration}',
+          text3: '任務建立於 ${mangaEntity.formattedUpdatedAtWithDuration}',
           showProgressBar: false,
           progressBarValue: null,
           disableAction: false,
@@ -82,15 +82,15 @@ class DownloadMangaLineView extends StatelessWidget {
           title: mangaEntity.mangaTitle,
           icon1: Icons.download,
           text1: (progress.preparing && progress.gettingManga
-                  ? '当前正在获取漫画信息'
+                  ? '當前正在獲取漫畫資訊'
                   : progress.preparing && !progress.gettingManga
-                      ? '当前正在下载 ${progress.chapterTitle ?? '未知章节'}'
-                      : '当前正在下载 ${progress.chapterTitle!} ${progress.triedPageCount!}/${progress.totalPageCount!}页') +
-              (progress.status == DownloadMangaLineStatus.pausing ? ' (暂停中)' : ''),
+                      ? '當前正在下載 ${progress.chapterTitle ?? '未知章节'}'
+                      : '當前正在下載 ${progress.chapterTitle!} ${progress.triedPageCount!}/${progress.totalPageCount!}頁') +
+              (progress.status == DownloadMangaLineStatus.pausing ? ' (暫停中)' : ''),
           icon2: Icons.bar_chart,
           text2: progress.preparing && progress.gettingManga //
-              ? '正在下载 ?/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)'
-              : '正在下载 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
+              ? '正在下載 ?/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)'
+              : '正在下載 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
           icon3: Icons.downloading,
           text3: '　',
           showProgressBar: true,
@@ -140,22 +140,22 @@ class DownloadMangaBlockView extends StatelessWidget {
           title: mangaEntity.mangaTitle,
           icon1: Icons.download,
           text1: progress.status == DownloadMangaLineStatus.waiting
-              ? '等待下载中'
+              ? '等待下載中'
               : progress.status == DownloadMangaLineStatus.paused
-                  ? '下载已暂停 (${progress.notFinishedChapterCount!} 章节共 ${progress.notFinishedPageCount!} 页未完成)'
+                  ? '下載已暫停 (${progress.notFinishedChapterCount!} 章節共 ${progress.notFinishedPageCount!} 頁未完成)'
                   : progress.status == DownloadMangaLineStatus.succeeded
-                      ? '下载已完成'
+                      ? '下載已完成'
                       : progress.status == DownloadMangaLineStatus.nupdate
-                          ? '${progress.succeededChapterCount == progress.totalChapterCount ? '下载已完成' : '下载未完成'} (需要更新数据)'
+                          ? '${progress.succeededChapterCount == progress.totalChapterCount ? '下载已完成' : '下载未完成'} (需要更新資料)'
                           : progress.notFinishedPageCount! < 0
-                              ? '下载出错 (获取漫画信息失败)'
-                              : '下载出错 (${progress.notFinishedChapterCount!} 章节共 ${progress.notFinishedPageCount!} 页未完成)',
+                              ? '下載出錯 (獲取漫畫資訊失敗)'
+                              : '下載出錯 (${progress.notFinishedChapterCount!} 章節共 ${progress.notFinishedPageCount!} 頁未完成)',
           icon2: Icons.bar_chart,
           text2: progress.succeededChapterCount == progress.totalChapterCount //
-              ? '已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} 章节 ($downloadedSize)'
-              : '已开始 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
+              ? '已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} 章節 ($downloadedSize)'
+              : '已開始 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
           icon3: Icons.access_time,
-          text3: '任务创建于 ${mangaEntity.formattedUpdatedAtWithDuration}',
+          text3: '任務建立於 ${mangaEntity.formattedUpdatedAtWithDuration}',
           showProgressBar: false,
           progressBarValue: null,
         );
@@ -171,15 +171,15 @@ class DownloadMangaBlockView extends StatelessWidget {
           title: mangaEntity.mangaTitle,
           icon1: Icons.download,
           text1: (progress.preparing && progress.gettingManga
-                  ? '当前正在获取漫画信息'
+                  ? '當前正在獲取漫畫資訊'
                   : progress.preparing && !progress.gettingManga
-                      ? '当前正在下载 ${progress.chapterTitle ?? '未知章节'}'
-                      : '当前正在下载 ${progress.chapterTitle!} ${progress.triedPageCount!}/${progress.totalPageCount!}页') +
-              (progress.status == DownloadMangaLineStatus.pausing ? ' (暂停中)' : ''),
+                      ? '當前正在下載 ${progress.chapterTitle ?? '未知章节'}'
+                      : '當前正在下載 ${progress.chapterTitle!} ${progress.triedPageCount!}/${progress.totalPageCount!}頁') +
+              (progress.status == DownloadMangaLineStatus.pausing ? ' (暫停中)' : ''),
           icon2: Icons.bar_chart,
           text2: progress.preparing && progress.gettingManga //
-              ? '正在下载 ?/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)'
-              : '正在下载 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
+              ? '正在下載 ?/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)'
+              : '正在下載 ${progress.startedChapterCount}/${progress.totalChapterCount}, 已完成 ${progress.succeededChapterCount}/${progress.totalChapterCount} ($downloadedSize)',
           icon3: Icons.downloading,
           text3: '　',
           showProgressBar: true,

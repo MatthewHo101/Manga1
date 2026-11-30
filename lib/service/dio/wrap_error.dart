@@ -105,17 +105,17 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
 
   String _translate(String s, String runtimeType) {
     const map = <String, String>{
-      'unreachable': '网络不可用', // Network is unavailable
-      'failed host lookup': '网络不可用',
-      'connection refused': '网络连接异常 (Connection refused)', // Network error
-      'connection abort': '网络连接异常 (Connection abort)',
-      'connection reset': '网络连接异常 (Connection reset)',
-      'connection closed': '网络连接异常 (Connection closed)',
-      'connection terminated': '网络连接异常 (Connection terminated)',
-      'connection failed': '网络连接异常 (Connection failed)',
-      'broken pipe': '网络连接异常 (Broken pipe)',
-      'handshake error': '网络连接异常 (HTTPS error)',
-      'invalid argument': '网络连接异常 (Invalid argument)',
+      'unreachable': '網路不可用', // Network is unavailable
+      'failed host lookup': '網路不可用',
+      'connection refused': '網路連線異常 (Connection refused)', // Network error
+      'connection abort': '網路連線異常 (Connection abort)',
+      'connection reset': '網路連線異常 (Connection reset)',
+      'connection closed': '網路連線異常 (Connection closed)',
+      'connection terminated': '網路連線異常 (Connection terminated)',
+      'connection failed': '網路連線異常 (Connection failed)',
+      'broken pipe': '網路連線異常 (Broken pipe)',
+      'handshake error': '網路連線異常 (HTTPS error)',
+      'invalid argument': '網路連線異常 (Invalid argument)',
     };
 
     final msg = s.toLowerCase();
@@ -125,9 +125,9 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
       }
     }
     if (AppSetting.instance.other.showDebugErrorMsg) {
-      return '网络连接异常: [DEBUG] $runtimeType: $s'; // Network error
+      return '網路連線異常: [DEBUG] $runtimeType: $s'; // Network error
     }
-    return '网络连接异常 ($runtimeType)\n如果该错误反复出现，请向开发者反馈'; // Unknown network error
+    return '網路連線異常 ($runtimeType)\n如果該錯誤反覆出現，請向開發者反饋'; // Unknown network error
   }
 
   print('┌─────────────────── WrapError ───────────────────┐');
@@ -169,19 +169,19 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
           text = _translate(e.error.toString(), 'DioError_${e.error.runtimeType}'); // ...
           break;
         case DioErrorType.connectTimeout:
-          text = '连接超时 [${e.requestOptions.connectTimeout / 1000}s]'; // Connection timed out
+          text = '連線超時 [${e.requestOptions.connectTimeout / 1000}s]'; // Connection timed out
           break;
         case DioErrorType.sendTimeout:
-          text = '发送请求超时 [${e.requestOptions.sendTimeout / 1000}s]'; // Request timed out
+          text = '傳送請求超時 [${e.requestOptions.sendTimeout / 1000}s]'; // Request timed out
           break;
         case DioErrorType.receiveTimeout:
-          text = '获取响应超时 [${e.requestOptions.receiveTimeout / 1000}s]'; // Response timed out
+          text = '獲取響應超時 [${e.requestOptions.receiveTimeout / 1000}s]'; // Response timed out
           break;
         case DioErrorType.cancel:
-          text = '请求被取消'; // Request is cancelled
+          text = '請求被取消'; // Request is cancelled
           break;
         case DioErrorType.response:
-          text = '响应错误'; // Response error // x
+          text = '響應錯誤'; // Response error // x
           break;
       }
       print('===> type: ${ErrorType.networkError}');
@@ -206,9 +206,9 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
       var err = '${response.statusCode!} ${StringUtils.capitalize(response.statusMessage!, allWords: true)}'.trim();
       String text;
       if (response.statusCode! < 500) {
-        text = '请求有误 ($err)'; // Bad request
+        text = '請求有誤 ($err)'; // Bad request
       } else {
-        text = '服务器出错 ($err)'; // Server error
+        text = '伺服器出錯 ($err)'; // Server error
       }
       print('===> type: ${ErrorType.statusError}');
       print('===> text: $text');
@@ -238,7 +238,7 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
       if (r.code < 50000) {
         text = msg;
       } else {
-        text = '服务器出错 (${r.code} $msg)'; // Server error
+        text = '伺服器出錯 (${r.code} $msg)'; // Server error
       }
       var detail = response.data['error'] is Map<String, dynamic> ? response.data['error']['detail'] : null;
       print('===> type: ${ErrorType.resultError}');
@@ -268,7 +268,7 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
   // ======================================================================================================================
   // ErrorType.networkError (TimeoutException)
   if (e is TimeoutException) {
-    var text = '访问网络超时 [${(e.duration?.inMilliseconds ?? 0) / 1000}s]'; // Network timed out
+    var text = '訪問網路超時 [${(e.duration?.inMilliseconds ?? 0) / 1000}s]'; // Network timed out
     print('===> uri: ?');
     print('===> method: ?');
     print('===> type: ${ErrorType.networkError}');
@@ -339,10 +339,10 @@ ErrorMessage wrapError(dynamic e, StackTrace s, {bool useResult = true}) {
   String text;
   if (AppSetting.instance.other.showDebugErrorMsg) {
     readable ??= '${e.runtimeType}: $e';
-    text = '应用发生错误: [DEBUG] $readable' + (special ? '' : ', ${function ?? '<line: ?>'}'); // Application error
+    text = '應用發生錯誤: [DEBUG] $readable' + (special ? '' : ', ${function ?? '<line: ?>'}'); // Application error
   } else {
     readable ??= e.runtimeType.toString();
-    text = '应用发生错误 ($readable)\n如果该错误反复出现，请向开发者反馈'; // Application error
+    text = '應用發生錯誤 ($readable)\n如果該錯誤反覆出現，請向開發者反饋'; // Application error
   }
   print('===> type: ${ErrorType.otherError}');
   print('===> text: $text');

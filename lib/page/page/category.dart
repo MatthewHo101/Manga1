@@ -24,8 +24,8 @@ class _CategorySubPageState extends State<CategorySubPage> with SingleTickerProv
   late final _keys = List.generate(2, (_) => GlobalKey<State<StatefulWidget>>());
   late final _actions = List.generate(2, (_) => ActionController());
   late final _tabs = [
-    Tuple2('类别', GenreSubPage(key: _keys[0], action: _actions[0])),
-    Tuple2('漫画作者', AuthorSubPage(key: _keys[1], action: _actions[1])),
+    Tuple2('類別', GenreSubPage(key: _keys[0], action: _actions[0])),
+    Tuple2('漫畫作者', AuthorSubPage(key: _keys[1], action: _actions[1])),
   ];
   var _currentPageIndex = 0; // for app bar actions only
   final _cancelHandlers = <VoidCallback>[];
@@ -80,20 +80,20 @@ class _CategorySubPageState extends State<CategorySubPage> with SingleTickerProv
             AppBarActionButton(
               key: ValueKey('CategorySubPage_AppBarActionButton_Back'),
               icon: Icon(Icons.apps),
-              tooltip: '返回类别列表',
+              tooltip: '返回類別列表',
               onPressed: () => _actions[0].invoke('back'),
             ),
           if (_currentPageIndex == 1)
             AppBarActionButton(
               key: ValueKey('CategorySubPage_AppBarActionButton_Find'),
               icon: Icon(Icons.person_search),
-              tooltip: '寻找作者',
+              tooltip: '尋找作者',
               onPressed: () => _actions[1].invoke('find'),
             ),
           AppBarActionButton(
             key: ValueKey('CategorySubPage_AppBarActionButton_Search'),
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

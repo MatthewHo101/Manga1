@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'dart:async' show Timer;
 import 'dart:io' show File;
 import 'dart:math' as math;
@@ -106,14 +107,14 @@ class MangaViewerPageData {
 
   String get chapterCover => pages.isNotEmpty ? pages.first : '';
 
-  String? get nextChapterTitle => nextChapterId == null ? null : (chapterGroups?.findChapter(nextChapterId!)?.title ?? '未知章节');
+  String? get nextChapterTitle => nextChapterId == null ? null : (chapterGroups?.findChapter(nextChapterId!)?.title ?? '未知章節');
 
-  String? get prevChapterTitle => prevChapterId == null ? null : (chapterGroups?.findChapter(prevChapterId!)?.title ?? '未知章节');
+  String? get prevChapterTitle => prevChapterId == null ? null : (chapterGroups?.findChapter(prevChapterId!)?.title ?? '未知章節');
 
   String chapterPageHtmlUrl(int imageIndex /* start from 0 */) => '$chapterUrl#p=${imageIndex + 1}';
 
   String get formattedMetadataUpdatedAt => //
-      metadataUpdatedAt?.let((dt) => formatDatetimeAndDuration(dt, FormatPattern.datetimeDuration)) ?? '未知时间';
+      metadataUpdatedAt?.let((dt) => formatDatetimeAndDuration(dt, FormatPattern.datetimeDuration)) ?? '未知時間';
 
   MangaViewerPageData updateChapterGroups({required List<MangaChapterGroup>? chapterGroups, required bool? getMangaFailed}) {
     return MangaViewerPageData(
@@ -201,9 +202,9 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
         var now = DateTime.now();
         _currentTime = '${now.hour}:${now.minute.toString().padLeft(2, '0')}';
         var conn = await Connectivity().checkConnectivity();
-        _networkInfo = conn == ConnectivityResult.wifi ? 'WIFI' : (conn == ConnectivityResult.mobile ? '移动网络' : '无网络');
+        _networkInfo = conn == ConnectivityResult.wifi ? 'WIFI' : (conn == ConnectivityResult.mobile ? '行動網路' : '無網路');
         var battery = await BatteryInfoPlugin().androidBatteryInfo;
-        _batteryInfo = '电源${(battery?.batteryLevel ?? 0).clamp(0, 100)}%';
+        _batteryInfo = '電源${(battery?.batteryLevel ?? 0).clamp(0, 100)}%';
         if (mounted) setState(() {});
       }
 
@@ -263,7 +264,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
     // 2. 在网络请求前，先判断当前是否处于离线模式，以及章节是否下载
     if (!widget.onlineMode && (_downloadEntity == null || _downloadChapter == null)) {
       await Future.delayed(Duration(milliseconds: 300)); // fake loading
-      _error = '当前处于离线模式，但该章节尚未下载\n请切换至在线模式、或另选章节阅读';
+      _error = '當前處於離線模式，但該章節尚未下載\n請切換至線上模式、或另選章節閱讀';
       _offlineError = true;
       _loading = false;
       if (mounted) setState(() {});
@@ -286,9 +287,9 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
               var result = await client.getManga(mid: widget.mangaId);
               if (result.data.title == '') {
                 if (!result.data.copyright) {
-                  throw SpecialException('该漫画暂无版权');
+                  throw SpecialException('該漫畫暫無版權');
                 }
-                throw SpecialException('未知错误'); // <<< 获取的漫画数据有问题
+                throw SpecialException('未知錯誤'); // <<< 获取的漫画数据有问题
               }
               widget.onMangaGot?.call(result.data); // 将漫画数据保存至 DownloadMangaPage
               return Ok(result.data.chapterGroups);
@@ -323,7 +324,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
         // => (II) 离线模式，使用已下载的漫画章节数据 (异步获取漫画数据)
         var manga = _downloadEntity, chapter = _downloadChapter;
         if (manga == null || chapter == null) {
-          _error = '当前处于离线模式，但该章节尚未下载\n请先切换成在线模式再阅读'; // 再次判断
+          _error = '當前處於離線模式，但該章節尚未下載\n請先切換成線上模式再閱讀'; // 再次判断
         } else {
           // II.5. 将下载漫画时记录的数据整合至 page data
           var metadata = await readMetadataFile(mangaId: widget.mangaId, chapterId: widget.chapterId, pageCount: chapter.totalPageCount);
@@ -351,9 +352,9 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                 var result = await client.getManga(mid: widget.mangaId);
                 if (result.data.title == '') {
                   if (!result.data.copyright) {
-                    throw SpecialException('该漫画暂无版权');
+                    throw SpecialException('該漫畫暫無版權');
                   }
-                  throw SpecialException('未知错误'); // <<< 获取的漫画数据有问题
+                  throw SpecialException('未知錯誤'); // <<< 获取的漫画数据有问题
                 }
                 widget.onMangaGot?.call(result.data); // 将漫画数据保存至 DownloadMangaPage
                 _data = _data?.updateChapterGroups(chapterGroups: result.data.chapterGroups, getMangaFailed: false);
@@ -363,7 +364,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                 globalLogger.e('MangaViewerPage._loadData getManga (offline): ${we.text}', e, s);
                 _data = _data?.updateChapterGroups(chapterGroups: null, getMangaFailed: true); // failed to get manga
                 if (AppSetting.instance.ui.allowErrorToast) {
-                  Fluttertoast.showToast(msg: '无法获取漫画章节列表：${we.text}');
+                  Fluttertoast.showToast(msg: '無法獲取漫畫章節列表：${we.text}');
                 }
               }
             });
@@ -454,7 +455,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
       if (!newData.equals(data) /* updatedAt is ignored */ || data.updatedAt == null /* need to record updatedAt */) {
         // no need to update _data, because this method will only be invoked in online mode, which _data is always newest
         await writeMetadataFile(mangaId: widget.mangaId, chapterId: widget.chapterId, metadata: newData);
-        Fluttertoast.showToast(msg: '漫画章节 (${_data!.chapterTitle}) 下载数据已更新');
+        Fluttertoast.showToast(msg: '漫畫章節 (${_data!.chapterTitle}) 下載資料已更新');
       }
     }
   }
@@ -510,9 +511,9 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
     } else {
       ok = await showYesNoAlertDialog(
         context: context,
-        title: Text('离线模式'),
-        content: Text('当前正以离线模式阅读漫画章节，是否切换为在线模式？'),
-        yesText: Text('切换'),
+        title: Text('離線模式'),
+        content: Text('當前正以離線模式閱讀漫畫章節，是否切換為線上模式？'),
+        yesText: Text('切換'),
         noText: Text('取消'),
       );
     }
@@ -538,18 +539,18 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
 
   void _gotoChapter({required bool gotoPrevious}) {
     if ((gotoPrevious && _data!.prevChapterId == null) || (!gotoPrevious && _data!.nextChapterId == null)) {
-      Fluttertoast.showToast(msg: '当前处于离线模式，但未在下载列表获取到章节跳转信息');
+      Fluttertoast.showToast(msg: '當前處於離線模式，但未在下載列表獲取到章節跳轉資訊');
       return;
     }
     if ((gotoPrevious && _data!.prevChapterId == 0) || (!gotoPrevious && _data!.nextChapterId == 0)) {
       showDialog(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text(gotoPrevious ? '上一章节' : '下一章节'),
-          content: Text(gotoPrevious ? '没有上一章节了。' : '没有下一章节了。'),
+          title: Text(gotoPrevious ? '上一章節' : '下一章節'),
+          content: Text(gotoPrevious ? '沒有上一章節了。' : '沒有下一章節了。'),
           actions: [
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () => Navigator.of(c).pop(),
             ),
           ],
@@ -625,9 +626,9 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
   Future<void> _downloadManga() async {
     if (_data!.chapterGroups == null) {
       if (_data!.getMangaFailed != true) {
-        Fluttertoast.showToast(msg: '当前处于离线模式，正在获取漫画章节列表');
+        Fluttertoast.showToast(msg: '當前處於離線模式，正在獲取漫畫章節列表');
       } else {
-        Fluttertoast.showToast(msg: '当前处于离线模式，但漫画章节列表获取失败');
+        Fluttertoast.showToast(msg: '當前處於離線模式，但漫畫章節列表獲取失敗');
       }
       return;
     }
@@ -675,9 +676,9 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
       chapterGroups = _data!.chapterGroups;
       if (chapterGroups == null) {
         if (_data!.getMangaFailed != true) {
-          Fluttertoast.showToast(msg: '当前处于离线模式，正在获取漫画章节列表');
+          Fluttertoast.showToast(msg: '當前處於離線模式，正在獲取漫畫章節列表');
         } else {
-          Fluttertoast.showToast(msg: '当前处于离线模式，但漫画章节列表获取失败');
+          Fluttertoast.showToast(msg: '當前處於離線模式，但漫畫章節列表獲取失敗');
         }
         return;
       }
@@ -687,14 +688,14 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
       mangaUrl = widget.mangaUrl;
       chapterGroups = widget.chapterGroups;
       if (chapterGroups == null) {
-        Fluttertoast.showToast(msg: '当前处于离线模式，但未获取到漫画章节列表'); // <<< for _offlineError
+        Fluttertoast.showToast(msg: '當前處於離線模式，但未獲取到漫畫章節列表'); // <<< for _offlineError
         return;
       }
     }
 
     void switchChapter(BuildContext c, int cid) {
       if (cid == widget.chapterId) {
-        Fluttertoast.showToast(msg: '当前正在阅读 ${chapterGroups?.findChapter(cid)?.title ?? '该章节'}');
+        Fluttertoast.showToast(msg: '當前正在閱讀 ${chapterGroups?.findChapter(cid)?.title ?? '该章节'}');
       } else {
         Navigator.of(c).pop(); // close bottom sheet
         _updateHistory();
@@ -736,7 +737,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
             onChapterLongPressed: (cid) {
               var chapter = chapterGroups!.findChapter(cid);
               if (chapter == null) {
-                Fluttertoast.showToast(msg: '未在漫画章节列表中找到章节'); // almost unreachable
+                Fluttertoast.showToast(msg: '未在漫畫章節列表中找到章節'); // almost unreachable
                 return;
               }
 
@@ -849,7 +850,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
   Future<void> _openGridViewer() async {
     if (_pageUrls!.any((el) => el == null)) {
       // some page urls maybe invalid when offline => null
-      Fluttertoast.showToast(msg: '当前处于离线模式，但未能获取到部分页面的链接');
+      Fluttertoast.showToast(msg: '當前處於離線模式，但未能獲取到部分頁面的連結');
       return;
     }
 
@@ -890,11 +891,11 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('第$imageIndexP1页'),
+        title: Text('第$imageIndexP1頁'),
         children: [
           IconTextDialogOption(
             icon: Icon(Icons.refresh),
-            text: Text('重新加载'),
+            text: Text('重新載入'),
             onPressed: () async {
               Navigator.of(c).pop();
               _mangaGalleryViewKey.currentState?.reloadImage(imageIndex); // start from 0
@@ -902,30 +903,30 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
           ),
           IconTextDialogOption(
             icon: Icon(Icons.download),
-            text: Text('保存该页'),
+            text: Text('儲存該頁'),
             onPressed: () async {
               Navigator.of(c).pop();
               var url = _pageUrls![imageIndex]; // maybe invalid when offline => null
               var filepath = await getCachedOrDownloadedChapterPageFilePath(mangaId: widget.mangaId, chapterId: widget.chapterId, pageIndex: imageIndex, url: url);
               if (url == null) {
-                Fluttertoast.showToast(msg: '当前处于离线模式，但未在下载列表中获取到第$imageIndexP1页链接');
+                Fluttertoast.showToast(msg: '當前處於離線模式，但未在下載列表中獲取到第$imageIndexP1頁連結');
               } else {
                 var f = await downloadImageToGallery(url, precheck: filepath == null ? null : File(filepath));
                 if (f != null) {
-                  Fluttertoast.showToast(msg: '第$imageIndexP1页已保存至 ${f.path}');
+                  Fluttertoast.showToast(msg: '第$imageIndexP1頁已儲存至 ${f.path}');
                 } else {
-                  Fluttertoast.showToast(msg: '无法保存第$imageIndexP1页');
+                  Fluttertoast.showToast(msg: '無法儲存第$imageIndexP1頁');
                 }
               }
             },
           ),
           IconTextDialogOption(
             icon: Icon(Icons.share),
-            text: Text('分享该页链接'),
+            text: Text('分享該頁連結'),
             onPressed: () {
               Navigator.of(c).pop();
               var url = _data!.chapterPageHtmlUrl(imageIndex /* start from 0 */);
-              shareText(text: '【${_data!.mangaTitle} ${_data!.chapterTitle}】第$imageIndexP1页 $url');
+              shareText(text: '【${_data!.mangaTitle} ${_data!.chapterTitle}】第$imageIndexP1頁 $url');
             },
             onLongPressed: () {
               Navigator.of(c).pop();
@@ -934,13 +935,13 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
           ),
           IconTextDialogOption(
             icon: Icon(MdiIcons.imageMove),
-            text: Text('分享该页图片'),
+            text: Text('分享該頁圖片'),
             onPressed: () async {
               Navigator.of(c).pop();
               var url = _pageUrls![imageIndex]; // maybe invalid when offline => null
               var filepath = await getCachedOrDownloadedChapterPageFilePath(mangaId: widget.mangaId, chapterId: widget.chapterId, pageIndex: imageIndex, url: url);
               if (filepath == null) {
-                Fluttertoast.showToast(msg: '图片未加载完成，无法分享图片');
+                Fluttertoast.showToast(msg: '圖片未載入完成，無法分享圖片');
               } else {
                 await shareFile(filepath: filepath, type: 'image/*');
               }
@@ -995,37 +996,37 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                         if (!widget.onlineMode)
                           AppBarActionButton(
                             icon: Icon(Icons.public_off),
-                            tooltip: '离线模式',
+                            tooltip: '離線模式',
                             onPressed: () => _toOnlineMode(alsoCheck: true),
                           ),
                         if (_downloadChapter != null)
                           AppBarActionButton(
                             icon: Icon(_downloadChapter!.succeeded && !_downloadChapter!.needUpdate ? Icons.file_download_done : Icons.downloading),
-                            tooltip: '下载情况',
+                            tooltip: '下載情況',
                             highlightColor: Colors.transparent,
                             onPressed: () => showDialog(
                               context: context,
                               builder: (c) => AlertDialog(
-                                title: Text('下载情况'),
+                                title: Text('下載情況'),
                                 content: Text(
                                   !_downloadChapter!.tried
-                                      ? '该章节正在等待下载。'
+                                      ? '該章節正在等待下載。'
                                       : !_downloadChapter!.succeeded
-                                          ? '该章节仅部分页下载完成。'
+                                          ? '該章節僅部分頁下載完成。'
                                           : _downloadChapter!.needUpdate
-                                              ? '该章节需要下载更新数据。'
-                                              : '该章节已下载完成。',
+                                              ? '該章節需要下載更新資料。'
+                                              : '該章節已下載完成。',
                                 ),
                                 actions: [
                                   TextButton(
-                                    child: Text('查看'),
+                                    child: Text('檢視'),
                                     onPressed: () {
                                       Navigator.of(c).pop();
                                       _showDownloadedManga(gotoDownloading: !_downloadChapter!.tried || !_downloadChapter!.succeeded || _downloadChapter!.needUpdate);
                                     },
                                   ),
                                   TextButton(
-                                    child: Text('关闭'),
+                                    child: Text('關閉'),
                                     onPressed: () => Navigator.of(c).pop(),
                                   ),
                                 ],
@@ -1034,7 +1035,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                           ),
                         AppBarActionButton(
                           icon: Icon(Icons.open_in_browser),
-                          tooltip: '用浏览器打开',
+                          tooltip: '用瀏覽器開啟',
                           onPressed: () => launchInBrowser(context: context, url: _data?.chapterUrl ?? widget.mangaUrl),
                         ),
                       ],
@@ -1066,14 +1067,14 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                     Padding(
                       padding: EdgeInsets.only(left: 15),
                       child: OutlinedButton(
-                        child: Text('另选章节', style: setting.buttonTextStyle!),
+                        child: Text('另選章節', style: setting.buttonTextStyle!),
                         style: setting.buttonStyle,
                         onPressed: () => _showToc() /* _data maybe null here */,
                       ),
                     ),
                 ],
               ),
-            ).copyWithChinese(),
+            ).copyWithTraditionalChinese(),
             childBuilder: (c) => Stack(
               children: [
                 // ****************************************************************
@@ -1098,7 +1099,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                     slideWidthRatio: _kSlideWidthRatio,
                     slideHeightRatio: _kSlideHeightRatio,
                     initialImageIndex: (_initialPage ?? 1) - 1 /* start from 0 */,
-                    fileAndUrlNotFoundMessage: '该页尚未下载，且未获取到该页的链接\n请重新下载该章节、或切换成在线模式再阅读',
+                    fileAndUrlNotFoundMessage: '該頁尚未下載，且未獲取到該頁的連結\n請重新下載該章節、或切換成線上模式再閱讀',
                     onPageChanged: _onPageChanged,
                     onLongPressed: _showPopupMenu,
                     onCenterAreaTapped: (_) {
@@ -1159,7 +1160,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                             child: Text(
                               [
                                 _data!.chapterTitle,
-                                '$_currentPage/${_data!.pageCount}页',
+                                '$_currentPage/${_data!.pageCount}頁',
                                 if (_setting.showNetwork) _networkInfo,
                                 if (_setting.showBattery) _batteryInfo,
                                 if (_setting.showClock) _currentTime,
@@ -1212,7 +1213,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                                     Padding(
                                       padding: EdgeInsets.only(right: 5),
                                       child: Tooltip(
-                                        message: '查看章节页面一览',
+                                        message: '檢視章節頁面一覽',
                                         preferBelow: false,
                                         child: Material(
                                           color: Colors.transparent,
@@ -1220,7 +1221,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                                             child: Padding(
                                               padding: EdgeInsets.only(left: 10, right: 10, top: 4.5, bottom: 4.5),
                                               child: Text(
-                                                '$_progressValue/${_data!.pageCount}页',
+                                                '$_progressValue/${_data!.pageCount}頁',
                                                 style: TextStyle(
                                                   color: Colors.white,
                                                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -1241,7 +1242,7 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                                   disabledTextColor: Colors.grey[600],
                                   disabledIconColor: Colors.grey[600],
                                   action1: ActionItem(
-                                    text: !_isRightToLeft ? '上一章节' : '下一章节',
+                                    text: !_isRightToLeft ? '上一章節' : '下一章節',
                                     icon: Icons.arrow_right_alt,
                                     rotateAngle: math.pi,
                                     action: () => _gotoChapter(gotoPrevious: !_isRightToLeft),
@@ -1249,19 +1250,19 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                                     enable: !_isRightToLeft ? (_data!.prevChapterId ?? 0) > 0 : (_data!.nextChapterId ?? 0) > 0,
                                   ),
                                   action2: ActionItem(
-                                    text: !_isRightToLeft ? '下一章节' : '上一章节',
+                                    text: !_isRightToLeft ? '下一章節' : '上一章節',
                                     icon: Icons.arrow_right_alt,
                                     action: () => _gotoChapter(gotoPrevious: _isRightToLeft),
                                     longPress: () => (!_isRightToLeft ? _data!.nextChapterTitle : _data!.prevChapterTitle)?.let((title) => Fluttertoast.showToast(msg: title)),
                                     enable: !_isRightToLeft ? (_data!.nextChapterId ?? 0) > 0 : (_data!.prevChapterId ?? 0) > 0,
                                   ),
                                   action3: ActionItem(
-                                    text: '阅读设置',
+                                    text: '閱讀設定',
                                     icon: Icons.settings,
                                     action: () => _onSettingPressed(),
                                   ),
                                   action4: ActionItem(
-                                    text: '章节列表',
+                                    text: '章節列表',
                                     icon: Icons.menu,
                                     action: () => _showToc(),
                                     longPress: () => _showDetails(),
@@ -1291,19 +1292,19 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                                     width: MediaQuery.of(context).size.width * _kSlideWidthRatio,
                                     color: Colors.orange[300]!.withOpacity(0.75),
                                     alignment: Alignment.center,
-                                    child: Text(_isLeftToRight ? '上\n一\n页' : '下\n一\n页'),
+                                    child: Text(_isLeftToRight ? '上\n一\n頁' : '下\n一\n頁'),
                                   ),
                                   Container(
                                     width: MediaQuery.of(context).size.width * (1 - 2 * _kSlideWidthRatio),
                                     color: Colors.blue[300]!.withOpacity(0.75),
                                     alignment: Alignment.center,
-                                    child: Text('显示菜单'),
+                                    child: Text('顯示選單'),
                                   ),
                                   Container(
                                     width: MediaQuery.of(context).size.width * _kSlideWidthRatio,
                                     color: Colors.pink[300]!.withOpacity(0.75),
                                     alignment: Alignment.center,
-                                    child: Text(_isLeftToRight ? '下\n一\n页' : '上\n一\n页'),
+                                    child: Text(_isLeftToRight ? '下\n一\n頁' : '上\n一\n頁'),
                                   ),
                                 ],
                               )
@@ -1313,19 +1314,19 @@ class _MangaViewerPageState extends State<MangaViewerPage> with AutomaticKeepAli
                                     height: (MediaQuery.of(context).size.height - MediaQuery.of(context).padding.vertical) * _kSlideHeightRatio,
                                     color: Colors.orange[300]!.withOpacity(0.75),
                                     alignment: Alignment.center,
-                                    child: Text('上一页'),
+                                    child: Text('上一頁'),
                                   ),
                                   Container(
                                     height: (MediaQuery.of(context).size.height - MediaQuery.of(context).padding.vertical) * (1 - 2 * _kSlideHeightRatio),
                                     color: Colors.blue[300]!.withOpacity(0.75),
                                     alignment: Alignment.center,
-                                    child: Text('显示菜单'),
+                                    child: Text('顯示選單'),
                                   ),
                                   Container(
                                     height: (MediaQuery.of(context).size.height - MediaQuery.of(context).padding.vertical) * _kSlideHeightRatio,
                                     color: Colors.pink[300]!.withOpacity(0.75),
                                     alignment: Alignment.center,
-                                    child: Text('下一页'),
+                                    child: Text('下一頁'),
                                   ),
                                 ],
                               ),

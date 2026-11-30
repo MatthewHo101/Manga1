@@ -33,9 +33,9 @@ class FavoriteMangaLineView extends StatelessWidget {
       icon1: Icons.folder_open,
       text1: '${manga.checkedGroupName}${manga.remark.trim().isEmpty ? '' : '・备注 ${manga.remark.trim()}'}',
       icon2: history == null || !history!.read ? CustomIcons.opened_left_star_book : Icons.import_contacts,
-      text2: (history == null || !history!.read ? '未开始阅读' : '最近阅读至 ${history!.chapterTitle}') + ' (${history?.formattedLastTimeOrDuration ?? '未知时间'})',
+      text2: (history == null || !history!.read ? '未開始閱讀' : '最近閱讀至 ${history!.chapterTitle}') + ' (${history?.formattedLastTimeOrDuration ?? '未知时间'})',
       icon3: Icons.access_time,
-      text3: '收藏于 ${manga.formattedCreatedAtWithDuration}',
+      text3: '收藏於 ${manga.formattedCreatedAtWithDuration}',
       cornerIcons: flags?.buildIcons(),
       twoColumns: twoColumns,
       extraRightPaddingForTitle: index != null

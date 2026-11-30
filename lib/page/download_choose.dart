@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -93,12 +94,12 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
     // 1. 获取需要下载的章节
     var selected = _msController.selectedItems.map((el) => el.value).toList();
     if (selected.isEmpty) {
-      Fluttertoast.showToast(msg: '请选择需要下载的章节');
+      Fluttertoast.showToast(msg: '請選擇需要下載的章節');
       return;
     }
     var chapterIds = filterNeedDownloadChapterIds(chapterIds: selected, downloadedChapters: _downloadEntity?.downloadedChapters ?? []);
     if (chapterIds.isEmpty) {
-      Fluttertoast.showToast(msg: '所选章节均已下载完毕');
+      Fluttertoast.showToast(msg: '所選章節均已下載完畢');
       return;
     }
 
@@ -106,10 +107,10 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
     var ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('下载确认'),
-        content: Text('是否下载所选的 ${chapterIds.length} 个章节？'),
+        title: Text('下載確認'),
+        content: Text('是否下載所選的 ${chapterIds.length} 個章節？'),
         actions: [
-          TextButton(child: Text('下载'), onPressed: () => Navigator.of(c).pop(true)),
+          TextButton(child: Text('下載'), onPressed: () => Navigator.of(c).pop(true)),
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
         ],
       ),
@@ -138,9 +139,9 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('已添加 ${chapterIds.length} 个章节至漫画下载任务'),
+        content: Text('已新增 ${chapterIds.length} 個章節至漫畫下載任務'),
         action: SnackBarAction(
-          label: '查看',
+          label: '檢視',
           onPressed: () => Navigator.of(context).push(
             CustomPageRoute(
               context: context,
@@ -181,31 +182,31 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('下载 ${widget.mangaTitle}'),
+        title: Text('下載 ${widget.mangaTitle}'),
         leading: AppBarActionButton.leading(context: context),
         actions: [
           AppBarActionButton(
             icon: Icon(!_isAllSelected ? Icons.select_all : Icons.deselect),
-            tooltip: !_isAllSelected ? '全选' : '取消全选',
+            tooltip: !_isAllSelected ? '全選' : '取消全選',
             onPressed: _selectAllOrUnselectAll,
           ),
           PopupMenuButton<dynamic>(
             child: Builder(
               builder: (c) => AppBarActionButton(
                 icon: Icon(Icons.more_vert),
-                tooltip: '更多选项',
+                tooltip: '更多選項',
                 onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
               ),
             ),
             itemBuilder: (_) => [
               PopupMenuItem(
-                child: IconTextMenuItem(Icons.settings, '漫画下载设置'),
+                child: IconTextMenuItem(Icons.settings, '漫畫下載設定'),
                 onTap: () => WidgetsBinding.instance?.addPostFrameCallback(
                   (_) => showDlSettingDialog(context: context),
                 ),
               ),
               PopupMenuItem(
-                child: IconTextMenuItem(Icons.download, '查看下载任务详情'),
+                child: IconTextMenuItem(Icons.download, '檢視下載任務詳情'),
                 onTap: () => WidgetsBinding.instance?.addPostFrameCallback(
                   (_) => Navigator.of(context).push(
                     CustomPageRoute(
@@ -221,7 +222,7 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
                 ),
               ),
               PopupMenuItem(
-                child: IconTextMenuItem(Icons.format_list_bulleted, '查看下载列表'),
+                child: IconTextMenuItem(Icons.format_list_bulleted, '檢視下載列表'),
                 onTap: () => WidgetsBinding.instance?.addPostFrameCallback(
                   (_) => Navigator.of(context).push(
                     CustomPageRoute(
@@ -236,7 +237,7 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
                 PopupMenuItem(
                   child: IconTextMenuItem(
                     _columns == column ? Icons.radio_button_on : Icons.radio_button_off,
-                    '显示$column列',
+                    '顯示$column列',
                   ),
                   onTap: () => mountedSetState(() => _columns = column),
                 ),
@@ -246,7 +247,7 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
       ),
       body: PlaceholderText(
         state: _loading ? PlaceholderState.loading : PlaceholderState.normal,
-        setting: PlaceholderSetting().copyWithChinese(),
+        setting: PlaceholderSetting().copyWithTraditionalChinese(),
         childBuilder: (c) => Container(
           color: Colors.white,
           child: ExtendedScrollbar(
@@ -260,7 +261,7 @@ class _DownloadChoosePageState extends State<DownloadChoosePage> {
               physics: AlwaysScrollableScrollPhysics(),
               children: [
                 WarningTextView(
-                  text: '本应用为第三方漫画柜客户端，请不要连续下载过多章节，避免因短时间内的频繁访问而导致当前IP被漫画柜封禁。',
+                  text: '本應用為第三方漫畫櫃客戶端，請不要連續下載過多章節，避免因短時間內的頻繁訪問而導致當前IP被漫畫櫃封禁。',
                   isWarning: true,
                 ),
                 MultiSelectable<ValueKey<int>>(

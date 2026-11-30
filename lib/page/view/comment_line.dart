@@ -111,7 +111,7 @@ class CommentLineView extends StatelessWidget {
                             children: [
                               Flexible(
                                 child: Text(
-                                  comment.username == '-' ? '匿名用户' : comment.username,
+                                  comment.username == '-' ? '匿名使用者' : comment.username,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: !large ? Theme.of(context).textTheme.bodyText2 : Theme.of(context).textTheme.subtitle1,
@@ -185,7 +185,7 @@ class CommentLineView extends StatelessWidget {
                                 child: Row(
                                   children: [
                                     Text(
-                                      "${line.username == '-' ? '匿名用户' : line.username}: ",
+                                      "${line.username == '-' ? '匿名使用者' : line.username}: ",
                                       style: Theme.of(context).textTheme.bodyText2?.copyWith(color: Theme.of(context).primaryColor),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -223,7 +223,7 @@ class CommentLineView extends StatelessWidget {
                               Padding(
                                 padding: EdgeInsets.only(bottom: 4),
                                 child: Text(
-                                  '共 ${comment.replyTimeline.length} 条评论，点击查看回复楼层',
+                                  '共 ${comment.replyTimeline.length} 條評論，點選檢視回復樓層',
                                   style: Theme.of(context).textTheme.bodyText2?.copyWith(color: Theme.of(context).primaryColor),
                                 ),
                               ),

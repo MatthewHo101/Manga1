@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -143,11 +144,11 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
   Future<void> _toSearch() async {
     var result = await showKeywordDialogForSearching(
       context: context,
-      title: '搜索已收藏的漫画',
+      title: '搜尋已收藏的漫畫',
       textValue: _searchKeyword,
-      optionTitle: '仅搜索漫画标题',
+      optionTitle: '僅搜尋漫畫標題',
       optionValue: _searchTitleOnly,
-      optionHint: (only) => only ? '当前选项使得本次仅搜索漫画标题' : '当前选项使得本次将搜索漫画ID、漫画标题以及收藏备注',
+      optionHint: (only) => only ? '當前選項使得本次僅搜尋漫畫標題' : '當前選項使得本次將搜尋漫畫ID、漫畫標題以及收藏備註',
     );
     if (result != null && result.item1.isNotEmpty) {
       _searchKeyword = result.item1;
@@ -166,12 +167,12 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
   Future<void> _toSort() async {
     var sort = await showSortMethodDialogForSorting(
       context: context,
-      title: '漫画排序方式',
+      title: '漫畫排序方式',
       currValue: _sortMethod,
-      idTitle: '漫画ID',
-      nameTitle: '漫画标题',
-      timeTitle: '收藏时间',
-      orderTitle: '收藏顺序',
+      idTitle: '漫畫ID',
+      nameTitle: '漫畫標題',
+      timeTitle: '收藏時間',
+      orderTitle: '收藏順序',
       defaultMethod: SortMethod.byOrderAsc,
     );
     if (sort != null && sort != _sortMethod) {
@@ -295,16 +296,16 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
     var ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('删除确认'),
+        title: Text('刪除確認'),
         content: favorites.length == 1 //
-            ? Text('是否从本地收藏中删除《${favorites.first.mangaTitle}》？')
+            ? Text('是否從本地收藏中刪除《${favorites.first.mangaTitle}》？')
             : Text(
-                '是否从本地收藏中删除以下 ${favorites.length} 部漫画？\n\n' + //
+                '是否從本地收藏中刪除以下 ${favorites.length} 部漫畫？\n\n' + //
                     [for (int i = 0; i < favorites.length; i++) '${i + 1}. 《${favorites[i].mangaTitle}》'].join('\n'),
               ),
         scrollable: true,
         actions: [
-          TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+          TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
         ],
       ),
@@ -459,17 +460,17 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
                 ),
                 ListTile(
                   leading: Icon(Icons.low_priority),
-                  title: Text('调整已收藏漫画的顺序'),
+                  title: Text('調整已收藏漫畫的順序'),
                   onTap: () => _adjustOrder(),
                 ),
                 ListTile(
                   leading: Icon(MdiIcons.folderMultipleOutline),
-                  title: Text('管理漫画收藏分组'),
+                  title: Text('管理漫畫收藏分組'),
                   onTap: () => _manageGroups(),
                 ),
                 ListTile(
                   leading: Icon(Icons.people),
-                  title: Text('查看已收藏的漫画作者'),
+                  title: Text('檢視已收藏的漫畫作者'),
                   onTap: () => Navigator.of(context).push(
                     CustomPageRoute(
                       context: context,
@@ -478,7 +479,7 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
                   ),
                 ),
                 ListTile(
-                  title: Text('浏览所有已收藏的漫画'),
+                  title: Text('瀏覽所有已收藏的漫畫'),
                   leading: Icon(MdiIcons.bookmarkBoxMultipleOutline),
                   trailing: Text((_allMangasCount ?? 0).toString()),
                   onTap: () => Navigator.of(context).push(
@@ -497,7 +498,7 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
                   alignment: Alignment.center,
                   child: IconText(
                     icon: Icon(Icons.folder_open, color: Colors.grey[700]),
-                    text: Text('切换当前分组', style: Theme.of(context).textTheme.subtitle1),
+                    text: Text('切換當前分組', style: Theme.of(context).textTheme.subtitle1),
                     space: 8,
                     mainAxisSize: MainAxisSize.min,
                     textPadding: EdgeInsets.only(bottom: 2),
@@ -537,7 +538,7 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
               interactiveScrollbar: true,
               scrollbarMainAxisMargin: 2,
               scrollbarCrossAxisMargin: 2,
-              placeholderSetting: PlaceholderSetting().copyWithChinese(),
+              placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
               onPlaceholderStateChanged: (_, __) => _fabController.hide(),
               refreshFirst: true /* <<< refresh first */,
               clearWhenRefresh: false,
@@ -577,20 +578,20 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
                   padding: EdgeInsets.fromLTRB(10, 5, 10 - 3, 5), // for popup btn
                   leftText: '本地收藏' + //
                       (_currentGroup == '' ? '' : ' - $_currentGroup') + //
-                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜索结果)' : (_isUpdated ? ' (有更新)' : '')),
+                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜尋結果)' : (_isUpdated ? ' (有更新)' : '')),
                   rightWidget: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (_searchKeyword.isNotEmpty)
                         HelpIconView.asButton(
                           iconData: Icons.search_off,
-                          tooltip: '退出搜索',
+                          tooltip: '退出搜尋',
                           onPressed: () => _exitSearch(),
                         ),
                       if (_sortMethod != SortMethod.byOrderAsc)
                         HelpIconView.asButton(
                           iconData: _sortMethod.toIcon(),
-                          tooltip: '漫画排序方式',
+                          tooltip: '漫畫排序方式',
                           onPressed: () => _toSort(),
                         ),
                       if (_searchKeyword.isNotEmpty || _sortMethod != SortMethod.byOrderAsc)
@@ -602,36 +603,36 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
                       Text('共 $_total 部'),
                       SizedBox(width: 5),
                       HelpIconView.forListHint(
-                        title: '"我的书架"与"本地收藏"的区别',
-                        hint: '"我的书架"与漫画柜网页端保持同步，但受限于网页端功能，"我的书架"只能按照漫画更新时间的逆序显示。\n\n'
-                            '"本地收藏"仅记录在移动端本地，不显示章节更新情况，但"本地收藏"支持分组管理漫画，且列表顺序可自由调整。',
+                        title: '"我的書架"與"本地收藏"的區別',
+                        hint: '"我的書架"與漫畫櫃網頁端保持同步，但受限於網頁端功能，"我的書架"只能按照漫畫更新時間的逆序顯示。\n\n'
+                            '"本地收藏"僅記錄在移動端本地，不顯示章節更新情況，但"本地收藏"支援分組管理漫畫，且列表順序可自由調整。',
                         tooltip: '提示',
                       ),
                       PopupMenuButton(
                         child: Builder(
                           builder: (c) => HelpIconView.asButton(
                             iconData: Icons.more_vert,
-                            tooltip: '更多选项',
+                            tooltip: '更多選項',
                             onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                           ),
                         ),
                         itemBuilder: (c) => [
                           PopupMenuItem(
-                            child: IconTextMenuItem(Icons.search, '搜索列表中的漫画'),
+                            child: IconTextMenuItem(Icons.search, '搜尋列表中的漫畫'),
                             onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSearch()),
                           ),
                           if (_searchKeyword.isNotEmpty)
                             PopupMenuItem(
-                              child: IconTextMenuItem(Icons.search_off, '退出搜索'),
+                              child: IconTextMenuItem(Icons.search_off, '退出搜尋'),
                               onTap: () => _exitSearch(),
                             ),
                           PopupMenuItem(
-                            child: IconTextMenuItem(Icons.sort, '漫画排序方式'),
+                            child: IconTextMenuItem(Icons.sort, '漫畫排序方式'),
                             onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSort()),
                           ),
                           if (_sortMethod != SortMethod.byOrderAsc)
                             PopupMenuItem(
-                              child: IconTextMenuItem(MdiIcons.sortVariantRemove, '恢复默认排序'),
+                              child: IconTextMenuItem(MdiIcons.sortVariantRemove, '恢復預設排序'),
                               onTap: () => _exitSort(),
                             ),
                         ],
@@ -654,19 +655,19 @@ class _FavoriteSubPageState extends State<FavoriteSubPage> with AutomaticKeepAli
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _showPopupMenu(mangaId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(MdiIcons.commentBookmark),
-              tooltip: '修改收藏备注',
+              tooltip: '修改收藏備註',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _updateFavoriteRemark(mangaId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.drive_file_move),
-              tooltip: '移动收藏至分组',
+              tooltip: '移動收藏至分組',
               onPressed: () => _moveFavoritesTo(mangaIds: _msController.selectedItems.map((e) => e.value).toList()),
             ),
             MultiSelectionFabOption(

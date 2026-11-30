@@ -75,7 +75,7 @@ class _MangaGroupViewState extends State<MangaGroupView> {
                       ),
                     ),
                     child: Text(
-                      name.isEmpty ? '置顶漫画' : name,
+                      name.isEmpty ? '置頂漫畫' : name,
                       style: Theme.of(context).textTheme.bodyText2?.copyWith(
                             color: name == _currentSelectedName ? Theme.of(context).primaryColor : null,
                           ),

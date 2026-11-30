@@ -87,17 +87,17 @@ extension ExportDataTypeExtension on ExportDataType {
   String toTypeTitle() {
     switch (this) {
       case ExportDataType.readHistories:
-        return '漫画阅读历史';
+        return '漫畫閱讀歷史';
       case ExportDataType.downloadRecords:
-        return '漫画下载记录';
+        return '漫畫下載記錄';
       case ExportDataType.favoriteMangas:
-        return '本地收藏漫画';
+        return '本地收藏漫畫';
       case ExportDataType.favoriteAuthors:
         return '本地收藏作者';
       case ExportDataType.searchHistories:
-        return '漫画搜索历史';
+        return '漫畫搜尋歷史';
       case ExportDataType.appSetting:
-        return '所有设置项';
+        return '所有設定項';
     }
   }
 }
@@ -125,12 +125,12 @@ class ExportDataTypeCounter {
         (includeZero || count != 0) && includeTypes.contains(type);
 
     var titles = [
-      if (include(readHistories, ExportDataType.readHistories)) '$readHistories 条漫画阅读历史',
-      if (include(downloadRecords, ExportDataType.downloadRecords)) '$downloadRecords 条漫画下载记录',
-      if (include(favoriteMangas, ExportDataType.favoriteMangas)) '$favoriteMangas 部本地收藏漫画',
+      if (include(readHistories, ExportDataType.readHistories)) '$readHistories 條漫畫閱讀歷史',
+      if (include(downloadRecords, ExportDataType.downloadRecords)) '$downloadRecords 條漫畫下載記錄',
+      if (include(favoriteMangas, ExportDataType.favoriteMangas)) '$favoriteMangas 部本地收藏漫畫',
       if (include(favoriteAuthors, ExportDataType.favoriteAuthors)) '$favoriteAuthors 位本地收藏作者',
-      if (include(searchHistories, ExportDataType.searchHistories)) '$searchHistories 条漫画搜索历史',
-      if (include(appSetting, ExportDataType.appSetting)) '$appSetting 条设置项',
+      if (include(searchHistories, ExportDataType.searchHistories)) '$searchHistories 條漫畫搜尋歷史',
+      if (include(appSetting, ExportDataType.appSetting)) '$appSetting 條設定項',
     ];
     return titles.join('、');
   }

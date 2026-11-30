@@ -49,11 +49,11 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
     bool add(String newGroupName) {
       newGroupName = newGroupName.trim();
       if (newGroupName.isEmpty) {
-        Fluttertoast.showToast(msg: '分组名不能为空');
+        Fluttertoast.showToast(msg: '分組名不能為空');
         return false;
       }
       if (!FavoriteGroup.isValidName(newGroupName)) {
-        Fluttertoast.showToast(msg: '不允许使用 "$newGroupName" 作为分组名');
+        Fluttertoast.showToast(msg: '不允許使用 "$newGroupName" 作為分組名');
         return false;
       }
       if (_groups.where((g) => g.group.groupName == newGroupName).isNotEmpty) {
@@ -72,7 +72,7 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
     await showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('创建新分组'),
+        title: Text('建立新分組'),
         content: SizedBox(
           width: getDialogContentMaxWidth(context),
           child: TextField(
@@ -81,13 +81,13 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
             autofocus: true,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(vertical: 5),
-              labelText: '新分组名',
+              labelText: '新分組名',
             ),
           ),
         ),
         actions: [
           TextButton(
-            child: Text('确定'),
+            child: Text('確定'),
             onPressed: () {
               var ok = add(controller.text.trim());
               if (ok) {
@@ -103,22 +103,22 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
 
   Future<void> _renameGroup(_FavoriteGroupWithOrigin group, int index) async {
     if (group.group.groupName == '') {
-      Fluttertoast.showToast(msg: '不可编辑默认分组');
+      Fluttertoast.showToast(msg: '不可編輯預設分組');
       return;
     }
 
     bool rename(String newGroupName) {
       newGroupName = newGroupName.trim();
       if (newGroupName == group.group.groupName) {
-        Fluttertoast.showToast(msg: '分组名没有变更');
+        Fluttertoast.showToast(msg: '分組名沒有變更');
         return false;
       }
       if (newGroupName.isEmpty) {
-        Fluttertoast.showToast(msg: '分组名不能为空');
+        Fluttertoast.showToast(msg: '分組名不能為空');
         return false;
       }
       if (!FavoriteGroup.isValidName(newGroupName)) {
-        Fluttertoast.showToast(msg: '不允许使用 "$newGroupName" 作为分组名');
+        Fluttertoast.showToast(msg: '不允許使用 "$newGroupName" 作為分組名');
         return false;
       }
       if (_groups.where((g) => g.group.groupName == newGroupName).isNotEmpty) {
@@ -139,7 +139,7 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
     await showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('重命名 "${group.group.groupName}" 分组'),
+        title: Text('重新命名 "${group.group.groupName}" 分組'),
         content: SizedBox(
           width: getDialogContentMaxWidth(context),
           child: TextField(
@@ -148,13 +148,13 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
             autofocus: true,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(vertical: 5),
-              labelText: '新分组名',
+              labelText: '新分組名',
             ),
           ),
         ),
         actions: [
           TextButton(
-            child: Text('确定'),
+            child: Text('確定'),
             onPressed: () {
               var ok = rename(controller.text.trim());
               if (ok) {
@@ -184,17 +184,17 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
     ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('删除分组'),
+        title: Text('刪除分組'),
         content: isEmptyGroup
-            ? Text('是否删除 "${group.group.groupName}" 分组？') //
-            : Text('"${group.group.groupName}" 分组' + //
-                (group.group.groupName == group.origin!.groupName ? '' : ' (原为 "${group.origin!.groupName}" 分组) ') +
-                '内仍存有 $mangaCount 部漫画，这些漫画将被移至默认分组或被删除，确定继续删除该分组？'),
+            ? Text('是否刪除 "${group.group.groupName}" 分組？') //
+            : Text('"${group.group.groupName}" 分組' + //
+                (group.group.groupName == group.origin!.groupName ? '' : ' (原為 "${group.origin!.groupName}" 分組) ') +
+                '內仍存有 $mangaCount 部漫畫，這些漫畫將被移至預設分組或被刪除，確定繼續刪除該分組？'),
         actions: [
-          if (isEmptyGroup) TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop(true)),
+          if (isEmptyGroup) TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop(true)),
           if (!isEmptyGroup) ...[
-            TextButton(child: Text('移动漫画后删除'), onPressed: () => callAll([() => moveMangas = true, () => Navigator.of(c).pop(true)])),
-            TextButton(child: Text('删除漫画后删除'), onPressed: () => callAll([() => moveMangas = false, () => Navigator.of(c).pop(true)])),
+            TextButton(child: Text('移動漫畫後刪除'), onPressed: () => callAll([() => moveMangas = true, () => Navigator.of(c).pop(true)])),
+            TextButton(child: Text('刪除漫畫後刪除'), onPressed: () => callAll([() => moveMangas = false, () => Navigator.of(c).pop(true)])),
           ],
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
         ],
@@ -263,7 +263,7 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
     } catch (e, s) {
       // unreachable
       globalLogger.e('_saveGroup (FavoriteGroupPage)', e, s);
-      Fluttertoast.showToast(msg: '无法保存对收藏分组的修改');
+      Fluttertoast.showToast(msg: '無法儲存對收藏分組的修改');
     } finally {
       _saving = false;
       if (mounted) setState(() {});
@@ -280,11 +280,11 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
         var ok = await showDialog<bool>(
           context: context,
           builder: (c) => AlertDialog(
-            title: Text('离开确认'),
-            content: Text('当前分组修改结果尚未保存，是否离开？'),
+            title: Text('離開確認'),
+            content: Text('當前分組修改結果尚未儲存，是否離開？'),
             actions: [
-              TextButton(child: Text('离开'), onPressed: () => Navigator.of(c).pop(true)),
-              TextButton(child: Text('去保存'), onPressed: () => Navigator.of(c).pop(false)),
+              TextButton(child: Text('離開'), onPressed: () => Navigator.of(c).pop(true)),
+              TextButton(child: Text('去儲存'), onPressed: () => Navigator.of(c).pop(false)),
             ],
           ),
         );
@@ -295,22 +295,22 @@ class _FavoriteGroupPageState extends State<FavoriteGroupPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('管理收藏分组'),
+          title: Text('管理收藏分組'),
           leading: AppBarActionButton.leading(context: context),
           actions: [
             AppBarActionButton(
               icon: Icon(MdiIcons.folderPlusOutline),
-              tooltip: '创建新分组',
+              tooltip: '建立新分組',
               onPressed: _saving ? null : () => _addGroup(),
             ),
             AppBarActionButton(
               icon: Icon(Icons.settings_backup_restore),
-              tooltip: '还原修改',
+              tooltip: '還原修改',
               onPressed: _saving ? null : () => _restore(),
             ),
             AppBarActionButton(
               icon: Icon(Icons.check),
-              tooltip: '保存修改',
+              tooltip: '儲存修改',
               onPressed: _saving ? null : () => _saveGroups(),
             ),
           ],

@@ -31,7 +31,7 @@ class _MangaRandomPageState extends State<MangaRandomPage> {
           themeData: CustomPageRouteTheme.of(context),
           builder: (c) => MangaPage(
             id: mid,
-            title: '漫画 mid: $mid',
+            title: '漫畫 mid: $mid',
             url: url,
           ),
         ),
@@ -41,11 +41,11 @@ class _MangaRandomPageState extends State<MangaRandomPage> {
       showDialog(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('随机漫画'),
-          content: Text('无法获取随机漫画：${we.text}。'),
+          title: Text('隨機漫畫'),
+          content: Text('無法獲取隨機漫畫：${we.text}。'),
           actions: [
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () {
                 Navigator.of(c).pop(); // 本对话框
                 Navigator.of(context).pop(); // 本页
@@ -61,7 +61,7 @@ class _MangaRandomPageState extends State<MangaRandomPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('随机漫画'),
+        title: Text('隨機漫畫'),
         leading: AppBarActionButton.leading(context: context),
       ),
       body: Center(

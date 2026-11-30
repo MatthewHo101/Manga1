@@ -19,12 +19,12 @@ class _SepRankingPageState extends State<SepRankingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('漫画排行榜'),
+        title: Text('漫畫排行榜'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: true),
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

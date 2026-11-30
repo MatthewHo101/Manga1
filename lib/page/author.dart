@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -97,7 +98,7 @@ class _AuthorPageState extends State<AuthorPage> {
     try {
       var result = await client.getAuthor(aid: widget.id);
       if (result.data.name == '') {
-        throw SpecialException('未知错误'); // <<< 获取的作者数据有问题
+        throw SpecialException('未知錯誤'); // <<< 获取的作者数据有问题
       }
       _data = null;
       _error = '';
@@ -168,7 +169,7 @@ class _AuthorPageState extends State<AuthorPage> {
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('相关作者'),
+        title: Text('相關作者'),
         children: [
           for (var author in _data!.relatedAuthors)
             TextDialogOption(
@@ -198,10 +199,10 @@ class _AuthorPageState extends State<AuthorPage> {
       builder: (c) => SimpleDialog(
         title: Text(_data!.name),
         children: [
-          if (_data!.alias.trim().isEmpty || _data!.alias != '暂无')
+          if (_data!.alias.trim().isEmpty || _data!.alias != '暫無')
             IconTextDialogOption(
               icon: Icon(Icons.copy),
-              text: Text('复制作者别名'),
+              text: Text('復製作者別名'),
               onPressed: () {
                 Navigator.of(c).pop();
                 copyText(_data!.alias.trim(), showToast: true);
@@ -209,12 +210,12 @@ class _AuthorPageState extends State<AuthorPage> {
             ),
           IconTextDialogOption(
             icon: Icon(Icons.copy),
-            text: Text('复制作者介绍'),
+            text: Text('復製作者介紹'),
             onPressed: () async {
               Navigator.of(c).pop();
               copyText(_data!.introduction, showToast: false);
               await Fluttertoast.cancel();
-              Fluttertoast.showToast(msg: '作者介绍已经复制到剪贴板');
+              Fluttertoast.showToast(msg: '作者介紹已經複製到剪貼簿');
             },
           ),
         ],
@@ -233,7 +234,7 @@ class _AuthorPageState extends State<AuthorPage> {
         children: [
           IconTextDialogOption(
             icon: Icon(MdiIcons.bookOutline),
-            text: Text('查看该漫画'),
+            text: Text('檢視該漫畫'),
             onPressed: () {
               Navigator.of(c).pop();
               Navigator.of(context).push(
@@ -246,12 +247,12 @@ class _AuthorPageState extends State<AuthorPage> {
           ),
           IconTextDialogOption(
             icon: Icon(Icons.copy),
-            text: Text('复制漫画标题'),
+            text: Text('複製漫畫標題'),
             onPressed: () => copyText(title, showToast: true),
           ),
           IconTextDialogOption(
             icon: Icon(Icons.open_in_browser),
-            text: Text('用浏览器打开'),
+            text: Text('用瀏覽器開啟'),
             onPressed: () {
               Navigator.of(c).pop();
               launchInBrowser(context: context, url: url);
@@ -271,7 +272,7 @@ class _AuthorPageState extends State<AuthorPage> {
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.open_in_browser),
-            tooltip: '用浏览器打开',
+            tooltip: '用瀏覽器開啟',
             onPressed: () => launchInBrowser(
               context: context,
               url: _data?.url ?? widget.url,
@@ -291,7 +292,7 @@ class _AuthorPageState extends State<AuthorPage> {
           isLoading: _loading,
           errorText: _error,
           isEmpty: _data == null,
-          setting: PlaceholderSetting().copyWithChinese(),
+          setting: PlaceholderSetting().copyWithTraditionalChinese(),
           onRefresh: () => _loadData(),
           childBuilder: (c) => NestedScrollView(
             headerSliverBuilder: (c, o) => [
@@ -333,7 +334,7 @@ class _AuthorPageState extends State<AuthorPage> {
                               context: context,
                               builder: (c) => ImageViewerPage(
                                 url: _data!.cover,
-                                title: '作者头像',
+                                title: '作者頭像',
                               ),
                             ),
                           ),
@@ -352,31 +353,31 @@ class _AuthorPageState extends State<AuthorPage> {
                           children: [
                             IconText(
                               icon: Icon(Icons.place, size: 20, color: Colors.orange),
-                              text: Text('地区：${_data!.zone}'),
+                              text: Text('地區：${_data!.zone}'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 2.8),
                             ),
                             IconText(
                               icon: Icon(Icons.edit, size: 20, color: Colors.orange),
-                              text: Text('共收录 ${_data!.mangaCount} 部漫画'),
+                              text: Text('共收錄 ${_data!.mangaCount} 部漫畫'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 2.8),
                             ),
                             IconText(
                               icon: Icon(Icons.stars, size: 20, color: Colors.orange),
-                              text: Text('平均评分 ${_data!.averageScore} / 最高评分 ${_data!.highestScore}'),
+                              text: Text('平均評分 ${_data!.averageScore} / 最高評分 ${_data!.highestScore}'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 2.8),
                             ),
                             IconText(
                               icon: Icon(Icons.trending_up, size: 20, color: Colors.orange),
-                              text: Text('人气指数 ${_data!.popularity}'),
+                              text: Text('人氣指數 ${_data!.popularity}'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 2.8),
                             ),
                             IconText(
                               icon: Icon(MdiIcons.update, size: 20, color: Colors.orange),
-                              text: Text('收录更新于 ${_data!.formattedNewestDate}'),
+                              text: Text('收錄更新於 ${_data!.formattedNewestDate}'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 2.8),
                             ),
@@ -395,19 +396,19 @@ class _AuthorPageState extends State<AuthorPage> {
                   color: Colors.white,
                   child: ActionRowView.four(
                     action1: ActionItem(
-                      text: _favoriteAuthor == null ? '收藏作者' : '查看收藏',
+                      text: _favoriteAuthor == null ? '收藏作者' : '檢視收藏',
                       icon: _favoriteAuthor == null ? Icons.bookmark_border : Icons.bookmark,
                       action: () => _favorite(),
                       longPress: () => _favorite(),
                     ),
                     action2: ActionItem(
-                      text: '相关作者',
+                      text: '相關作者',
                       icon: Icons.people,
                       action: () => _showRelatedAuthorsPopupMenu(),
                       longPress: () => _showRelatedAuthorsPopupMenu(),
                     ),
                     action3: ActionItem(
-                      text: '作者详情',
+                      text: '作者詳情',
                       icon: Icons.subject,
                       action: () => Navigator.of(context).push(
                         CustomPageRoute(
@@ -459,7 +460,7 @@ class _AuthorPageState extends State<AuthorPage> {
                                       ),
                                       SizedBox(height: 1),
                                       Text(
-                                        '  最新收录的漫画 (${_data!.formattedNewestDate}) & 评分最高的漫画 (${_data!.highestScore})',
+                                        '  最新收錄的漫畫 (${_data!.formattedNewestDate}) & 評分最高的漫畫 (${_data!.highestScore})',
                                         style: Theme.of(context).textTheme.bodyText2!.copyWith(fontSize: 13),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -489,7 +490,7 @@ class _AuthorPageState extends State<AuthorPage> {
                                       ),
                                       SizedBox(height: 1),
                                       Text(
-                                        '  评分最高的漫画 (${_data!.highestScore})',
+                                        '  評分最高的漫畫 (${_data!.highestScore})',
                                         style: Theme.of(context).textTheme.bodyText2!.copyWith(fontSize: 13),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -524,7 +525,7 @@ class _AuthorPageState extends State<AuthorPage> {
                                       ),
                                       SizedBox(height: 1),
                                       Text(
-                                        '  最新收录的漫画 (${_data!.formattedNewestDate})',
+                                        '  最新收錄的漫畫 (${_data!.formattedNewestDate})',
                                         style: Theme.of(context).textTheme.bodyText2!.copyWith(fontSize: 13),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -551,8 +552,8 @@ class _AuthorPageState extends State<AuthorPage> {
                           width: MediaQuery.of(context).size.width,
                           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                           child: Text(
-                            '作者别名：${_data!.alias}\n'
-                            '作者介绍：${_data!.introduction.trim().isEmpty ? '暂无' : _data!.introduction.trim()}',
+                            '作者別名：${_data!.alias}\n'
+                            '作者介紹：${_data!.introduction.trim().isEmpty ? '暂无' : _data!.introduction.trim()}',
                             style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 15, height: 1.5),
                           ),
                         ),
@@ -578,7 +579,7 @@ class _AuthorPageState extends State<AuthorPage> {
                     child: PreferredSize(
                       preferredSize: Size.fromHeight(26.0 + 5 * 2 + 1), // height: 26, padding: vertical_5, extra: divider_1
                       child: ListHintView.textWidget(
-                        leftText: '全部漫画 (共 $_total 部)',
+                        leftText: '全部漫畫 (共 $_total 部)',
                         rightWidget: OptionPopupView<MangaOrder>(
                           items: const [MangaOrder.byPopular, MangaOrder.byNew, MangaOrder.byUpdate],
                           value: _currOrder,
@@ -621,7 +622,7 @@ class _AuthorPageState extends State<AuthorPage> {
                   scrollbarCrossAxisMargin: 2,
                   scrollbarExtraMargin: EdgeInsets.only(top: NestedScrollView.sliverOverlapAbsorberHandleFor(c).layoutExtent ?? 0),
                   refreshNotificationPredicate: (n) => false /* disable refresh */,
-                  placeholderSetting: PlaceholderSetting().copyWithChinese(),
+                  placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
                   onPlaceholderStateChanged: (_, __) => _fabController.hide(),
                   refreshFirst: true /* <<< refresh first */,
                   clearWhenRefresh: false,

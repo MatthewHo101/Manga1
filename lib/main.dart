@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ Future<void> main() async {
   globalLogger = ExtendedLogger(filter: ProductionFilter(), printer: PreferredPrinter());
   CustomPageRouteTheme.allowThrowingUnsafeAncestorException = false;
   SplashPage.preserve(WidgetsFlutterBinding.ensureInitialized());
-  await SplashPage.prepare();
+  await Future.wait([SplashPage.prepare(), loadChineseDictionary()]);
 
   runApp(const MyApp());
 }
@@ -39,10 +40,8 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('ja', 'JP'),
-        Locale('zh', 'CN'),
-      ],
+      locale: const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'TW'),
+      supportedLocales: const [Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'TW')],
       home: SplashPage(home: IndexPage()),
       builder: (context, child) => CustomPageRouteTheme(
         data: CustomPageRouteThemeData(
@@ -62,7 +61,7 @@ class MyApp extends StatelessWidget {
               switchDuration: Duration(milliseconds: 200),
               switchReverseDuration: Duration(milliseconds: 200),
               switchLayoutBuilder: switchLayoutBuilderWithSwitchedFlag,
-            ).copyWithChinese(),
+            ).copyWithTraditionalChinese(),
             child: child!,
           ),
         ),

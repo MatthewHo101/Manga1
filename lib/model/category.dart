@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'dart:ui';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -13,7 +14,7 @@ class Category {
 
   const Category({required this.name, required this.title, required this.url, required this.cover});
 
-  factory Category.fromJson(Map<String, dynamic> json) => _$CategoryFromJson(json);
+  factory Category.fromJson(Map<String, dynamic> json) => _$CategoryFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$CategoryToJson(this);
 
@@ -30,7 +31,7 @@ class CategoryList {
 
   const CategoryList({required this.genres, required this.ages, required this.zones});
 
-  factory CategoryList.fromJson(Map<String, dynamic> json) => _$CategoryListFromJson(json);
+  factory CategoryList.fromJson(Map<String, dynamic> json) => _$CategoryListFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$CategoryListToJson(this);
 }
@@ -88,7 +89,7 @@ final allAges = <TinyCategory>[
   const TinyCategory(title: '少年', name: 'shaonian'),
   const TinyCategory(title: '少女', name: 'shaonv'),
   const TinyCategory(title: '青年', name: 'qingnian'),
-  const TinyCategory(title: '儿童', name: 'ertong'),
+  const TinyCategory(title: '兒童', name: 'ertong'),
   const TinyCategory(title: '通用', name: 'tongyong'),
 ];
 
@@ -96,18 +97,18 @@ final allAges = <TinyCategory>[
 final allZones = <TinyCategory>[
   const TinyCategory(title: '全部', name: 'all'),
   const TinyCategory(title: '日本', name: 'japan'),
-  const TinyCategory(title: '内地', name: 'china'),
-  const TinyCategory(title: '港台', name: 'hongkong'),
-  const TinyCategory(title: '欧美', name: 'europe'),
-  const TinyCategory(title: '韩国', name: 'korea'),
+  const TinyCategory(title: '內地', name: 'china'),
+  const TinyCategory(title: '港臺', name: 'hongkong'),
+  const TinyCategory(title: '歐美', name: 'europe'),
+  const TinyCategory(title: '韓國', name: 'korea'),
   const TinyCategory(title: '其它', name: 'other'),
 ];
 
 // 按进度
 final allStatuses = <TinyCategory>[
   const TinyCategory(title: '全部', name: 'all'),
-  const TinyCategory(title: '连载', name: 'lianzai'),
-  const TinyCategory(title: '完结', name: 'wanjie'),
+  const TinyCategory(title: '連載', name: 'lianzai'),
+  const TinyCategory(title: '完結', name: 'wanjie'),
 ];
 
 // 排行榜周期
@@ -115,7 +116,7 @@ final allRankingDurations = <TinyCategory>[
   const TinyCategory(title: '日排行', name: 'day'),
   const TinyCategory(title: '周排行', name: 'week'),
   const TinyCategory(title: '月排行', name: 'month'),
-  const TinyCategory(title: '总排行', name: 'total'),
+  const TinyCategory(title: '總排行', name: 'total'),
 ];
 
 // 排行榜类型

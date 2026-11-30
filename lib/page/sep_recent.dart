@@ -24,7 +24,7 @@ class _SepRecentPageState extends State<SepRecentPage> {
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:manhuagui_flutter/model/common.dart';
 
@@ -14,7 +15,7 @@ class Message {
 
   const Message({required this.mid, required this.title, required this.notification, required this.newVersion, required this.createdAt, required this.updatedAt});
 
-  factory Message.fromJson(Map<String, dynamic> json) => _$MessageFromJson(json);
+  factory Message.fromJson(Map<String, dynamic> json) => _$MessageFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MessageToJson(this);
 
@@ -33,7 +34,7 @@ class NotificationContent {
 
   const NotificationContent({required this.content, required this.dismissible, required this.link});
 
-  factory NotificationContent.fromJson(Map<String, dynamic> json) => _$NotificationContentFromJson(json);
+  factory NotificationContent.fromJson(Map<String, dynamic> json) => _$NotificationContentFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$NotificationContentToJson(this);
 }
@@ -47,7 +48,7 @@ class NewVersionContent {
 
   const NewVersionContent({required this.version, required this.mustUpgrade, required this.changeLogs, required this.releasePage});
 
-  factory NewVersionContent.fromJson(Map<String, dynamic> json) => _$NewVersionContentFromJson(json);
+  factory NewVersionContent.fromJson(Map<String, dynamic> json) => _$NewVersionContentFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$NewVersionContentToJson(this);
 }
@@ -61,7 +62,7 @@ class LatestMessage {
 
   const LatestMessage({required this.notification, required this.newVersion, required this.notDismissibleNotification, required this.mustUpgradeNewVersion});
 
-  factory LatestMessage.fromJson(Map<String, dynamic> json) => _$LatestMessageFromJson(json);
+  factory LatestMessage.fromJson(Map<String, dynamic> json) => _$LatestMessageFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$LatestMessageToJson(this);
 }

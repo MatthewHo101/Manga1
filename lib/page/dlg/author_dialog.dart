@@ -46,18 +46,18 @@ void showPopupMenuForAuthorList({
         /// 基本选项
         IconTextDialogOption(
           icon: Icon(Icons.person),
-          text: Text('查看该作者'),
+          text: Text('檢視該作者'),
           popWhenPress: c,
           onPressed: () => helper.gotoAuthorPage(),
         ),
         IconTextDialogOption(
           icon: Icon(Icons.copy),
-          text: Text('复制作者名'),
+          text: Text('復製作者名'),
           onPressed: () => copyText(authorName, showToast: true),
         ),
         IconTextDialogOption(
           icon: Icon(Icons.open_in_browser),
-          text: Text('用浏览器打开'),
+          text: Text('用瀏覽器開啟'),
           onPressed: () => launchInBrowser(context: context, url: authorUrl),
         ),
         Divider(height: 16, thickness: 1),
@@ -65,7 +65,7 @@ void showPopupMenuForAuthorList({
         /// 收藏
         IconTextDialogOption(
           icon: Icon(!nowInFavorite ? CustomIcons.bookmark_plus : CustomIcons.bookmark_minus),
-          text: Text(!nowInFavorite ? '添加本地收藏' : '取消本地收藏'),
+          text: Text(!nowInFavorite ? '新增本地收藏' : '取消本地收藏'),
           onPressed: () => !nowInFavorite //
               ? helper.addFavorite(onAdded: (_) => inFavoriteSetter?.call(true), fromFavoriteList: fromFavoriteList, fromAuthorPage: false)
               : helper.removeFavorite(onRemoved: () => inFavoriteSetter?.call(false), fromFavoriteList: fromFavoriteList, fromAuthorPage: false),
@@ -127,7 +127,7 @@ void showPopupMenuForAuthorFavorite({
         if (favoriteAuthor == null)
           IconTextDialogOption(
             icon: Icon(Icons.bookmark_border),
-            text: Text('添加本地收藏'),
+            text: Text('新增本地收藏'),
             popWhenPress: c,
             onPressed: () => helper.addFavorite(onAdded: favoriteSetter, fromFavoriteList: false, fromAuthorPage: true),
           ),
@@ -145,14 +145,14 @@ void showPopupMenuForAuthorFavorite({
           IconTextDialogOption(
             icon: Icon(MdiIcons.commentBookmark),
             text: Flexible(
-              child: Text('当前收藏备注：${favoriteAuthor.remark.trim().isEmpty ? '暂无' : favoriteAuthor.remark.trim()}', maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text('當前收藏備註：${favoriteAuthor.remark.trim().isEmpty ? '暂无' : favoriteAuthor.remark.trim()}', maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             popWhenPress: c,
             onPressed: () => helper.updateFavRemark(oldFavorite: favoriteAuthor, onUpdated: favoriteSetter, showSnackBar: true, fromFavoriteList: false, fromAuthorPage: true),
           ),
         IconTextDialogOption(
           icon: Icon(Icons.people),
-          text: Text('查看已收藏的作者'),
+          text: Text('檢視已收藏的作者'),
           popWhenPress: c,
           onPressed: () => helper.gotoFavoritesPage(),
         ),
@@ -195,17 +195,17 @@ class _DialogHelper {
           }
           var ok = await showYesNoAlertDialog(
             context: context,
-            title: Text('收藏漫画作者'),
-            content: Text('是否放弃当前的输入并不做任何变更？'),
-            yesText: Text('放弃'),
-            noText: Text('继续编辑'),
+            title: Text('收藏漫畫作者'),
+            content: Text('是否放棄當前的輸入並不做任何變更？'),
+            yesText: Text('放棄'),
+            noText: Text('繼續編輯'),
             reverseYesNoOrder: true,
           );
           return ok == true;
         },
         child: StatefulBuilder(
           builder: (c, _setState) => AlertDialog(
-            title: Text('收藏漫画作者'),
+            title: Text('收藏漫畫作者'),
             content: SizedBox(
               width: getDialogContentMaxWidth(context),
               child: TextField(
@@ -214,13 +214,13 @@ class _DialogHelper {
                 autofocus: true,
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.symmetric(vertical: 5),
-                  labelText: '作者备注',
+                  labelText: '作者備註',
                   icon: Icon(MdiIcons.commentBookmarkOutline),
                 ),
               ),
             ),
             actions: [
-              TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).maybePop(true)),
+              TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).maybePop(true)),
               TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
             ],
           ),
@@ -248,16 +248,16 @@ class _DialogHelper {
           }
           var ok = await showYesNoAlertDialog(
             context: context,
-            title: Text('修改收藏备注'),
-            content: Text('是否放弃当前的输入并不做任何变更？'),
-            yesText: Text('放弃'),
-            noText: Text('继续编辑'),
+            title: Text('修改收藏備註'),
+            content: Text('是否放棄當前的輸入並不做任何變更？'),
+            yesText: Text('放棄'),
+            noText: Text('繼續編輯'),
             reverseYesNoOrder: true,
           );
           return ok == true;
         },
         child: AlertDialog(
-          title: Text('修改收藏备注'),
+          title: Text('修改收藏備註'),
           content: SizedBox(
             width: getDialogContentMaxWidth(context),
             child: TextField(
@@ -266,7 +266,7 @@ class _DialogHelper {
               autofocus: true,
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.symmetric(vertical: 5),
-                labelText: '作者备注',
+                labelText: '作者備註',
                 icon: Icon(MdiIcons.commentBookmarkOutline),
               ),
             ),
@@ -274,21 +274,21 @@ class _DialogHelper {
           actions: [
             if (remark.isNotEmpty)
               TextButton(
-                child: Text('查看原备注'),
+                child: Text('檢視原備註'),
                 onPressed: () => showYesNoAlertDialog(
                   context: context,
-                  title: Text('收藏备注'),
+                  title: Text('收藏備註'),
                   content: Text(remark),
-                  yesText: Text('复制'),
-                  noText: Text('关闭'),
+                  yesText: Text('複製'),
+                  noText: Text('關閉'),
                   yesOnPressed: (c) => copyText(remark, showToast: true),
                 ),
               ),
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () async {
                 if (controller.text.trim() == remark) {
-                  Fluttertoast.showToast(msg: '备注没有变更');
+                  Fluttertoast.showToast(msg: '備註沒有變更');
                 } else {
                   Navigator.of(c).pop(true);
                 }
@@ -363,7 +363,7 @@ class _DialogHelper {
     await FavoriteDao.addOrUpdateAuthor(username: LOCAL_LIBRARY, author: newFavorite);
     onAdded?.call(newFavorite);
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已收藏漫画作者')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已收藏漫畫作者')));
     EventBusManager.instance.fire(FavoriteAuthorUpdatedEvent(authorId: authorId, reason: UpdateReason.added, fromFavoritePage: fromFavoriteList, fromAuthorPage: fromAuthorPage));
   }
 
@@ -377,7 +377,7 @@ class _DialogHelper {
     await FavoriteDao.deleteAuthor(username: LOCAL_LIBRARY, aid: authorId);
     onRemoved?.call();
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已取消收藏漫画作者')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已取消收藏漫畫作者')));
     EventBusManager.instance.fire(FavoriteAuthorUpdatedEvent(authorId: authorId, reason: UpdateReason.deleted, fromFavoritePage: fromFavoriteList, fromAuthorPage: fromAuthorPage));
   }
 
@@ -400,7 +400,7 @@ class _DialogHelper {
     onUpdated(newFavorite);
     if (showSnackBar) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(remark == '' ? '已删除收藏备注' : '已将备注修改为 "$remark"')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(remark == '' ? '已刪除收藏備註' : '已將備註修改為 "$remark"')));
     }
     EventBusManager.instance.fire(FavoriteAuthorUpdatedEvent(authorId: authorId, reason: UpdateReason.updated, fromFavoritePage: fromFavoriteList, fromAuthorPage: fromAuthorPage));
   }

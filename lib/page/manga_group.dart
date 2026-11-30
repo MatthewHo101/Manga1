@@ -31,7 +31,7 @@ class _MangaGroupPageState extends State<MangaGroupPage> {
   Widget build(BuildContext context) {
     return DrawerScaffold(
       appBar: AppBar(
-        title: Text('漫画分组'),
+        title: Text('漫畫分組'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
       ),
       drawer: AppDrawer(

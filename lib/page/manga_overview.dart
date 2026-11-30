@@ -67,12 +67,12 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
   Future<void> _toLoadAllImages() async {
     var ok = await showYesNoAlertDialog(
       context: context,
-      title: Text('加载所有图片'),
+      title: Text('載入所有圖片'),
       content: Text(
-        '当前章节页面一览页中显示的图片来自本地缓存或章节下载，是否在线加载全部页面图片？\n\n'
-        '提示：如果加载所有图片，可能会让本应用在短时间内发出大量请求，有较低概率会导致当前IP被漫画柜封禁。',
+        '當前章節頁面一覽頁中顯示的圖片來自本地快取或章節下載，是否線上載入全部頁面圖片？\n\n'
+        '提示：如果載入所有圖片，可能會讓本應用在短時間內發出大量請求，有較低機率會導致當前IP被漫畫櫃封禁。',
       ),
-      yesText: Text('确定'),
+      yesText: Text('確定'),
       noText: Text('取消'),
     );
     if (ok == true) {
@@ -102,12 +102,12 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
   void _showHintForLoadingAllImages() {
     showYesNoAlertDialog(
       context: context,
-      title: Text('加载所有图片'),
+      title: Text('載入所有圖片'),
       content: Text(
-        '当前章节页面一览页中显示的所有图片均来自本地缓存、章节下载、或网络在线加载。\n\n'
-        '提示：当前模式下可忽略页数限制进行页面预加载。',
+        '當前章節頁面一覽頁中顯示的所有圖片均來自本地快取、章節下載、或網路線上載入。\n\n'
+        '提示：當前模式下可忽略頁數限制進行頁面預載入。',
       ),
-      yesText: Text('确定'),
+      yesText: Text('確定'),
       noText: null,
     );
   }
@@ -116,11 +116,11 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
     showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('跳转确认'),
-        content: Text('是否跳转并查看第${index + 1}页？'),
+        title: Text('跳轉確認'),
+        content: Text('是否跳轉並檢視第${index + 1}頁？'),
         actions: [
           TextButton(
-            child: Text('跳转'),
+            child: Text('跳轉'),
             onPressed: () {
               Navigator.of(c).pop();
               widget.onJumpRequested.call(context, index);
@@ -148,7 +148,7 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
           contentPadding: EdgeInsets.zero,
           content: CircularProgressDialogOption(
             progress: CircularProgressIndicator(),
-            child: Text('正在保存图片...'),
+            child: Text('正在儲存圖片...'),
           ),
         ),
       ),
@@ -158,14 +158,14 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
     var results = <String>[];
     for (var i in indices) {
       if (canceled) {
-        results.add('第${i + 1}页：已取消');
+        results.add('第${i + 1}頁：已取消');
       } else {
         var url = widget.imageUrls[i];
         var f = await downloadImageToGallery(url);
         if (f != null) {
-          results.add('第${i + 1}页：已保存至 ${f.path}');
+          results.add('第${i + 1}頁：已儲存至 ${f.path}');
         } else {
-          results.add('第${i + 1}页：无法保存第${i + 1}页');
+          results.add('第${i + 1}頁：無法儲存第${i + 1}頁');
         }
       }
     }
@@ -175,10 +175,10 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
     }
     showYesNoAlertDialog(
       context: context,
-      title: Text('图片保存结果'),
+      title: Text('圖片儲存結果'),
       scrollable: true,
       content: Text(results.join('\n')),
-      yesText: Text('确定'),
+      yesText: Text('確定'),
       noText: null,
     );
   }
@@ -187,7 +187,7 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
     // _msController.exitMultiSelectionMode(); // => 不退出多选模式
     indices.sort();
     var urls = indices.map((el) => '${widget.chapterUrl}#p=${el + 1}').join('\n');
-    shareText(text: '【${widget.mangaTitle} ${widget.chapterTitle}】第${indices.map((el) => el + 1).join(',')}页\n$urls');
+    shareText(text: '【${widget.mangaTitle} ${widget.chapterTitle}】第${indices.map((el) => el + 1).join(',')}頁\n$urls');
   }
 
   Future<void> _shareImages(List<int> indices) async {
@@ -197,7 +197,7 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
     for (var index in indices) {
       var filepath = await getCachedOrDownloadedChapterPageFilePath(mangaId: widget.mangaId, chapterId: widget.chapterId, pageIndex: index, url: widget.imageUrls[index]);
       if (filepath == null) {
-        Fluttertoast.showToast(msg: '第${index + 1}页未加载完成，无法分享图片');
+        Fluttertoast.showToast(msg: '第${index + 1}頁未載入完成，無法分享圖片');
         return;
       }
       filepaths.add(filepath);
@@ -253,7 +253,7 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
                     child: Center(
                       child: IconText(
                         icon: Icon(Icons.pending, color: Colors.grey),
-                        text: Text('未加载', style: Theme.of(context).textTheme.bodyText1!.copyWith(color: Colors.grey[600])),
+                        text: Text('未載入', style: Theme.of(context).textTheme.bodyText1!.copyWith(color: Colors.grey[600])),
                         space: 4,
                         alignment: IconTextAlignment.t2b,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -301,26 +301,26 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('${widget.chapterTitle} (共 ${widget.imageUrls.length} 页)'),
+          title: Text('${widget.chapterTitle} (共 ${widget.imageUrls.length} 頁)'),
           leading: AppBarActionButton.leading(context: context),
           actions: [
             if (!widget.loadAllImages)
               AppBarActionButton(
                 icon: Icon(CustomIcons.eye_sync),
-                tooltip: '当前仅加载已缓存和已下载的图片',
+                tooltip: '當前僅載入已快取和已下載的圖片',
                 onPressed: _toLoadAllImages,
               ),
             if (widget.loadAllImages)
               AppBarActionButton(
                 icon: Icon(CustomIcons.eye_public),
-                tooltip: '当前加载着所有图片',
+                tooltip: '當前載入著所有圖片',
                 onPressed: _showHintForLoadingAllImages,
               ),
             PopupMenuButton(
               child: Builder(
                 builder: (c) => AppBarActionButton(
                   icon: Icon(Icons.more_vert),
-                  tooltip: '更多选项',
+                  tooltip: '更多選項',
                   onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                 ),
               ),
@@ -329,7 +329,7 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
                   PopupMenuItem(
                     child: IconTextMenuItem(
                       _columns == column ? Icons.radio_button_on : Icons.radio_button_off,
-                      '显示$column列',
+                      '顯示$column列',
                     ),
                     onTap: () => mountedSetState(() => _columns = column),
                   ),
@@ -348,7 +348,7 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
                   child: IconText(
                     icon: Icon(Icons.import_contacts, color: Colors.black54),
                     text: Flexible(
-                      child: Text('该章节当前阅读至第${widget.currentIndex + 1}页，点击继续阅读该页。', maxLines: 1, overflow: TextOverflow.ellipsis),
+                      child: Text('該章節當前閱讀至第${widget.currentIndex + 1}頁，點選繼續閱讀該頁。', maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                     space: 10,
                   ),
@@ -406,24 +406,24 @@ class _MangaOverviewPageState extends State<MangaOverviewPage> {
           onCounterPressed: () {
             var indices = _msController.selectedItems.map((e) => e.value).toList();
             indices.sort();
-            var titles = indices.map((el) => '第${el + 1}页').toList();
+            var titles = indices.map((el) => '第${el + 1}頁').toList();
             var allKeys = List.generate(widget.imageUrls.length, (el) => ValueKey(el)).toList();
             MultiSelectionFabContainer.showCounterDialog(context, controller: _msController, selected: titles, allKeys: allKeys);
           },
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.download),
-              tooltip: '保存所有图片',
+              tooltip: '儲存所有圖片',
               onPressed: () => _downloadImages(_msController.selectedItems.map((e) => e.value).toList()),
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.share),
-              tooltip: '分享所有图片链接',
+              tooltip: '分享所有圖片連結',
               onPressed: () => _shareLinks(_msController.selectedItems.map((e) => e.value).toList()),
             ),
             MultiSelectionFabOption(
               child: Icon(MdiIcons.imageMove),
-              tooltip: '分享所有图片',
+              tooltip: '分享所有圖片',
               onPressed: () => _shareImages(_msController.selectedItems.map((e) => e.value).toList()),
             ),
           ],

@@ -46,7 +46,7 @@ class _MangaCarouselViewState extends State<MangaCarouselView> with AutomaticKee
             children: [
               Icon(Icons.clear_all, size: 42, color: Colors.grey),
               SizedBox(height: 10),
-              Text('暂无漫画推荐', style: Theme.of(context).textTheme.subtitle1!.copyWith(color: Colors.grey[600])),
+              Text('暫無漫畫推薦', style: Theme.of(context).textTheme.subtitle1!.copyWith(color: Colors.grey[600])),
             ],
           ),
         ),

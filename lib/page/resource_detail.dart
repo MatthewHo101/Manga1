@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -113,7 +114,7 @@ class _ResourceDetailPageState extends State<ResourceDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('资源访问详情'),
+        title: Text('資源訪問詳情'),
         leading: AppBarActionButton.leading(context: context),
       ),
       body: RefreshIndicator(
@@ -123,7 +124,7 @@ class _ResourceDetailPageState extends State<ResourceDetailPage> {
           isLoading: _loading,
           errorText: _error,
           isEmpty: _data == null,
-          setting: PlaceholderSetting().copyWithChinese(),
+          setting: PlaceholderSetting().copyWithTraditionalChinese(),
           onRefresh: () => _loadData(),
           childBuilder: (c) => ExtendedScrollbar(
             controller: _controller,
@@ -136,20 +137,20 @@ class _ResourceDetailPageState extends State<ResourceDetailPage> {
               physics: AlwaysScrollableScrollPhysics(),
               children: [
                 WarningTextView(
-                  text: '此处的 "资源" 指本第三方应用配套的后端服务器 (只用于数据请求)，因为服务器由个人维护，所以需要进行资源访问限流。',
+                  text: '此處的 "資源" 指本第三方應用配套的後端伺服器 (只用於資料請求)，因為伺服器由個人維護，所以需要進行資源訪問限流。',
                   isWarning: false,
                 ),
                 Padding(
                   padding: EdgeInsets.only(left: 20, right: 20, top: 5, bottom: 15),
                   child: DetailTableView(
                     rows: [
-                      DetailRow('时间窗口大小', '${_data!.window}s'),
-                      DetailRow('窗口内访问次数限制', _data!.limit),
-                      DetailRow('窗口内剩余访问次数', _data!.remaining),
-                      DetailRow('时间窗口重置时间', _data!.reset),
-                      DetailRow('重置后新增访问次数', _data!.quantum),
-                      DetailRow('资源访问限流策略', 'bucket: t=${_data!.policy}'),
-                      DetailRow('本次请求ID', _data!.requestID),
+                      DetailRow('時間視窗大小', '${_data!.window}s'),
+                      DetailRow('視窗內訪問次數限制', _data!.limit),
+                      DetailRow('視窗內剩餘訪問次數', _data!.remaining),
+                      DetailRow('時間視窗重置時間', _data!.reset),
+                      DetailRow('重置後新增訪問次數', _data!.quantum),
+                      DetailRow('資源訪問限流策略', 'bucket: t=${_data!.policy}'),
+                      DetailRow('本次請求ID', _data!.requestID),
                     ],
                     fractionColumnWidth: 0.4,
                     tableWidth: MediaQuery.of(context).size.width - MediaQuery.of(context).padding.horizontal - 40,

@@ -100,7 +100,7 @@ class HelpIconView extends StatelessWidget {
                       content: Text(hint),
                       actions: [
                         TextButton(
-                          child: Text('确定'),
+                          child: Text('確定'),
                           onPressed: () => Navigator.of(c).pop(),
                         ),
                       ],

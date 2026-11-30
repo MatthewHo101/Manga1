@@ -18,15 +18,15 @@ ParseResult parseDurationOrDateString(String text) {
 
   int? minutes, hours, days;
   String? duration, datetime;
-  if (text.contains('分钟前')) {
+  if (text.contains('分鐘前')) {
     minutes = int.tryParse(text.substring(0, text.length - 3));
     if (minutes != null) {
-      duration = minutes == 0 ? '不到1分钟前' : '$minutes分钟前';
+      duration = minutes == 0 ? '不到1分鐘前' : '$minutes分鐘前';
     }
-  } else if (text.contains('小时前')) {
+  } else if (text.contains('小時前')) {
     hours = int.tryParse(text.substring(0, text.length - 3));
     if (hours != null) {
-      duration = '$hours小时前';
+      duration = '$hours小時前';
     }
   } else if (text.contains('天前')) {
     days = int.tryParse(text.substring(0, text.length - 2));
@@ -88,12 +88,12 @@ String formatDatetimeAndDuration(DateTime datetime, FormatPattern pattern) {
       return '${duration.inDays}天前';
     }
     if (duration.inHours > 0) {
-      return '${duration.inHours}小时前';
+      return '${duration.inHours}小時前';
     }
     if (duration.inMinutes > 0) {
-      return '${duration.inMinutes}分钟前';
+      return '${duration.inMinutes}分鐘前';
     }
-    return '不到1分钟前';
+    return '不到1分鐘前';
   }
 
   switch (pattern) {

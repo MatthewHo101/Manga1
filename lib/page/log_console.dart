@@ -104,33 +104,33 @@ class _LogConsolePageState extends State<LogConsolePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('调试日志'),
+        title: const Text('除錯日誌'),
         leading: AppBarActionButton.leading(context: context),
         actions: [
           AppBarActionButton(
             icon: const Icon(Icons.ios_share),
-            tooltip: '导出日志',
+            tooltip: '匯出日誌',
             onPressed: () => showDialog(
               context: context,
               builder: (c) => SimpleDialog(
-                title: const Text('导出日志'),
+                title: const Text('匯出日誌'),
                 children: [
                   TextDialogOption(
-                    text: const Text('复制所有日志'),
+                    text: const Text('複製所有日誌'),
                     onPressed: () async {
                       Navigator.of(c).pop();
                       var logs = LogConsolePage._eventBuffer.map((e) => e.plainText).join('\n');
                       await copyText(logs, showToast: false);
-                      Fluttertoast.showToast(msg: '调试日志已复制');
+                      Fluttertoast.showToast(msg: '除錯日誌已複製');
                     },
                   ),
                   TextDialogOption(
-                    text: const Text('仅复制过滤后的日志'),
+                    text: const Text('僅複製過濾後的日誌'),
                     onPressed: () async {
                       Navigator.of(c).pop();
                       var logs = _filteredBuffer.map((e) => e.plainText).join('\n').trim();
                       await copyText(logs, showToast: false);
-                      Fluttertoast.showToast(msg: '调试日志已复制');
+                      Fluttertoast.showToast(msg: '除錯日誌已複製');
                     },
                   ),
                 ],
@@ -139,7 +139,7 @@ class _LogConsolePageState extends State<LogConsolePage> {
           ),
           AppBarActionButton(
             icon: const Icon(Icons.delete),
-            tooltip: '清空日志',
+            tooltip: '清空日誌',
             onPressed: () {
               _filteredBuffer.clear();
               LogConsolePage._eventBuffer.clear();
@@ -153,7 +153,7 @@ class _LogConsolePageState extends State<LogConsolePage> {
           Expanded(
             child: _filteredBuffer.isEmpty
                 ? Center(
-                    child: Text('当前日志为空'),
+                    child: Text('當前日誌為空'),
                   )
                 : ExtendedScrollbar(
                     controller: _scrollController,
@@ -190,7 +190,7 @@ class _LogConsolePageState extends State<LogConsolePage> {
                       controller: _filterController,
                       decoration: const InputDecoration(
                         border: OutlineInputBorder(),
-                        labelText: '过滤日志...',
+                        labelText: '過濾日誌...',
                       ),
                       style: const TextStyle(fontSize: 20),
                       onChanged: (s) => _updateFilteredBuffer(),

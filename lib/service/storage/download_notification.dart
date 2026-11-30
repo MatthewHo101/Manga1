@@ -23,7 +23,7 @@ class DownloadNotificationHelper {
     await _showNotification(
       id: mangaId,
       title: mangaTitle,
-      body: success ? '下载已完成' : '下载失败',
+      body: success ? '下載已完成' : '下載失敗',
       icon: NotificationManager.drawableStatSysDownloadDone,
       largeIcon: NotificationManager.mipMapIcLaunch,
       autoCancel: true,
@@ -53,10 +53,10 @@ class DownloadNotificationHelper {
 
     switch (progress.stage) {
       case DownloadMangaProgressStage.gettingManga:
-        await show('获取漫画信息中');
+        await show('獲取漫畫資訊中');
         break;
       case DownloadMangaProgressStage.gettingChapter:
-        await show('获取章节信息中');
+        await show('獲取章節資訊中');
         break;
       case DownloadMangaProgressStage.gotChapter:
       case DownloadMangaProgressStage.gotPage:

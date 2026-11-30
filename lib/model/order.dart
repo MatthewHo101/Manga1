@@ -43,9 +43,9 @@ extension MangaOrderExtension on MangaOrder {
   String toTitle() {
     switch (this) {
       case MangaOrder.byPopular:
-        return '人气最旺';
+        return '人氣最旺';
       case MangaOrder.byNew:
-        return '最新发布';
+        return '最新發布';
       case MangaOrder.byUpdate:
         return '最近更新';
     }
@@ -90,11 +90,11 @@ extension AuthorOrderExtension on AuthorOrder {
   String toTitle() {
     switch (this) {
       case AuthorOrder.byPopular:
-        return '人气最旺';
+        return '人氣最旺';
       case AuthorOrder.byComic:
         return '作品最多';
       case AuthorOrder.byNew:
-        return '最新收录';
+        return '最新收錄';
     }
   }
 

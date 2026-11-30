@@ -69,7 +69,7 @@ class _DetailTableViewState extends State<DetailTableView> {
       children: [
         TableRow(
           children: [
-            Padding(padding: widget.padding, child: Text('键', style: firstLineStyle)),
+            Padding(padding: widget.padding, child: Text('鍵', style: firstLineStyle)),
             Padding(padding: widget.padding, child: Text('值', style: firstLineStyle)),
           ],
         ),

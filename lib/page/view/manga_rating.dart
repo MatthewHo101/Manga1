@@ -31,7 +31,7 @@ class MangaRatingView extends StatelessWidget {
         ),
         SizedBox(height: 4),
         Text(
-          '平均评分: $averageScore，共 $scoreCount 人评分',
+          '平均評分: $averageScore，共 $scoreCount 人評分',
           style: Theme.of(context).textTheme.bodyText2,
         ),
       ],
@@ -54,7 +54,7 @@ class MangaRatingDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (perScores.length < 6) return const Text('暂无评分明细');
+    if (perScores.length < 6) return const Text('暫無評分明細');
     var scores = [for (var i = 0; i < 5; i++) (double.tryParse(perScores[i + 1].replaceAll('%', '')) ?? 0) / 100]; // [0,1,2,3,4] => star_1,2,3,4,5
     var maxScore = scores.reduce((value, element) => value > element ? value : element);
     var maxWidth = getDialogContentMaxWidth(context) - (18 * 5 + 6 + 8 + TextSpan(text: '88.8%', style: Theme.of(context).textTheme.bodyText2!).layoutSize(context).width);
@@ -91,7 +91,7 @@ class MangaRatingDetailView extends StatelessWidget {
         Align(
           alignment: Alignment.centerRight,
           child: Text(
-            '共 $scoreCount 人评分',
+            '共 $scoreCount 人評分',
             style: Theme.of(context).textTheme.bodyText2,
           ),
         ),

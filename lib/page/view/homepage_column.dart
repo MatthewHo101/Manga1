@@ -100,7 +100,7 @@ class HomepageColumnView extends StatelessWidget {
                         padding: EdgeInsets.only(left: 8, right: 6, top: 4.5, bottom: 4.5),
                         child: IconText(
                           text: Text(
-                            '查看更多',
+                            '檢視更多',
                             style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 15, color: Colors.orange),
                           ),
                           icon: Icon(Icons.double_arrow, size: 19, color: Colors.orange),

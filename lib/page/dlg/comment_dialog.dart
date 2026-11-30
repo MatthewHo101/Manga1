@@ -30,7 +30,7 @@ void showCommentPopupMenuForListAndPage({
         if (forCommentList)
           IconTextDialogOption(
             icon: Icon(Icons.comment_outlined),
-            text: Text('查看评论详情'),
+            text: Text('檢視評論詳情'),
             onPressed: () {
               Navigator.of(c).pop();
               var f = () => Navigator.of(context).push(
@@ -51,23 +51,23 @@ void showCommentPopupMenuForListAndPage({
           ),
         IconTextDialogOption(
           icon: Icon(Icons.thumb_up_alt),
-          text: Text('点赞评论'),
+          text: Text('點贊評論'),
           onPressed: () async {
             Navigator.of(c).pop();
             final client = RestClient(DioManager.instance.dio);
             try {
               await client.likeComment(cid: comment.cid);
-              Fluttertoast.showToast(msg: '点赞成功，点赞结果需要等待几分钟才会显示');
+              Fluttertoast.showToast(msg: '點贊成功，點贊結果需要等待幾分鐘才會顯示');
             } catch (e, s) {
               var we = wrapError(e, s);
-              Fluttertoast.showToast(msg: '点赞失败：${we.text}');
+              Fluttertoast.showToast(msg: '點贊失敗：${we.text}');
             }
           },
         ),
         Divider(height: 16, thickness: 1),
         IconTextDialogOption(
           icon: Icon(Icons.copy),
-          text: Text('复制评论内容'),
+          text: Text('複製評論內容'),
           onPressed: () {
             Navigator.of(c).pop();
             copyText(comment.content, showToast: true);
@@ -75,15 +75,15 @@ void showCommentPopupMenuForListAndPage({
         ),
         IconTextDialogOption(
           icon: Icon(Icons.copy),
-          text: Text('复制用户名'),
+          text: Text('複製使用者名稱'),
           onPressed: () {
             Navigator.of(c).pop();
-            copyText(comment.username == '-' ? '匿名用户' : comment.username, showToast: true);
+            copyText(comment.username == '-' ? '匿名使用者' : comment.username, showToast: true);
           },
         ),
         IconTextDialogOption(
           icon: Icon(Icons.account_circle),
-          text: Text('查看用户头像'),
+          text: Text('檢視使用者頭像'),
           onPressed: () {
             Navigator.of(c).pop();
             Navigator.of(context).push(
@@ -91,7 +91,7 @@ void showCommentPopupMenuForListAndPage({
                 context: context,
                 builder: (c) => ImageViewerPage(
                   url: comment.avatar,
-                  title: '用户头像',
+                  title: '使用者頭像',
                   ignoreSystemUI: pushNavigateWrapper != null,
                 ),
               ),

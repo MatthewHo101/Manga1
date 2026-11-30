@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:manhuagui_flutter/model/chapter.dart';
@@ -87,14 +88,14 @@ class _ViewTocSubPageState extends State<ViewTocSubPage> {
         actions: [
           AppBarActionButton(
             icon: Icon(_downloadOnly ? CustomIcons.eye_download : CustomIcons.eye_menu),
-            tooltip: _downloadOnly ? '当前仅显示下载章节' : '当前显示着全部章节',
+            tooltip: _downloadOnly ? '當前僅顯示下載章節' : '當前顯示著全部章節',
             onPressed: () => mountedSetState(() => _downloadOnly = !_downloadOnly),
           ),
           PopupMenuButton(
             child: Builder(
               builder: (c) => AppBarActionButton(
                 icon: Icon(Icons.more_vert),
-                tooltip: '更多选项',
+                tooltip: '更多選項',
                 onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
               ),
             ),
@@ -103,7 +104,7 @@ class _ViewTocSubPageState extends State<ViewTocSubPage> {
                 PopupMenuItem(
                   child: IconTextMenuItem(
                     _columns == column ? Icons.radio_button_on : Icons.radio_button_off,
-                    '显示$column列',
+                    '顯示$column列',
                   ),
                   onTap: () => mountedSetState(() => _columns = column),
                 ),
@@ -113,7 +114,7 @@ class _ViewTocSubPageState extends State<ViewTocSubPage> {
       ),
       body: PlaceholderText(
         state: _loading ? PlaceholderState.loading : PlaceholderState.normal,
-        setting: PlaceholderSetting().copyWithChinese(),
+        setting: PlaceholderSetting().copyWithTraditionalChinese(),
         childBuilder: (c) => Container(
           color: Colors.white,
           child: ExtendedScrollbar(
@@ -129,7 +130,7 @@ class _ViewTocSubPageState extends State<ViewTocSubPage> {
                 MangaTocView(
                   groups: !_downloadOnly ? widget.groups : (_downloadedChapters ?? []),
                   full: true,
-                  tocTitle: !_downloadOnly ? '章节列表' : '章节列表 (仅下载)',
+                  tocTitle: !_downloadOnly ? '章節列表' : '章節列表 (僅下載)',
                   columns: _columns,
                   highlightedChapters: [widget.highlightedChapter],
                   customBadgeBuilder: (cid) => DownloadBadge.fromEntity(

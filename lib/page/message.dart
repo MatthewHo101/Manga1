@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -63,11 +64,11 @@ class _MessagePageState extends State<MessagePage> {
     await showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('操作确认'),
-        content: Text('是否标记所有消息为已阅读？'),
+        title: Text('操作確認'),
+        content: Text('是否標記所有訊息為已閱讀？'),
         actions: [
           TextButton(
-            child: Text('标记'),
+            child: Text('標記'),
             onPressed: () async {
               Navigator.of(c).pop();
               var r = await ReadMessagePrefs.addReadMessages(_data.map((m) => m.mid).toList());
@@ -90,11 +91,11 @@ class _MessagePageState extends State<MessagePage> {
     await showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('操作确认'),
-        content: Text('是否标记所有消息为未阅读？'),
+        title: Text('操作確認'),
+        content: Text('是否標記所有訊息為未閱讀？'),
         actions: [
           TextButton(
-            child: Text('标记'),
+            child: Text('標記'),
             onPressed: () async {
               Navigator.of(c).pop();
               await ReadMessagePrefs.clearReadMessages();
@@ -116,17 +117,17 @@ class _MessagePageState extends State<MessagePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('应用消息'),
+        title: Text('應用訊息'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
         actions: [
           AppBarActionButton(
             icon: Icon(MdiIcons.bellCheck),
-            tooltip: '全部标记为已阅读',
+            tooltip: '全部標記為已閱讀',
             onPressed: () => _markAllAsHasRead(context),
           ),
           AppBarActionButton(
             icon: Icon(MdiIcons.bellPlus),
-            tooltip: '全部标记为未阅读',
+            tooltip: '全部標記為未閱讀',
             onPressed: () => _markAllAsUnread(context),
           ),
         ],
@@ -145,7 +146,7 @@ class _MessagePageState extends State<MessagePage> {
           interactiveScrollbar: true,
           scrollbarMainAxisMargin: 2,
           scrollbarCrossAxisMargin: 2,
-          placeholderSetting: PlaceholderSetting().copyWithChinese(),
+          placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
           onPlaceholderStateChanged: (_, __) => _fabController.hide(),
           refreshFirst: true /* <<< refresh first */,
           clearWhenRefresh: false,
@@ -165,8 +166,8 @@ class _MessagePageState extends State<MessagePage> {
         extra: UpdatableDataViewExtraWidgets(
           outerTopWidgets: [
             ListHintView.textText(
-              leftText: '本应用的所有历史信息',
-              rightText: '共 $_total 条 / $_unreadCount 条未读',
+              leftText: '本應用的所有歷史資訊',
+              rightText: '共 $_total 條 / $_unreadCount 條未讀',
             ),
           ],
         ),

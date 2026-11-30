@@ -22,7 +22,7 @@ class MultiSelectionFabContainer extends StatelessWidget {
     Key? key,
     required this.fabForNormal,
     required this.multiSelectableController,
-    this.counterTooltip = '当前选中的内容',
+    this.counterTooltip = '當前選中的內容',
     this.onCounterPressed,
     required this.fabForMultiSelection,
   }) : super(key: key);
@@ -42,11 +42,11 @@ class MultiSelectionFabContainer extends StatelessWidget {
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('已选中 ${selected.length} 项'),
+        title: Text('已選中 ${selected.length} 項'),
         children: [
           IconTextDialogOption(
             icon: Icon(Icons.select_all),
-            text: Text('全选'),
+            text: Text('全選'),
             onPressed: () {
               Navigator.of(c).pop();
               controller.select(allKeys);
@@ -55,16 +55,16 @@ class MultiSelectionFabContainer extends StatelessWidget {
           if (selected.isNotEmpty)
             IconTextDialogOption(
               icon: Icon(MdiIcons.selectSearch),
-              text: Text('查看已选择项'),
+              text: Text('檢視已選擇項'),
               onPressed: () {
                 Navigator.of(c).pop();
                 showDialog(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: Text('已选中 ${selected.length} 项'),
+                    title: Text('已選中 ${selected.length} 項'),
                     scrollable: true,
                     content: Text([for (int i = 0; i < selected.length; i++) '${i + 1}. ${selected[i]}'].join('\n')),
-                    actions: [TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop())],
+                    actions: [TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop())],
                   ),
                 );
               },
@@ -72,7 +72,7 @@ class MultiSelectionFabContainer extends StatelessWidget {
           if (selected.isNotEmpty)
             IconTextDialogOption(
               icon: Icon(MdiIcons.selectOff),
-              text: Text('取消选择'),
+              text: Text('取消選擇'),
               onPressed: () {
                 Navigator.of(c).pop();
                 controller.exitMultiSelectionMode();

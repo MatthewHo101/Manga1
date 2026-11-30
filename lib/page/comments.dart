@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -57,7 +58,7 @@ class _CommentsPageState extends State<CommentsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('漫画评论'),
+        title: Text('漫畫評論'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
       ),
       drawer: AppDrawer(
@@ -78,7 +79,7 @@ class _CommentsPageState extends State<CommentsPage> {
           interactiveScrollbar: true,
           scrollbarMainAxisMargin: 2,
           scrollbarCrossAxisMargin: 2,
-          placeholderSetting: PlaceholderSetting().copyWithChinese(),
+          placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
           onPlaceholderStateChanged: (_, __) => _fabController.hide(),
           refreshFirst: true /* <<< refresh first */,
           clearWhenRefresh: false,
@@ -124,7 +125,7 @@ class _CommentsPageState extends State<CommentsPage> {
           innerTopWidgets: [
             ListHintView.textText(
               leftText: '《${widget.mangaTitle}》',
-              rightText: '共 $_total 条评论',
+              rightText: '共 $_total 條評論',
             ),
           ],
         ),

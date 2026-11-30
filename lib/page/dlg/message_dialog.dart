@@ -35,17 +35,17 @@ Future<void> showNewVersionDialog({
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '发布于：${msg.createdAtString}',
+                '釋出於：${msg.createdAtString}',
                 style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 13, color: Colors.grey),
               ),
               if (msg.createdAt != msg.updatedAt)
                 Text(
-                  '更新于：${msg.updatedAtString}',
+                  '更新於：${msg.updatedAtString}',
                   style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 13, color: Colors.grey),
                 ),
               SizedBox(height: kDividerDefaultHeight),
               Text(
-                cnt.changeLogs.isEmpty ? '无版本更新日志' : cnt.changeLogs,
+                cnt.changeLogs.isEmpty ? '無版本更新日誌' : cnt.changeLogs,
               ),
             ],
           ),
@@ -53,11 +53,11 @@ Future<void> showNewVersionDialog({
         actions: [
           if (!needUpgrade) ...[
             TextButton(
-              child: Text('无需更新'),
+              child: Text('無需更新'),
               onPressed: () => Navigator.of(c).pop(false),
             ),
             TextButton(
-              child: Text('查看详情'),
+              child: Text('檢視詳情'),
               onPressed: () => launchInBrowser(context: context, url: cnt.releasePage),
             ),
           ],
@@ -72,7 +72,7 @@ Future<void> showNewVersionDialog({
             ),
             if (!cnt.mustUpgrade)
               TextButton(
-                child: Text('忽略该版本'),
+                child: Text('忽略該版本'),
                 onPressed: () => Navigator.of(c).pop(false),
               ),
             if (!hasRead && !cnt.mustUpgrade)
@@ -82,7 +82,7 @@ Future<void> showNewVersionDialog({
               ),
             if (cnt.mustUpgrade)
               TextButton(
-                child: Text('退出应用'),
+                child: Text('退出應用'),
                 onPressed: () => SystemNavigator.pop(),
               ),
           ],
@@ -121,12 +121,12 @@ Future<void> showNotificationDialog({
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '发布于：${msg.createdAtString}',
+                '釋出於：${msg.createdAtString}',
                 style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 13, color: Colors.grey),
               ),
               if (msg.createdAt != msg.updatedAt)
                 Text(
-                  '更新于：${msg.updatedAtString}',
+                  '更新於：${msg.updatedAtString}',
                   style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 13, color: Colors.grey),
                 ),
               SizedBox(height: kDividerDefaultHeight),
@@ -136,12 +136,12 @@ Future<void> showNotificationDialog({
         ),
         actions: [
           TextButton(
-            child: Text('已阅读'),
+            child: Text('已閱讀'),
             onPressed: () => Navigator.of(c).pop(false),
           ),
           if (cnt.link.trim().isNotEmpty)
             TextButton(
-              child: Text('查看详情'),
+              child: Text('檢視詳情'),
               onPressed: () => launchInBrowser(context: context, url: cnt.link.trim()),
             ),
           if (!hasRead && cnt.dismissible)
@@ -151,7 +151,7 @@ Future<void> showNotificationDialog({
             ),
           if (!hasRead && !cnt.dismissible)
             TextButton(
-              child: Text('退出应用'),
+              child: Text('退出應用'),
               onPressed: () => SystemNavigator.pop(),
             ),
         ],

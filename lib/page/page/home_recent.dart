@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -79,7 +80,7 @@ class _RecentSubPageState extends State<RecentSubPage> with AutomaticKeepAliveCl
           interactiveScrollbar: true,
           scrollbarMainAxisMargin: 2,
           scrollbarCrossAxisMargin: 2,
-          placeholderSetting: PlaceholderSetting().copyWithChinese(),
+          placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
           onPlaceholderStateChanged: (_, __) => _fabController.hide(),
           refreshFirst: true /* <<< refresh first */,
           clearWhenRefresh: false,
@@ -106,8 +107,8 @@ class _RecentSubPageState extends State<RecentSubPage> with AutomaticKeepAliveCl
         extra: UpdatableDataViewExtraWidgets(
           innerTopWidgets: [
             ListHintView.textText(
-              leftText: '最近更新的漫画',
-              rightText: '共 $_total 部 (30天内)',
+              leftText: '最近更新的漫畫',
+              rightText: '共 $_total 部 (30天內)',
             ),
           ],
         ),

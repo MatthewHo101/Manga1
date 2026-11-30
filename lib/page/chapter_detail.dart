@@ -41,7 +41,7 @@ class _ChapterDetailPageState extends State<ChapterDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('漫画章节详情'),
+        title: Text('漫畫章節詳情'),
         leading: AppBarActionButton.leading(context: context),
       ),
       body: ExtendedScrollbar(
@@ -57,23 +57,23 @@ class _ChapterDetailPageState extends State<ChapterDetailPage> {
             DetailTableView(
               rows: [
                 DetailRow('cid', widget.data.cid.toString()),
-                DetailRow('章节标题', '《${widget.data.title}》', textForCopy: widget.data.title),
-                DetailRow('章节封面', widget.chapterCover == null ? '未知' : widget.chapterCover!, canCopy: widget.chapterCover != null),
-                DetailRow('章节网页链接', widget.data.url),
-                DetailRow('章节页数', widget.data.pageCount.toString()),
+                DetailRow('章節標題', '《${widget.data.title}》', textForCopy: widget.data.title),
+                DetailRow('章節封面', widget.chapterCover == null ? '未知' : widget.chapterCover!, canCopy: widget.chapterCover != null),
+                DetailRow('章節網頁連結', widget.data.url),
+                DetailRow('章節頁數', widget.data.pageCount.toString()),
                 DetailRow('(mid)', widget.data.mid.toString()),
-                DetailRow('(漫画标题)', '《${widget.mangaTitle}》', textForCopy: widget.mangaTitle),
-                DetailRow('(漫画封面)', widget.mangaCover),
-                DetailRow('(漫画网页链接)', widget.mangaUrl),
+                DetailRow('(漫畫標題)', '《${widget.mangaTitle}》', textForCopy: widget.mangaTitle),
+                DetailRow('(漫畫封面)', widget.mangaCover),
+                DetailRow('(漫畫網頁連結)', widget.mangaUrl),
                 if (widget.isTocLoaded) ...[
-                  DetailRow('最近上传', widget.data.isNew ? '是' : '否', canCopy: false),
-                  DetailRow('章节所属分组', widget.data.group.isEmpty ? '未知' : widget.data.group, canCopy: widget.data.group.isNotEmpty),
-                  DetailRow('分组内顺序', '正序 ${widget.data.number <= 0 ? '未知' : widget.data.number} (总数 ${widget.groupLength ?? '未知'})'),
+                  DetailRow('最近上傳', widget.data.isNew ? '是' : '否', canCopy: false),
+                  DetailRow('章節所屬分組', widget.data.group.isEmpty ? '未知' : widget.data.group, canCopy: widget.data.group.isNotEmpty),
+                  DetailRow('分組內順序', '正序 ${widget.data.number <= 0 ? '未知' : widget.data.number} (總數 ${widget.groupLength ?? '未知'})'),
                 ],
                 if (!widget.isTocLoaded) ...[
-                  DetailRow('最近上传', '未知', canCopy: false),
-                  DetailRow('章节所属分组', '未知', canCopy: false),
-                  DetailRow('分组内顺序', '未知', canCopy: false),
+                  DetailRow('最近上傳', '未知', canCopy: false),
+                  DetailRow('章節所屬分組', '未知', canCopy: false),
+                  DetailRow('分組內順序', '未知', canCopy: false),
                 ],
               ],
               tableWidth: MediaQuery.of(context).size.width - MediaQuery.of(context).padding.horizontal - 40,

@@ -23,8 +23,8 @@ class FavoriteMangaReorderLineView extends StatelessWidget {
     return ListTile(
       title: Text(favorite.mangaTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(
-        '${favorite.checkedGroupName}・备注 ${favorite.remark.trim().isEmpty ? '暂无' : favorite.remark.trim()}\n'
-        '#${originIndex + 1}・收藏于 ${favorite.formattedCreatedAt}',
+        '${favorite.checkedGroupName}・備註 ${favorite.remark.trim().isEmpty ? '暂无' : favorite.remark.trim()}\n'
+        '#${originIndex + 1}・收藏於 ${favorite.formattedCreatedAt}',
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -77,9 +77,9 @@ class FavoriteGroupReorderLineView extends StatelessWidget {
         (group.groupName == ''
                 ? '不可修改'
                 : originGroup == null
-                    ? '新增的分组'
-                    : (originGroup!.groupName == group.groupName ? '未变更' : '原为 "${originGroup!.checkedGroupName}"')) + //
-            '・创建于 ${group.formattedCreatedAt}',
+                    ? '新增的分組'
+                    : (originGroup!.groupName == group.groupName ? '未變更' : '原為 "${originGroup!.checkedGroupName}"')) + //
+            '・建立於 ${group.formattedCreatedAt}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

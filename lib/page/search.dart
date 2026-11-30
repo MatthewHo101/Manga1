@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -105,7 +106,7 @@ class _SearchPageState extends State<SearchPage> {
 
   void _search() async {
     if (_text.isEmpty) {
-      Fluttertoast.showToast(msg: '请输入搜索内容'); // 搜索框为空 => 提示输入
+      Fluttertoast.showToast(msg: '請輸入搜尋內容'); // 搜索框为空 => 提示输入
       return;
     }
     if (_q != _text) {
@@ -197,8 +198,8 @@ class _SearchPageState extends State<SearchPage> {
                     placeholderSetting: PlaceholderSetting(
                       showNothingIcon: _q != null,
                       showNothingRetry: _q != null,
-                    ).copyWithChinese(
-                      nothingText: _q == null ? '请在搜索框中输入关键字...' : '无内容',
+                    ).copyWithTraditionalChinese(
+                      nothingText: _q == null ? '請在搜尋框中輸入關鍵字...' : '無內容',
                     ),
                     onPlaceholderStateChanged: (_, __) => _fabController.hide(),
                     refreshFirst: false /* not to refresh first for search list */,
@@ -233,7 +234,7 @@ class _SearchPageState extends State<SearchPage> {
                   extra: UpdatableDataViewExtraWidgets(
                     innerTopWidgets: [
                       ListHintView.textWidget(
-                        leftText: '"$_q" 的搜索结果 (共 $_total 部)',
+                        leftText: '"$_q" 的搜尋結果 (共 $_total 部)',
                         rightWidget: OptionPopupView<MangaOrder>(
                           items: const [MangaOrder.byPopular, MangaOrder.byNew, MangaOrder.byUpdate],
                           value: _currOrder,
@@ -293,7 +294,7 @@ class _SearchPageState extends State<SearchPage> {
                   transitionDuration: Duration(milliseconds: 400),
                   transitionCurve: Curves.easeInOut,
                   transition: CircularFloatingSearchBarTransition(),
-                  hint: '输入漫画标题、作者名、mid 等搜索漫画',
+                  hint: '輸入漫畫標題、作者名、mid 等搜尋漫畫',
                   hintStyle: Theme.of(context).textTheme.bodyText2?.copyWith(color: Theme.of(context).hintColor),
                   queryStyle: Theme.of(context).textTheme.bodyText2,
                   textInputType: TextInputType.text,
@@ -332,7 +333,7 @@ class _SearchPageState extends State<SearchPage> {
                       child: CircularButton(
                         size: 18,
                         icon: Icon(Icons.search, size: 18),
-                        tooltip: '搜索',
+                        tooltip: '搜尋',
                         onPressed: () => _search(), // => 搜索
                       ),
                     ),
@@ -369,7 +370,7 @@ class _SearchPageState extends State<SearchPage> {
                                 child: IconText(
                                   icon: Icon(Icons.search, color: Colors.deepOrange),
                                   text: Flexible(
-                                    child: Text('搜索 "$_text"', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.deepOrange)),
+                                    child: Text('搜尋 "$_text"', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.deepOrange)),
                                   ),
                                 ),
                               ),
@@ -382,14 +383,14 @@ class _SearchPageState extends State<SearchPage> {
                                 child: IconText(
                                   icon: Icon(Icons.arrow_forward, color: Colors.deepOrange),
                                   text: Flexible(
-                                    child: Text('查看漫画 "mid: $_text"', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.deepOrange)),
+                                    child: Text('檢視漫畫 "mid: $_text"', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.deepOrange)),
                                   ),
                                 ),
                               ),
                               onTap: () => Navigator.of(context).push(
                                 CustomPageRoute(
                                   context: context,
-                                  builder: (c) => MangaPage(id: int.tryParse(_text)!, title: '漫画 mid: $_text', url: 'https://www.manhuagui.com/comic/$_text'),
+                                  builder: (c) => MangaPage(id: int.tryParse(_text)!, title: '漫畫 mid: $_text', url: 'https://www.manhuagui.com/comic/$_text'),
                                 ),
                               ), // => 查看漫画
                             ),
@@ -404,7 +405,7 @@ class _SearchPageState extends State<SearchPage> {
                                     texts: [
                                       Text('返回 "'),
                                       Flexible(child: Text(_q!, maxLines: 1, overflow: TextOverflow.ellipsis)),
-                                      Text('" 的搜索结果'),
+                                      Text('" 的搜尋結果'),
                                     ],
                                   ),
                                 ),
@@ -432,11 +433,11 @@ class _SearchPageState extends State<SearchPage> {
                               onLongPress: () => showDialog(
                                 context: context,
                                 builder: (c) => AlertDialog(
-                                  title: Text('删除搜索历史'),
-                                  content: Text('是否删除 "$h" 搜索历史？'),
+                                  title: Text('刪除搜尋歷史'),
+                                  content: Text('是否刪除 "$h" 搜尋歷史？'),
                                   actions: [
                                     TextButton(
-                                      child: Text('删除'),
+                                      child: Text('刪除'),
                                       onPressed: () async {
                                         Navigator.of(c).pop();
                                         _histories.remove(h);
@@ -458,7 +459,7 @@ class _SearchPageState extends State<SearchPage> {
                               child: Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10),
                                 child: Center(
-                                  child: Text('暂无历史记录'),
+                                  child: Text('暫無歷史記錄'),
                                 ),
                               ),
                               onTap: () {},
@@ -468,14 +469,14 @@ class _SearchPageState extends State<SearchPage> {
                               child: Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10),
                                 child: Center(
-                                  child: Text('清空历史记录'),
+                                  child: Text('清空歷史記錄'),
                                 ),
                               ),
                               onTap: () => showDialog(
                                 context: context,
                                 builder: (c) => AlertDialog(
-                                  title: Text('清空历史记录'),
-                                  content: Text('是否清空所有历史记录？'),
+                                  title: Text('清空歷史記錄'),
+                                  content: Text('是否清空所有歷史記錄？'),
                                   actions: [
                                     TextButton(
                                       child: Text('清空'),

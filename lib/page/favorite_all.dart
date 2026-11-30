@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -80,11 +81,11 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
   Future<void> _toSearch() async {
     var result = await showKeywordDialogForSearching(
       context: context,
-      title: '搜索已收藏的漫画',
+      title: '搜尋已收藏的漫畫',
       textValue: _searchKeyword,
-      optionTitle: '仅搜索漫画标题',
+      optionTitle: '僅搜尋漫畫標題',
       optionValue: _searchTitleOnly,
-      optionHint: (only) => only ? '当前选项使得本次仅搜索漫画标题' : '当前选项使得本次将搜索漫画ID、漫画标题以及收藏备注',
+      optionHint: (only) => only ? '當前選項使得本次僅搜尋漫畫標題' : '當前選項使得本次將搜尋漫畫ID、漫畫標題以及收藏備註',
     );
     if (result != null && result.item1.isNotEmpty) {
       _searchKeyword = result.item1;
@@ -103,11 +104,11 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
   Future<void> _toSort() async {
     var sort = await showSortMethodDialogForSorting(
       context: context,
-      title: '漫画排序方式',
+      title: '漫畫排序方式',
       currValue: _sortMethod,
-      idTitle: '漫画ID',
-      nameTitle: '漫画标题',
-      timeTitle: '收藏时间',
+      idTitle: '漫畫ID',
+      nameTitle: '漫畫標題',
+      timeTitle: '收藏時間',
       orderTitle: null,
       defaultMethod: SortMethod.byTimeDesc,
     );
@@ -207,16 +208,16 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
     var ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('删除确认'),
+        title: Text('刪除確認'),
         content: favorites.length == 1 //
-            ? Text('是否从本地收藏中删除《${favorites.first.mangaTitle}》？')
+            ? Text('是否從本地收藏中刪除《${favorites.first.mangaTitle}》？')
             : Text(
-                '是否从本地收藏中删除以下 ${favorites.length} 部漫画？\n\n' + //
+                '是否從本地收藏中刪除以下 ${favorites.length} 部漫畫？\n\n' + //
                     [for (int i = 0; i < favorites.length; i++) '${i + 1}. 《${favorites[i].mangaTitle}》'].join('\n'),
               ),
         scrollable: true,
         actions: [
-          TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+          TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
         ],
       ),
@@ -259,40 +260,40 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('所有已收藏的漫画'),
+          title: Text('所有已收藏的漫畫'),
           leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
           actions: [
             if (_searchKeyword.isNotEmpty)
               AppBarActionButton(
                 icon: Icon(Icons.search_off),
-                tooltip: '退出搜索',
+                tooltip: '退出搜尋',
                 onPressed: () => _exitSearch(),
               ),
             PopupMenuButton(
               child: Builder(
                 builder: (c) => AppBarActionButton(
                   icon: Icon(Icons.more_vert),
-                  tooltip: '更多选项',
+                  tooltip: '更多選項',
                   onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                 ),
               ),
               itemBuilder: (_) => [
                 PopupMenuItem(
-                  child: IconTextMenuItem(Icons.search, '搜索列表中的漫画'),
+                  child: IconTextMenuItem(Icons.search, '搜尋列表中的漫畫'),
                   onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSearch()),
                 ),
                 if (_searchKeyword.isNotEmpty)
                   PopupMenuItem(
-                    child: IconTextMenuItem(Icons.search_off, '退出搜索'),
+                    child: IconTextMenuItem(Icons.search_off, '退出搜尋'),
                     onTap: () => _exitSearch(),
                   ),
                 PopupMenuItem(
-                  child: IconTextMenuItem(Icons.sort, '漫画排序方式'),
+                  child: IconTextMenuItem(Icons.sort, '漫畫排序方式'),
                   onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSort()),
                 ),
                 if (_sortMethod != SortMethod.byTimeDesc)
                   PopupMenuItem(
-                    child: IconTextMenuItem(MdiIcons.sortVariantRemove, '恢复默认排序'),
+                    child: IconTextMenuItem(MdiIcons.sortVariantRemove, '恢復預設排序'),
                     onTap: () => _exitSort(),
                   ),
               ],
@@ -322,7 +323,7 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
               interactiveScrollbar: true,
               scrollbarMainAxisMargin: 2,
               scrollbarCrossAxisMargin: 2,
-              placeholderSetting: PlaceholderSetting().copyWithChinese(),
+              placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
               onPlaceholderStateChanged: (_, __) => _fabController.hide(),
               refreshFirst: true /* <<< refresh first */,
               clearWhenRefresh: false,
@@ -354,14 +355,14 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
               outerTopWidgets: [
                 ListHintView.textWidget(
                   leftText: '所有本地收藏' + //
-                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜索结果)' : ''),
+                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜尋結果)' : ''),
                   rightWidget: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (_sortMethod != SortMethod.byTimeDesc)
                         HelpIconView.asButton(
                           iconData: _sortMethod.toIcon(),
-                          tooltip: '漫画排序方式',
+                          tooltip: '漫畫排序方式',
                           onPressed: () => _toSort(),
                         ),
                       if (_sortMethod != SortMethod.byTimeDesc)
@@ -390,19 +391,19 @@ class _FavoriteAllPageState extends State<FavoriteAllPage> {
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _showPopupMenu(mangaId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(MdiIcons.commentBookmark),
-              tooltip: '修改收藏备注',
+              tooltip: '修改收藏備註',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _updateFavoriteRemark(mangaId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.drive_file_move),
-              tooltip: '移动收藏至分组',
+              tooltip: '移動收藏至分組',
               onPressed: () => _moveFavoritesTo(mangaIds: _msController.selectedItems.map((e) => e.value).toList()),
             ),
             MultiSelectionFabOption(

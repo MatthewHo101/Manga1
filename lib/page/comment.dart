@@ -39,7 +39,7 @@ class _CommentPageState extends State<CommentPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('评论详情'),
+        title: Text('評論詳情'),
         leading: AppBarActionButton.leading(context: context),
       ),
       drawer: AppDrawer(
@@ -66,7 +66,7 @@ class _CommentPageState extends State<CommentPage> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Center(
                   child: Text(
-                    '该评论暂无回复',
+                    '該評論暫無回覆',
                     style: Theme.of(context).textTheme.bodyText1?.copyWith(color: Colors.grey[600]),
                   ),
                 ),

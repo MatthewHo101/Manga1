@@ -16,7 +16,7 @@ import 'package:path_provider/path_provider.dart';
 Future<String> getPublicStorageDirectoryPath() async {
   // This shared directory is used only on Android 10 and earlier.
   if (!(await Permission.storage.request()).isGranted) {
-    throw FileSystemException('访问公共存储需要存储权限');
+    throw FileSystemException('訪問公共儲存需要儲存許可權');
   }
   final storageDirectories = await ExternalPath.getExternalStorageDirectories(); // external public
   if (storageDirectories.isEmpty) {

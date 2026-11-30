@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:manhuagui_flutter/model/common.dart';
@@ -191,7 +192,7 @@ class _MangaCollectionViewState extends State<MangaCollectionView> with Automati
           width: width,
           padding: EdgeInsets.only(top: 2),
           child: Text(
-            !manga.read ? '未阅读' : manga.chapterTitle,
+            !manga.read ? '未閱讀' : manga.chapterTitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
@@ -222,7 +223,7 @@ class _MangaCollectionViewState extends State<MangaCollectionView> with Automati
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
-                '加入于 ${manga.formattedCachedAt}',
+                '加入於 ${manga.formattedCachedAt}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 12, color: Colors.grey[600]),
@@ -278,8 +279,8 @@ class _MangaCollectionViewState extends State<MangaCollectionView> with Automati
               ),
               Text(
                 manga.allChaptersSucceeded
-                    ? '已完成 (共 ${manga.totalChaptersCount} 章节)' //
-                    : '未完成 (${manga.successChaptersCount}/${manga.totalChaptersCount} 章节)',
+                    ? '已完成 (共 ${manga.totalChaptersCount} 章節)' //
+                    : '未完成 (${manga.successChaptersCount}/${manga.totalChaptersCount} 章節)',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 12, color: Colors.grey[600]),
@@ -306,24 +307,24 @@ class _MangaCollectionViewState extends State<MangaCollectionView> with Automati
 
     switch (widget.type) {
       case MangaCollectionType.rankings:
-        title = '今日漫画排行榜';
+        title = '今日漫畫排行榜';
         icon = Icons.trending_up;
-        right = '更新于 ${formatDatetimeAndDuration(widget.rankingDateTime ?? DateTime.now(), FormatPattern.date)}';
+        right = '更新於 ${formatDatetimeAndDuration(widget.rankingDateTime ?? DateTime.now(), FormatPattern.date)}';
         widgets = widget.ranking?.sublist(0, widget.ranking!.length.clamp(0, 20)).map((el) => _buildRankItem(context, el)).toList(); // # = 50 => 20
         break;
       case MangaCollectionType.recents:
-        title = '最近更新的漫画';
+        title = '最近更新的漫畫';
         icon = Icons.cached;
         widgets = widget.updates?.sublist(0, widget.updates!.length.clamp(0, 30)).map((el) => _buildUpdateItem(context, el)).toList(); // # = 42 => 30
         break;
       case MangaCollectionType.histories:
-        title = '本地阅读历史';
+        title = '本地閱讀歷史';
         icon = Icons.history;
         widgets = widget.histories?.sublist(0, widget.histories!.length.clamp(0, 30)).map((el) => _buildHistoryItem(context, el)).toList(); // # = 30
         twoLine = widgets != null && widgets.length > 10;
         break;
       case MangaCollectionType.shelves:
-        title = '我的书架';
+        title = '我的書架';
         icon = Icons.star;
         widgets = widget.shelves?.map((el) => _buildShelfItem(context, el)).toList(); // # = 20
         twoLine = widgets != null && widgets.length > 6;
@@ -335,7 +336,7 @@ class _MangaCollectionViewState extends State<MangaCollectionView> with Automati
         twoLine = widgets != null && widgets.length > 10;
         break;
       case MangaCollectionType.downloads:
-        title = '漫画下载列表';
+        title = '漫畫下載列表';
         icon = Icons.download;
         widgets = widget.downloads?.sublist(0, widget.downloads!.length.clamp(0, 10)).map((el) => _buildDownloadItem(context, el)).toList(); // # = 10
         break;
@@ -362,7 +363,7 @@ class _MangaCollectionViewState extends State<MangaCollectionView> with Automati
           progressSize: 42,
           iconSize: 42,
           textStyle: Theme.of(context).textTheme.subtitle1!.copyWith(color: Colors.grey[600]),
-        ).copyWithChinese(),
+        ).copyWithTraditionalChinese(),
         childBuilder: (_) => SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 15),
           physics: DefaultScrollPhysics.of(context) ?? AlwaysScrollableScrollPhysics(), // for scrolling in recommend page

@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -107,11 +108,11 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
   Future<void> _toSearch() async {
     var result = await showKeywordDialogForSearching(
       context: context,
-      title: '搜索漫画阅读历史',
+      title: '搜尋漫畫閱讀歷史',
       textValue: _searchKeyword,
-      optionTitle: '仅搜索漫画标题',
+      optionTitle: '僅搜尋漫畫標題',
       optionValue: _searchTitleOnly,
-      optionHint: (only) => only ? '当前选项使得本次仅搜索漫画标题' : '当前选项使得本次将搜索漫画ID以及漫画标题',
+      optionHint: (only) => only ? '當前選項使得本次僅搜尋漫畫標題' : '當前選項使得本次將搜尋漫畫ID以及漫畫標題',
     );
     if (result != null && result.item1.isNotEmpty) {
       _searchKeyword = result.item1;
@@ -170,16 +171,16 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
     var ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('删除确认'),
+        title: Text('刪除確認'),
         content: histories.length == 1 //
-            ? Text('是否删除《${histories.first.mangaTitle}》阅读历史？')
+            ? Text('是否刪除《${histories.first.mangaTitle}》閱讀歷史？')
             : Text(
-                '是否删除以下 ${histories.length} 项阅读历史？\n\n' + //
+                '是否刪除以下 ${histories.length} 項閱讀歷史？\n\n' + //
                     [for (int i = 0; i < histories.length; i++) '${i + 1}. 《${histories[i].mangaTitle}》'].join('\n'),
               ),
         scrollable: true,
         actions: [
-          TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+          TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
         ],
       ),
@@ -213,7 +214,7 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
   Future<void> _clearHistories() async {
     _total = await HistoryDao.getHistoryCount(username: LOCAL_LIBRARY) ?? 0;
     if (_total == 0) {
-      Fluttertoast.showToast(msg: '当前无漫画阅读历史');
+      Fluttertoast.showToast(msg: '當前無漫畫閱讀歷史');
       return;
     }
 
@@ -221,8 +222,8 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
     var ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('清空确认'),
-        content: Text('是否清空所有阅读历史？'),
+        title: Text('清空確認'),
+        content: Text('是否清空所有閱讀歷史？'),
         actions: [
           TextButton(child: Text('清空'), onPressed: () => Navigator.of(c).pop(true)),
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
@@ -292,7 +293,7 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
               interactiveScrollbar: true,
               scrollbarMainAxisMargin: 2,
               scrollbarCrossAxisMargin: 2,
-              placeholderSetting: PlaceholderSetting().copyWithChinese(),
+              placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
               onPlaceholderStateChanged: (_, __) => _fabController.hide(),
               refreshFirst: true /* <<< refresh first */,
               clearWhenRefresh: false,
@@ -322,8 +323,8 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
               outerTopWidgets: [
                 ListHintView.textWidget(
                   padding: EdgeInsets.fromLTRB(10, 5, 10 - 3, 5), // for popup btn
-                  leftText: '阅读历史' + //
-                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜索结果)' : (_isUpdated ? ' (有更新)' : '')),
+                  leftText: '閱讀歷史' + //
+                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜尋結果)' : (_isUpdated ? ' (有更新)' : '')),
                   rightWidget: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -332,19 +333,19 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
                       if (_searchKeyword.isNotEmpty)
                         HelpIconView.asButton(
                           iconData: Icons.search_off,
-                          tooltip: '退出搜索',
+                          tooltip: '退出搜尋',
                           onPressed: () => _exitSearch(),
                         ),
                       HelpIconView.forListHint(
-                        title: '阅读历史',
-                        hint: '提示：由于漫画柜官方并未提供记录漫画阅读历史的功能，所以本应用的阅读历史仅被记录在移动端本地，且不同账号间的阅读历史互不影响。',
+                        title: '閱讀歷史',
+                        hint: '提示：由於漫畫櫃官方並未提供記錄漫畫閱讀歷史的功能，所以本應用的閱讀歷史僅被記錄在移動端本地，且不同賬號間的閱讀歷史互不影響。',
                         tooltip: '提示',
                       ),
                       PopupMenuButton(
                         child: Builder(
                           builder: (c) => HelpIconView.asButton(
                             iconData: Icons.more_vert,
-                            tooltip: '更多选项',
+                            tooltip: '更多選項',
                             onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                           ),
                         ),
@@ -352,7 +353,7 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
                           PopupMenuItem(
                             child: IconTextMenuItem(
                               _includeUnread ? Icons.check_box_outlined : Icons.check_box_outline_blank,
-                              '显示未阅读的漫画',
+                              '顯示未閱讀的漫畫',
                             ),
                             onTap: () {
                               _includeUnread = !_includeUnread;
@@ -361,12 +362,12 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
                             },
                           ),
                           PopupMenuItem(
-                            child: IconTextMenuItem(Icons.search, '搜索列表中的漫画'),
+                            child: IconTextMenuItem(Icons.search, '搜尋列表中的漫畫'),
                             onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSearch()),
                           ),
                           if (_searchKeyword.isNotEmpty)
                             PopupMenuItem(
-                              child: IconTextMenuItem(Icons.search_off, '退出搜索'),
+                              child: IconTextMenuItem(Icons.search_off, '退出搜尋'),
                               onTap: () => _exitSearch(),
                             ),
                         ],
@@ -389,13 +390,13 @@ class _HistorySubPageState extends State<HistorySubPage> with AutomaticKeepAlive
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _showPopupMenu(mangaId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.delete),
-              tooltip: '删除漫画历史',
+              tooltip: '刪除漫畫歷史',
               onPressed: () => _deleteHistories(mangaIds: _msController.selectedItems.map((e) => e.value).toList()),
             ),
           ],

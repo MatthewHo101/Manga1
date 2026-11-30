@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'dart:ui';
 
@@ -79,7 +80,7 @@ class _FavoriteReorderPageState extends State<FavoriteReorderPage> {
     } catch (e, s) {
       // unreachable
       globalLogger.e('_saveData (FavoriteReorderPage)', e, s);
-      Fluttertoast.showToast(msg: '无法保存对收藏漫画的修改');
+      Fluttertoast.showToast(msg: '無法儲存對收藏漫畫的修改');
     } finally {
       _saving = false;
       if (mounted) setState(() {});
@@ -96,11 +97,11 @@ class _FavoriteReorderPageState extends State<FavoriteReorderPage> {
         var ok = await showDialog<bool>(
           context: context,
           builder: (c) => AlertDialog(
-            title: Text('离开确认'),
-            content: Text('当前顺序调整尚未保存，是否离开？'),
+            title: Text('離開確認'),
+            content: Text('當前順序調整尚未儲存，是否離開？'),
             actions: [
-              TextButton(child: Text('离开'), onPressed: () => Navigator.of(c).pop(true)),
-              TextButton(child: Text('去保存'), onPressed: () => Navigator.of(c).pop(false)),
+              TextButton(child: Text('離開'), onPressed: () => Navigator.of(c).pop(true)),
+              TextButton(child: Text('去儲存'), onPressed: () => Navigator.of(c).pop(false)),
             ],
           ),
         );
@@ -111,17 +112,17 @@ class _FavoriteReorderPageState extends State<FavoriteReorderPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('调整收藏顺序'),
+          title: Text('調整收藏順序'),
           leading: AppBarActionButton.leading(context: context),
           actions: [
             AppBarActionButton(
               icon: Icon(Icons.settings_backup_restore),
-              tooltip: '还原修改',
+              tooltip: '還原修改',
               onPressed: _saving ? null : () => _loadData(),
             ),
             AppBarActionButton(
               icon: Icon(Icons.check),
-              tooltip: '保存修改',
+              tooltip: '儲存修改',
               onPressed: _saving ? null : () => _saveData(),
             ),
           ],
@@ -138,7 +139,7 @@ class _FavoriteReorderPageState extends State<FavoriteReorderPage> {
                 isEmpty: _favorites.isEmpty,
                 isLoading: _loading,
                 onRefresh: () => _loadData(),
-                setting: PlaceholderSetting().copyWithChinese(),
+                setting: PlaceholderSetting().copyWithTraditionalChinese(),
                 childBuilder: (c) => ExtendedScrollbar(
                   controller: _controller,
                   interactive: false /* <<< be helpful for reorder dragging */,
@@ -170,10 +171,10 @@ class _FavoriteReorderPageState extends State<FavoriteReorderPage> {
                             : showDialog(
                                 context: context,
                                 builder: (c) => SimpleDialog(
-                                  title: Text('调整《${_favorites[i].mangaTitle}》顺序'),
+                                  title: Text('調整《${_favorites[i].mangaTitle}》順序'),
                                   children: [
                                     TextDialogOption(
-                                      text: Text('移至顶部'),
+                                      text: Text('移至頂部'),
                                       onPressed: () {
                                         Navigator.of(c).pop();
                                         var data = _favorites[i];

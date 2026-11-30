@@ -48,7 +48,7 @@ class _SepFavoritePageState extends State<SepFavoritePage> {
           ),
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

@@ -72,7 +72,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('设置'),
+        title: Text('設定'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
       ),
       drawer: AppDrawer(
@@ -113,7 +113,7 @@ class _SettingPageState extends State<SettingPage> {
           _spacer(),
           _item(
             icon: Icons.notifications,
-            title: '查看应用消息',
+            title: '檢視應用訊息',
             action: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,
@@ -125,56 +125,56 @@ class _SettingPageState extends State<SettingPage> {
           _spacer(),
           _item(
             icon: CustomIcons.opened_book_cog,
-            title: '漫画阅读设置',
+            title: '漫畫閱讀設定',
             action: () => showViewSettingDialog(context: context),
           ),
           _divider(),
           _item(
             icon: CustomIcons.download_cog,
-            title: '漫画下载设置',
+            title: '漫畫下載設定',
             action: () => showDlSettingDialog(context: context),
           ),
           _divider(),
           _item(
-            title: '界面显示设置',
+            title: '介面顯示設定',
             icon: CustomIcons.application_star_cog,
             action: () => showUiSettingDialog(context: context),
           ),
           _divider(),
           _item(
-            title: '其他设置',
+            title: '其他設定',
             icon: MdiIcons.cogs,
             action: () => showOtherSettingDialog(context: context),
           ),
           // *******************************************************
           _spacer(),
           _item(
-            title: '导出数据到外部存储',
+            title: '匯出資料到外部儲存',
             icon: MdiIcons.databaseExport,
             action: () => showExportDataDialog(context: context),
           ),
           _divider(),
           _item(
-            title: '从外部存储导入数据',
+            title: '從外部儲存匯入資料',
             icon: MdiIcons.databaseImport,
             action: () => showImportDataDialog(context: context),
           ),
           _divider(),
           _item(
-            title: '清除图像缓存',
+            title: '清除影象快取',
             icon: MdiIcons.imageRemove,
             action: () => showClearCacheDialog(context: context),
           ),
           _divider(),
           _item(
-            title: '清理无用的下载文件',
+            title: '清理無用的下載檔案',
             icon: MdiIcons.fileRemove,
             action: () => showClearUnusedDlDialog(context: context),
           ),
           if (LogConsolePage.initialized) ...[
             _divider(),
             _item(
-              title: '查看调试日志',
+              title: '檢視除錯日誌',
               icon: Icons.bug_report,
               action: () => Navigator.of(context).push(
                 CustomPageRoute(
@@ -187,19 +187,19 @@ class _SettingPageState extends State<SettingPage> {
           // *******************************************************
           _spacer(),
           _item(
-            title: '打开漫画柜官网',
+            title: '開啟漫畫櫃官網',
             icon: Icons.open_in_browser,
             action: () => launchInBrowser(context: context, url: WEB_HOMEPAGE_URL),
           ),
           _divider(),
           _item(
-            title: '查看客户端/服务端源代码',
+            title: '檢視客戶端/服務端原始碼',
             icon: Icons.code,
             action: () => launchInBrowser(context: context, url: SOURCE_CODE_URL),
           ),
           _divider(),
           _item(
-            title: '查看资源访问详情',
+            title: '檢視資源訪問詳情',
             icon: Icons.bar_chart,
             action: () => Navigator.of(context).push(
               CustomPageRoute(
@@ -211,16 +211,16 @@ class _SettingPageState extends State<SettingPage> {
           // *******************************************************
           _spacer(),
           _item(
-            title: '检查更新',
+            title: '檢查更新',
             icon: Icons.update,
             action: () => showDialog(
               context: context,
               builder: (c) => AlertDialog(
-                title: Text('检查更新'),
-                content: Text('当前 $APP_NAME 版本为 $APP_VERSION。\n\n是否用浏览器打开 GitHub Release 页面手动检查更新？'),
+                title: Text('檢查更新'),
+                content: Text('當前 $APP_NAME 版本為 $APP_VERSION。\n\n是否用瀏覽器開啟 GitHub Release 頁面手動檢查更新？'),
                 actions: [
                   TextButton(
-                    child: Text('打开'),
+                    child: Text('開啟'),
                     onPressed: () {
                       Navigator.of(c).pop();
                       launchInBrowser(context: context, url: RELEASE_URL);
@@ -236,13 +236,13 @@ class _SettingPageState extends State<SettingPage> {
           ),
           _divider(),
           _item(
-            title: '反馈及联系作者',
+            title: '反饋及聯絡作者',
             icon: Icons.feedback,
             action: () => launchInBrowser(context: context, url: FEEDBACK_URL),
           ),
           _divider(),
           _item(
-            title: '查看相关开源协议',
+            title: '檢視相關開源協議',
             icon: MdiIcons.packageCheck,
             action: () => Navigator.of(context).push(
               CustomPageRoute(
@@ -258,7 +258,7 @@ class _SettingPageState extends State<SettingPage> {
           ),
           _divider(),
           _item(
-            title: '关于本应用',
+            title: '關於本應用',
             icon: Icons.info,
             action: () => showAboutDialog(
               context: context,

@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -94,11 +95,11 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
   Future<void> _toSearch() async {
     var result = await showKeywordDialogForSearching(
       context: context,
-      title: '搜索已收藏的漫画作者',
+      title: '搜尋已收藏的漫畫作者',
       textValue: _searchKeyword,
-      optionTitle: '仅搜索作者名',
+      optionTitle: '僅搜尋作者名',
       optionValue: _searchNameOnly,
-      optionHint: (only) => only ? '当前选项使得本次仅搜索作者名' : '当前选项使得本次将搜索作者ID、作者名以及收藏备注',
+      optionHint: (only) => only ? '當前選項使得本次僅搜尋作者名' : '當前選項使得本次將搜尋作者ID、作者名以及收藏備註',
     );
     if (result != null && result.item1.isNotEmpty) {
       _searchKeyword = result.item1;
@@ -117,11 +118,11 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
   Future<void> _toSort() async {
     var sort = await showSortMethodDialogForSorting(
       context: context,
-      title: '漫画作者排序方式',
+      title: '漫畫作者排序方式',
       currValue: _sortMethod,
       idTitle: '作者ID',
       nameTitle: '作者名',
-      timeTitle: '收藏时间',
+      timeTitle: '收藏時間',
       orderTitle: null,
       defaultMethod: SortMethod.byTimeDesc,
     );
@@ -197,16 +198,16 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
     var ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('删除确认'),
+        title: Text('刪除確認'),
         scrollable: true,
         content: authors.length == 1 //
-            ? Text('是否从本地收藏中删除漫画作者 "${authors.first.authorName}"？')
+            ? Text('是否從本地收藏中刪除漫畫作者 "${authors.first.authorName}"？')
             : Text(
-                '是否从本地收藏删除以下 ${authors.length} 位漫画作者？\n\n' + //
+                '是否從本地收藏刪除以下 ${authors.length} 位漫畫作者？\n\n' + //
                     [for (int i = 0; i < authors.length; i++) '${i + 1}. "${authors[i].authorName}"'].join('\n'),
               ),
         actions: [
-          TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+          TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
           TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
         ],
       ),
@@ -246,31 +247,31 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('已收藏的漫画作者'),
+          title: Text('已收藏的漫畫作者'),
           leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
           actions: [
             if (_searchKeyword.isNotEmpty)
               AppBarActionButton(
                 icon: Icon(Icons.search_off),
-                tooltip: '退出搜索',
+                tooltip: '退出搜尋',
                 onPressed: () => _exitSearch(),
               ),
             PopupMenuButton(
               child: Builder(
                 builder: (c) => AppBarActionButton(
                   icon: Icon(Icons.more_vert),
-                  tooltip: '更多选项',
+                  tooltip: '更多選項',
                   onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                 ),
               ),
               itemBuilder: (_) => [
                 PopupMenuItem(
-                  child: IconTextMenuItem(Icons.search, '搜索列表中的作者'),
+                  child: IconTextMenuItem(Icons.search, '搜尋列表中的作者'),
                   onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSearch()),
                 ),
                 if (_searchKeyword.isNotEmpty)
                   PopupMenuItem(
-                    child: IconTextMenuItem(Icons.search_off, '退出搜索'),
+                    child: IconTextMenuItem(Icons.search_off, '退出搜尋'),
                     onTap: () => _exitSearch(),
                   ),
                 PopupMenuItem(
@@ -279,7 +280,7 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
                 ),
                 if (_sortMethod != SortMethod.byTimeDesc)
                   PopupMenuItem(
-                    child: IconTextMenuItem(MdiIcons.sortVariantRemove, '恢复默认排序'),
+                    child: IconTextMenuItem(MdiIcons.sortVariantRemove, '恢復預設排序'),
                     onTap: () => _exitSort(),
                   ),
               ],
@@ -309,7 +310,7 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
               interactiveScrollbar: true,
               scrollbarMainAxisMargin: 2,
               scrollbarCrossAxisMargin: 2,
-              placeholderSetting: PlaceholderSetting().copyWithChinese(),
+              placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
               onPlaceholderStateChanged: (_, __) => _fabController.hide(),
               refreshFirst: true /* <<< refresh first */,
               clearWhenRefresh: false,
@@ -339,14 +340,14 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
               outerTopWidgets: [
                 ListHintView.textWidget(
                   leftText: '本地收藏' + //
-                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜索结果)' : (_isUpdated ? ' (有更新)' : '')),
+                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜尋結果)' : (_isUpdated ? ' (有更新)' : '')),
                   rightWidget: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (_sortMethod != SortMethod.byTimeDesc)
                         HelpIconView.asButton(
                           iconData: _sortMethod.toIcon(),
-                          tooltip: '漫画排序方式',
+                          tooltip: '漫畫排序方式',
                           onPressed: () => _toSort(),
                         ),
                       if (_sortMethod != SortMethod.byTimeDesc)
@@ -358,8 +359,8 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
                       Text('共 $_total 位'),
                       SizedBox(width: 5),
                       HelpIconView.forListHint(
-                        title: '本地收藏的漫画作者',
-                        hint: '"本地收藏"仅记录在移动端本地，但该作者列表并不支持分组管理，且不支持顺序自由调整。',
+                        title: '本地收藏的漫畫作者',
+                        hint: '"本地收藏"僅記錄在移動端本地，但該作者列表並不支援分組管理，且不支援順序自由調整。',
                         tooltip: '提示',
                       ),
                     ],
@@ -380,13 +381,13 @@ class _FavoriteAuthorPageState extends State<FavoriteAuthorPage> {
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _showPopupMenu(authorId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(MdiIcons.commentBookmark),
-              tooltip: '修改收藏备注',
+              tooltip: '修改收藏備註',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _updateFavoriteRemark(authorId: _msController.selectedItems.first.value),
             ),

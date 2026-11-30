@@ -27,9 +27,9 @@ class SmallAuthorLineView extends StatelessWidget {
       icon1: Icons.place,
       text1: author.zone,
       icon2: Icons.edit,
-      text2: '共收录 ${author.mangaCount} 部漫画',
+      text2: '共收錄 ${author.mangaCount} 部漫畫',
       icon3: Icons.update,
-      text3: '更新于 ${author.formattedNewestDateWithDuration}',
+      text3: '更新於 ${author.formattedNewestDateWithDuration}',
       cornerIcons: flags?.buildIcons(),
       twoColumns: twoColumns,
       onPressed: () => Navigator.of(context).push(

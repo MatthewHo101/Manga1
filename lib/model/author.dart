@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:manhuagui_flutter/model/common.dart';
 
@@ -27,7 +28,7 @@ class Author {
 
   const Author({required this.aid, required this.name, required this.alias, required this.zone, required this.cover, required this.url, required this.mangaCount, required this.newestMangaId, required this.newestMangaTitle, required this.newestMangaUrl, required this.newestDate, required this.highestMangaId, required this.highestMangaTitle, required this.highestMangaUrl, required this.highestScore, required this.averageScore, required this.popularity, required this.introduction, required this.relatedAuthors});
 
-  factory Author.fromJson(Map<String, dynamic> json) => _$AuthorFromJson(json);
+  factory Author.fromJson(Map<String, dynamic> json) => _$AuthorFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$AuthorToJson(this);
 
@@ -46,7 +47,7 @@ class SmallAuthor {
 
   const SmallAuthor({required this.aid, required this.name, required this.zone, required this.cover, required this.url, required this.mangaCount, required this.newestDate});
 
-  factory SmallAuthor.fromJson(Map<String, dynamic> json) => _$SmallAuthorFromJson(json);
+  factory SmallAuthor.fromJson(Map<String, dynamic> json) => _$SmallAuthorFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$SmallAuthorToJson(this);
 
@@ -69,7 +70,7 @@ class TinyAuthor {
 
   const TinyAuthor({required this.aid, required this.name, required this.url});
 
-  factory TinyAuthor.fromJson(Map<String, dynamic> json) => _$TinyAuthorFromJson(json);
+  factory TinyAuthor.fromJson(Map<String, dynamic> json) => _$TinyAuthorFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$TinyAuthorToJson(this);
 }
@@ -83,7 +84,7 @@ class TinyZonedAuthor {
 
   const TinyZonedAuthor({required this.aid, required this.name, required this.url, required this.zone});
 
-  factory TinyZonedAuthor.fromJson(Map<String, dynamic> json) => _$TinyZonedAuthorFromJson(json);
+  factory TinyZonedAuthor.fromJson(Map<String, dynamic> json) => _$TinyZonedAuthorFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$TinyZonedAuthorToJson(this);
 }

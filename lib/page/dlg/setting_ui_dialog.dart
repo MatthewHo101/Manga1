@@ -97,10 +97,10 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
     return SettingDialogView(
       children: [
         SettingGroupTitleView(
-          title: '列表显示设置',
+          title: '列表顯示設定',
         ),
         SettingSwitcherView(
-          title: '以双列风格显示列表',
+          title: '以雙列風格顯示列表',
           value: _showTwoColumns,
           onChanged: (b) {
             _showTwoColumns = b;
@@ -109,7 +109,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingComboBoxView<MangaOrder>(
-          title: '漫画列表默认排序方式',
+          title: '漫畫列表預設排序方式',
           value: _defaultMangaOrder,
           values: const [MangaOrder.byPopular, MangaOrder.byNew, MangaOrder.byUpdate],
           textBuilder: (s) => s.toTitle(),
@@ -120,7 +120,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingComboBoxView<AuthorOrder>(
-          title: '作者列表默认排序方式',
+          title: '作者列表預設排序方式',
           value: _defaultAuthorOrder,
           values: const [AuthorOrder.byPopular, AuthorOrder.byComic, AuthorOrder.byNew],
           textBuilder: (s) => s.toTitle(),
@@ -131,11 +131,11 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '列表内显示右下角图标',
-          hint: '该选项影响漫画列表与漫画作者列表，其中：\n\n'
-              '1. 漫画列表右下角图标含义为："在下载列表中"、"在我的书架上"、"在本地收藏中"、"已被阅读或浏览"；\n'
-              '2. 漫画作者列表右下角图标含义为："在本地收藏中"。\n\n'
-              '提示：上述信息都来源于本地记录或同步的数据，显示这些图标并不会增加网络请求次数。',
+          title: '列表內顯示右下角圖示',
+          hint: '該選項影響漫畫列表與漫畫作者列表，其中：\n\n'
+              '1. 漫畫列表右下角圖示含義為："在下載列表中"、"在我的書架上"、"在本地收藏中"、"已被閱讀或瀏覽"；\n'
+              '2. 漫畫作者列表右下角圖示含義為："在本地收藏中"。\n\n'
+              '提示：上述資訊都來源於本地記錄或同步的資料，顯示這些圖示並不會增加網路請求次數。',
           value: _enableCornerIcons,
           onChanged: (b) {
             _enableCornerIcons = b;
@@ -144,7 +144,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '漫画列表内显示阅读图标',
+          title: '漫畫列表內顯示閱讀圖示',
           value: _showMangaReadIcon,
           enable: _enableCornerIcons,
           onChanged: (b) {
@@ -154,10 +154,10 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingGroupTitleView(
-          title: '漫画显示设置',
+          title: '漫畫顯示設定',
         ),
         SettingComboBoxView<int>(
-          title: '单话章节分组显示行数',
+          title: '單話章節分組顯示行數',
           width: 75,
           value: _regularGroupRows.clamp(1, 8),
           values: const [1, 2, 3, 4, 5, 6, 7, 8],
@@ -169,7 +169,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingComboBoxView<int>(
-          title: '其他章节分组显示行数',
+          title: '其他章節分組顯示行數',
           width: 75,
           value: _otherGroupRows.clamp(1, 5),
           values: const [1, 2, 3, 4, 5],
@@ -181,8 +181,8 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '允许弹出漫画错误提示',
-          hint: '漫画错误信息包括："无法获取书架订阅情况"、"无法获取漫画章节列表"。',
+          title: '允許彈出漫畫錯誤提示',
+          hint: '漫畫錯誤資訊包括："無法獲取書架訂閱情況"、"無法獲取漫畫章節列表"。',
           value: _allowErrorToast,
           onChanged: (b) {
             _allowErrorToast = b;
@@ -191,11 +191,11 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '章节一览页加载所有图片',
+          title: '章節一覽頁載入所有圖片',
           hint: !_overviewLoadAll //
-              ? '章节页面一览页将仅加载本地已缓存或已下载的图片，不会额外访问网络。'
-              : ('章节页面一览页将加载所有页面图片，本地未缓存或未下载的图片会通过网络在线加载。\n\n'
-                  '提示：如果加载所有图片，可能会让本应用在短时间内发出大量请求，有较低概率会导致当前IP被漫画柜封禁。'),
+              ? '章節頁面一覽頁將僅載入本地已快取或已下載的圖片，不會額外訪問網路。'
+              : ('章節頁面一覽頁將載入所有頁面圖片，本地未快取或未下載的圖片會透過網路線上載入。\n\n'
+                  '提示：如果載入所有圖片，可能會讓本應用在短時間內發出大量請求，有較低機率會導致當前IP被漫畫櫃封禁。'),
           value: _overviewLoadAll,
           onChanged: (b) {
             _overviewLoadAll = b;
@@ -204,10 +204,10 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingGroupTitleView(
-          title: '首页显示设置',
+          title: '首頁顯示設定',
         ),
         SettingSwitcherView(
-          title: '首页显示未阅读漫画历史',
+          title: '首頁顯示未閱讀漫畫歷史',
           value: _includeUnreadInHome,
           onChanged: (b) {
             _includeUnreadInHome = b;
@@ -216,7 +216,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingComboBoxView<int>(
-          title: '首页受众排行榜显示行数',
+          title: '首頁受眾排行榜顯示行數',
           width: 75,
           value: _audienceMangaRows.clamp(4, 10),
           values: const [4, 5, 6, 7, 8, 9, 10],
@@ -228,7 +228,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingComboBoxView<HomepageFavorite>(
-          title: '首页收藏列表显示内容',
+          title: '首頁收藏列表顯示內容',
           width: 175,
           value: _homepageFavorite,
           values: HomepageFavorite.values,
@@ -240,7 +240,7 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingComboBoxView<HomepageRefreshData>(
-          title: '首页需刷新的数据',
+          title: '首頁需重新整理的資料',
           width: 175,
           value: _homepageRefreshData,
           values: HomepageRefreshData.values,
@@ -252,10 +252,10 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingGroupTitleView(
-          title: '其他界面显示/交互设置',
+          title: '其他介面顯示/互動設定',
         ),
         SettingSwitcherView(
-          title: '点击搜索历史立即搜索',
+          title: '點選搜尋歷史立即搜尋',
           value: _clickToSearch,
           onChanged: (b) {
             _clickToSearch = b;
@@ -264,8 +264,8 @@ class _UiSettingSubPageState extends State<UiSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '始终在新页面打开列表',
-          hint: '该选项默认关闭，启用该选项后，当在 "推荐页"、"用户页"、"左侧菜单" 等地方点击查看各种漫画列表时，始终打开新页面显示。',
+          title: '始終在新頁面開啟列表',
+          hint: '該選項預設關閉，啟用該選項後，當在 "推薦頁"、"使用者頁"、"左側選單" 等地方點選檢視各種漫畫列表時，始終開啟新頁面顯示。',
           value: _alwaysOpenNewListPage,
           onChanged: (b) {
             _alwaysOpenNewListPage = b;
@@ -286,7 +286,7 @@ Future<bool> showUiSettingDialog({required BuildContext context}) async {
     builder: (c) => AlertDialog(
       title: IconText(
         icon: Icon(CustomIcons.application_star_cog, size: 26),
-        text: Text('界面显示设置'),
+        text: Text('介面顯示設定'),
         space: 12,
       ),
       scrollable: true,
@@ -298,14 +298,14 @@ Future<bool> showUiSettingDialog({required BuildContext context}) async {
       actionsAlignment: MainAxisAlignment.spaceBetween,
       actions: [
         TextButton(
-          child: Text('恢复默认'),
+          child: Text('恢復預設'),
           onPressed: () => action.invoke(),
         ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () async {
                 AppSetting.instance.update(ui: setting, alsoFireEvent: true);
                 await AppSettingPrefs.saveUiSetting();

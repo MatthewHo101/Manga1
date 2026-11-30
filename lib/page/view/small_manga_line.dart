@@ -27,7 +27,7 @@ class SmallMangaLineView extends StatelessWidget {
       icon1: Icons.person,
       text1: manga.authors.map((a) => a.name).join('/'),
       icon2: Icons.notes,
-      text2: '最新章节 ${manga.newestChapter}',
+      text2: '最新章節 ${manga.newestChapter}',
       icon3: Icons.update,
       text3: '${manga.finished ? '已完结' : '连载中'}・${manga.formattedNewestDateWithDuration}',
       cornerIcons: flags?.buildIcons(),

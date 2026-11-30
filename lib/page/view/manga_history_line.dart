@@ -29,9 +29,9 @@ class MangaHistoryLineView extends StatelessWidget {
       icon1: null,
       text1: null,
       icon2: !history.read ? CustomIcons.opened_left_star_book : Icons.import_contacts,
-      text2: !history.read ? '未开始阅读' : '阅读至 ${history.chapterTitle} 第${history.chapterPage}页',
+      text2: !history.read ? '未開始閱讀' : '閱讀至 ${history.chapterTitle} 第${history.chapterPage}頁',
       icon3: Icons.access_time,
-      text3: (!history.read ? '浏览于 ' : '阅读于 ') + history.formattedLastTimeWithDuration,
+      text3: (!history.read ? '瀏覽於 ' : '閱讀於 ') + history.formattedLastTimeWithDuration,
       cornerIcons: flags?.buildIcons(),
       twoColumns: twoColumns,
       onPressed: () => Navigator.of(context).push(

@@ -49,9 +49,9 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
   Future<void> _download(String url) async {
     var f = await downloadImageToGallery(url);
     if (f != null) {
-      Fluttertoast.showToast(msg: '图片已保存至 ${f.path}');
+      Fluttertoast.showToast(msg: '圖片已儲存至 ${f.path}');
     } else {
-      Fluttertoast.showToast(msg: '无法保存图片');
+      Fluttertoast.showToast(msg: '無法儲存圖片');
     }
   }
 
@@ -76,25 +76,25 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
           actions: [
             AppBarActionButton(
               icon: Icon(Icons.file_download),
-              tooltip: '下載图片',
+              tooltip: '下載圖片',
               onPressed: () => _download(url),
             ),
             PopupMenuButton(
               child: Builder(
                 builder: (c) => AppBarActionButton(
                   icon: Icon(Icons.more_vert),
-                  tooltip: '更多选项',
+                  tooltip: '更多選項',
                   onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                 ),
               ),
               itemBuilder: (_) => [
                 PopupMenuItem(
-                  child: IconTextMenuItem(Icons.refresh, '重新加载图片'),
+                  child: IconTextMenuItem(Icons.refresh, '重新載入圖片'),
                   onTap: () => _photoViewKey.currentState?.reload(alsoEvict: true),
                 ),
                 PopupMenuItem(
                   child: GestureDetector(
-                    child: IconTextMenuItem(Icons.share, '分享图片链接　　'), // 　 for width and long press
+                    child: IconTextMenuItem(Icons.share, '分享圖片連結　　'), // 　 for width and long press
                     onLongPress: () {
                       Navigator.of(context).pop(); // hide button menu
                       shareText(text: url);
@@ -103,11 +103,11 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
                   onTap: () => shareText(text: '【${widget.title}】$url'),
                 ),
                 PopupMenuItem(
-                  child: IconTextMenuItem(MdiIcons.imageMove, '分享图片'),
+                  child: IconTextMenuItem(MdiIcons.imageMove, '分享圖片'),
                   onTap: () async {
                     var filepath = await getCachedOrDownloadedFilepath(url: url);
                     if (filepath == null) {
-                      Fluttertoast.showToast(msg: '图片未加载完成，无法分享图片');
+                      Fluttertoast.showToast(msg: '圖片未載入完成，無法分享圖片');
                     } else {
                       await shareFile(filepath: filepath, type: 'image/*');
                     }

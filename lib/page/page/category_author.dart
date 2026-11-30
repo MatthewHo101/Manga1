@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -114,14 +115,14 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
   }
 
   Future<void> _inputAndFind() async {
-    var aid = await showIdInputDialogForFinding(context: context, title: '寻找作者', textLabel: '漫画作者 aid');
+    var aid = await showIdInputDialogForFinding(context: context, title: '尋找作者', textLabel: '漫畫作者 aid');
     if (aid == null) {
       return;
     }
     Navigator.of(context).push(
       CustomPageRoute(
         context: context,
-        builder: (c) => AuthorPage(id: aid, name: '漫画作者 aid: $aid', url: 'https://www.manhuagui.com/author/$aid'),
+        builder: (c) => AuthorPage(id: aid, name: '漫畫作者 aid: $aid', url: 'https://www.manhuagui.com/author/$aid'),
       ),
     );
   }
@@ -137,7 +138,7 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
         isLoading: _genreLoading,
         errorText: _genreError,
         isEmpty: _genres.isEmpty,
-        setting: PlaceholderSetting(useAnimatedSwitcher: false).copyWithChinese(),
+        setting: PlaceholderSetting(useAnimatedSwitcher: false).copyWithTraditionalChinese(),
         onRefresh: () => _loadGenres(),
         onChanged: (_, __) => _fabController.hide(),
         childBuilder: (c) => PaginationDataView<SmallAuthor>(
@@ -155,7 +156,7 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
             interactiveScrollbar: true,
             scrollbarMainAxisMargin: 2,
             scrollbarCrossAxisMargin: 2,
-            placeholderSetting: PlaceholderSetting().copyWithChinese(),
+            placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
             onPlaceholderStateChanged: (_, __) => _fabController.hide(),
             refreshFirst: true /* <<< refresh first */,
             clearWhenRefresh: false,
@@ -199,7 +200,7 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
                   OptionPopupView<TinyCategory>(
                     items: _genres,
                     value: _currGenre,
-                    titleBuilder: (c, v) => v.isAll() ? '剧情' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '劇情' : v.title,
                     enable: !_getting,
                     onSelect: (g) {
                       if (_currGenre != g) {
@@ -213,7 +214,7 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
                   OptionPopupView<TinyCategory>(
                     items: allAges,
                     value: _currAge,
-                    titleBuilder: (c, v) => v.isAll() ? '受众' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '受眾' : v.title,
                     enable: !_getting,
                     onSelect: (a) {
                       if (_currAge != a) {
@@ -227,7 +228,7 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
                   OptionPopupView<TinyCategory>(
                     items: allZones,
                     value: _currZone,
-                    titleBuilder: (c, v) => v.isAll() ? '地区' : v.title,
+                    titleBuilder: (c, v) => v.isAll() ? '地區' : v.title,
                     enable: !_getting,
                     onSelect: (z) {
                       if (_currZone != z) {
@@ -243,7 +244,7 @@ class _AuthorSubPageState extends State<AuthorSubPage> with AutomaticKeepAliveCl
             ],
             innerTopWidgets: [
               ListHintView.textWidget(
-                leftText: '筛选结果 (共 $_total 位)',
+                leftText: '篩選結果 (共 $_total 位)',
                 rightWidget: OptionPopupView<AuthorOrder>(
                   items: const [AuthorOrder.byPopular, AuthorOrder.byComic, AuthorOrder.byNew],
                   value: _currOrder,

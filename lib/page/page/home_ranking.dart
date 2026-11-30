@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -112,7 +113,7 @@ class _RankingSubPageState extends State<RankingSubPage> with AutomaticKeepAlive
         isLoading: _genreLoading,
         errorText: _genreError,
         isEmpty: _genres.isEmpty,
-        setting: PlaceholderSetting(useAnimatedSwitcher: false).copyWithChinese(),
+        setting: PlaceholderSetting(useAnimatedSwitcher: false).copyWithTraditionalChinese(),
         onRefresh: () => _loadGenres(),
         onChanged: (_, __) => _fabController.hide(),
         childBuilder: (c) => RefreshableDataView<MangaRanking>(
@@ -126,7 +127,7 @@ class _RankingSubPageState extends State<RankingSubPage> with AutomaticKeepAlive
             interactiveScrollbar: true,
             scrollbarMainAxisMargin: 2,
             scrollbarCrossAxisMargin: 2,
-            placeholderSetting: PlaceholderSetting().copyWithChinese(),
+            placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
             onPlaceholderStateChanged: (_, __) => _fabController.hide(),
             refreshFirst: true /* <<< refresh first */,
             clearWhenRefresh: false,
@@ -161,14 +162,14 @@ class _RankingSubPageState extends State<RankingSubPage> with AutomaticKeepAlive
           extra: UpdatableDataViewExtraWidgets(
             outerTopWidgets: [
               ListHintView.textWidget(
-                leftText: '排行榜内前50的漫画',
+                leftText: '排行榜內前50的漫畫',
                 rightWidget: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     OptionPopupView<TinyCategory>(
                       items: _genres,
                       value: _currType,
-                      titleBuilder: (c, v) => v.isAll() ? '分类' : v.title,
+                      titleBuilder: (c, v) => v.isAll() ? '分類' : v.title,
                       enable: !_getting,
                       onSelect: (t) {
                         if (_currType != t) {

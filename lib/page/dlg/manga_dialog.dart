@@ -64,18 +64,18 @@ void showPopupMenuForMangaList({
           /// 基本选项
           IconTextDialogOption(
             icon: Icon(MdiIcons.bookOutline),
-            text: Text('查看该漫画'),
+            text: Text('檢視該漫畫'),
             popWhenPress: c,
             onPressed: () => helper.gotoMangaPage(),
           ),
           IconTextDialogOption(
             icon: Icon(Icons.copy),
-            text: Text('复制漫画标题'),
+            text: Text('複製漫畫標題'),
             onPressed: () => copyText(mangaTitle, showToast: true),
           ),
           IconTextDialogOption(
             icon: Icon(Icons.open_in_browser),
-            text: Text('用浏览器打开'),
+            text: Text('用瀏覽器開啟'),
             popWhenPress: c,
             onPressed: () => launchInBrowser(context: context, url: mangaUrl),
           ),
@@ -85,7 +85,7 @@ void showPopupMenuForMangaList({
           if (nowInDownload && !fromDownloadPage)
             IconTextDialogOption(
               icon: Icon(Icons.download),
-              text: Text('查看下载详情'),
+              text: Text('檢視下載詳情'),
               popWhenPress: c,
               onPressed: () => helper.gotoDownloadPage(),
             ),
@@ -94,7 +94,7 @@ void showPopupMenuForMangaList({
           if (fromShelfList)
             IconTextDialogOption(
               icon: Icon(MdiIcons.starMinus),
-              text: Text('移出我的书架'),
+              text: Text('移出我的書架'),
               popWhenPress: c,
               onPressed: () => helper.addOrRemoveShelf(toAdd: false, subscribing: null, onUpdated: inShelfSetter, fromShelfList: fromShelfList, fromMangaPage: false),
             ),
@@ -102,7 +102,7 @@ void showPopupMenuForMangaList({
             if (!expandShelfOptions)
               IconTextDialogOption(
                 icon: Icon(MdiIcons.starCog),
-                text: Text('管理我的书架'),
+                text: Text('管理我的書架'),
                 onPressed: () => _setState(() => expandShelfOptions = true),
               ),
             if (expandShelfOptions)
@@ -117,20 +117,20 @@ void showPopupMenuForMangaList({
                     children: [
                       IconTextDialogOption(
                         icon: Icon(MdiIcons.starCog, color: Colors.black26),
-                        text: Text('隐藏选项'),
+                        text: Text('隱藏選項'),
                         padding: optionPadding,
                         onPressed: () => _setState(() => expandShelfOptions = false),
                       ),
                       IconTextDialogOption(
                         icon: Icon(MdiIcons.starPlus),
-                        text: Text('放入我的书架'),
+                        text: Text('放入我的書架'),
                         padding: optionPadding,
                         popWhenPress: c,
                         onPressed: () => helper.addOrRemoveShelf(toAdd: true, subscribing: null, onUpdated: inShelfSetter, fromShelfList: fromShelfList, fromMangaPage: false),
                       ),
                       IconTextDialogOption(
                         icon: Icon(MdiIcons.starMinus),
-                        text: Text('移出我的书架'),
+                        text: Text('移出我的書架'),
                         padding: optionPadding,
                         popWhenPress: c,
                         onPressed: () => helper.addOrRemoveShelf(toAdd: false, subscribing: null, onUpdated: inShelfSetter, fromShelfList: fromShelfList, fromMangaPage: false),
@@ -144,7 +144,7 @@ void showPopupMenuForMangaList({
           /// 收藏
           IconTextDialogOption(
             icon: Icon(!nowInFavorite ? CustomIcons.bookmark_plus : CustomIcons.bookmark_minus),
-            text: Text(!nowInFavorite ? '添加本地收藏' : '取消本地收藏'),
+            text: Text(!nowInFavorite ? '新增本地收藏' : '取消本地收藏'),
             popWhenPress: c,
             onPressed: () => !nowInFavorite //
                 ? helper.addFavorite(subscribing: null, onAdded: (_) => inFavoriteSetter?.call(true), fromFavoriteList: fromFavoriteList, fromMangaPage: false)
@@ -155,7 +155,7 @@ void showPopupMenuForMangaList({
           if (mangaHistory != null)
             IconTextDialogOption(
               icon: Icon(MdiIcons.deleteClock), // use MdiIcons.deleteClock rather than Icons.auto_delete to align icons
-              text: Text(!mangaHistory.read ? '删除浏览历史' : '删除阅读历史'),
+              text: Text(!mangaHistory.read ? '刪除瀏覽歷史' : '刪除閱讀歷史'),
               popWhenPress: c,
               onPressed: () => helper.removeHistory(oldHistory: mangaHistory, onRemoved: () => inHistorySetter?.call(false), fromHistoryList: fromHistoryList, fromMangaPage: false),
             ),
@@ -251,7 +251,7 @@ void showPopupMenuForMangaToc({
         /// 基本选项
         IconTextDialogOption(
           icon: Icon(Icons.import_contacts),
-          text: Text('阅读该章节'),
+          text: Text('閱讀該章節'),
           popWhenPress: c,
           onPressed: onReadChapterPressed ?? //
               () => helper.gotoChapterPage(chapterId: chapter.cid, chapterGroups: chapterGroups, history: historyEntity, readFirstPage: false),
@@ -259,19 +259,19 @@ void showPopupMenuForMangaToc({
         if (lastReadChapter)
           IconTextDialogOption(
             icon: Icon(Icons.import_contacts),
-            text: Text('从头阅读该章节'),
+            text: Text('從頭閱讀該章節'),
             popWhenPress: c,
             onPressed: onReadChapterPressed ?? // always turn to the first page here
                 () => helper.gotoChapterPage(chapterId: chapter.cid, chapterGroups: chapterGroups, history: historyEntity, readFirstPage: true),
           ),
         IconTextDialogOption(
           icon: Icon(Icons.copy),
-          text: Text('复制章节标题'),
+          text: Text('複製章節標題'),
           onPressed: () => copyText(chapter.title, showToast: true),
         ),
         IconTextDialogOption(
           icon: Icon(Icons.open_in_browser),
-          text: Text('用浏览器打开'),
+          text: Text('用瀏覽器開啟'),
           popWhenPress: c,
           onPressed: () => launchInBrowser(context: context, url: chapter.url),
         ),
@@ -281,14 +281,14 @@ void showPopupMenuForMangaToc({
         if (!inDownloadTask)
           IconTextDialogOption(
             icon: Icon(Icons.download),
-            text: Text('下载该章节'),
+            text: Text('下載該章節'),
             popWhenPress: c,
             onPressed: () => helper.downloadSingleChapter(chapterId: chapter.cid, chapterTitle: chapter.title, chapterGroups: chapterGroups),
           ),
         if (inDownloadTask)
           IconTextDialogOption(
             icon: Icon(Icons.download),
-            text: Text('查看下载详情'),
+            text: Text('檢視下載詳情'),
             popWhenPress: c,
             onPressed: () => navigateWrapper(() => helper.gotoDownloadPage()),
           ),
@@ -297,7 +297,7 @@ void showPopupMenuForMangaToc({
         if (allowDeletingHistory && lastReadChapter)
           IconTextDialogOption(
             icon: Icon(MdiIcons.deleteClock),
-            text: Text('删除阅读历史'),
+            text: Text('刪除閱讀歷史'),
             popWhenPress: c,
             onPressed: () => helper.clearChapterHistory(oldHistory: historyEntity!, onUpdated: onHistoryUpdated, fromHistoryList: false, fromMangaPage: fromMangaPage),
           ),
@@ -305,7 +305,7 @@ void showPopupMenuForMangaToc({
         /// 查看信息
         IconTextDialogOption(
           icon: Icon(Icons.subject),
-          text: Text('查看章节信息'),
+          text: Text('檢視章節資訊'),
           popWhenPress: c,
           onPressed: () => navigateWrapper(() => helper.gotoChapterDetailsPage(chapter: chapter, chapterGroups: chapterGroups, mangaTitle: mangaTitle, mangaUrl: mangaUrl)),
         ),
@@ -340,20 +340,20 @@ void showPopupMenuForSubscribing({
   showDialog(
     context: context,
     builder: (c) => SimpleDialog(
-      title: Text('订阅《$mangaTitle》'),
+      title: Text('訂閱《$mangaTitle》'),
       children: [
         /// 书架
         if (!nowInShelf)
           IconTextDialogOption(
             icon: Icon(MdiIcons.starPlus),
-            text: Text('放入我的书架'),
+            text: Text('放入我的書架'),
             popWhenPress: c,
             onPressed: () => helper.addOrRemoveShelf(toAdd: true, subscribing: subscribing, onUpdated: inShelfSetter, fromShelfList: false, fromMangaPage: fromMangaPage),
           ),
         if (nowInShelf)
           IconTextDialogOption(
             icon: Icon(MdiIcons.starMinus),
-            text: Text('移出我的书架'),
+            text: Text('移出我的書架'),
             popWhenPress: c,
             onPressed: () => helper.addOrRemoveShelf(toAdd: false, subscribing: subscribing, onUpdated: inShelfSetter, fromShelfList: false, fromMangaPage: fromMangaPage),
           ),
@@ -362,7 +362,7 @@ void showPopupMenuForSubscribing({
         if (!nowInFavorite)
           IconTextDialogOption(
             icon: Icon(CustomIcons.bookmark_plus),
-            text: Text('添加本地收藏'),
+            text: Text('新增本地收藏'),
             popWhenPress: c,
             onPressed: () => helper.addFavorite(subscribing: subscribing, onAdded: inFavoriteSetter, fromFavoriteList: false, fromMangaPage: fromMangaPage),
           ),
@@ -380,7 +380,7 @@ void showPopupMenuForSubscribing({
           IconTextDialogOption(
             icon: Icon(Icons.folder),
             text: Flexible(
-              child: Text('当前收藏分组：${favoriteManga.checkedGroupName}', maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text('當前收藏分組：${favoriteManga.checkedGroupName}', maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             popWhenPress: c,
             onPressed: () => helper.updateFavGroup(oldFavorite: favoriteManga, onUpdated: inFavoriteSetter, showSnackBar: true, fromFavoriteList: false, fromMangaPage: fromMangaPage),
@@ -388,7 +388,7 @@ void showPopupMenuForSubscribing({
           IconTextDialogOption(
             icon: Icon(MdiIcons.commentBookmark),
             text: Flexible(
-              child: Text('当前收藏备注：${favoriteManga.remark.trim().isEmpty ? '暂无' : favoriteManga.remark.trim()}', maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text('當前收藏備註：${favoriteManga.remark.trim().isEmpty ? '暂无' : favoriteManga.remark.trim()}', maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             popWhenPress: c,
             onPressed: () => helper.updateFavRemark(oldFavorite: favoriteManga, onUpdated: inFavoriteSetter, showSnackBar: true, fromFavoriteList: false, fromMangaPage: fromMangaPage),
@@ -435,17 +435,17 @@ class _DialogHelper {
           }
           var ok = await showYesNoAlertDialog(
             context: context,
-            title: Text('收藏漫画'),
-            content: Text('是否放弃当前的输入并不做任何变更？'),
-            yesText: Text('放弃'),
-            noText: Text('继续编辑'),
+            title: Text('收藏漫畫'),
+            content: Text('是否放棄當前的輸入並不做任何變更？'),
+            yesText: Text('放棄'),
+            noText: Text('繼續編輯'),
             reverseYesNoOrder: true,
           );
           return ok == true;
         },
         child: StatefulBuilder(
           builder: (c, _setState) => AlertDialog(
-            title: Text('收藏漫画'),
+            title: Text('收藏漫畫'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -474,7 +474,7 @@ class _DialogHelper {
                     autofocus: false,
                     decoration: InputDecoration(
                       contentPadding: EdgeInsets.symmetric(vertical: 5),
-                      labelText: '漫画备注',
+                      labelText: '漫畫備註',
                       icon: Padding(
                         padding: EdgeInsets.only(right: 2),
                         child: Icon(MdiIcons.commentBookmarkOutline),
@@ -486,7 +486,7 @@ class _DialogHelper {
                   width: getDialogContentMaxWidth(context),
                   padding: EdgeInsets.only(top: 3),
                   child: CheckboxListTile(
-                    title: Text('添加至收藏顶部'),
+                    title: Text('新增至收藏頂部'),
                     value: addToTop,
                     onChanged: (v) => _setState(() => addToTop = v ?? false),
                     visualDensity: VisualDensity(horizontal: -4, vertical: -4),
@@ -497,7 +497,7 @@ class _DialogHelper {
               ],
             ),
             actions: [
-              TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop(true)),
+              TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop(true)),
               TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).maybePop(false)),
             ],
           ),
@@ -524,12 +524,12 @@ class _DialogHelper {
     var group = await showDialog<FavoriteGroup>(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('移动收藏至分组'),
+        title: Text('移動收藏至分組'),
         children: [
           CheckBoxDialogOption(
             initialValue: addToTop,
             onChanged: (v) => addToTop = v,
-            text: '添加至收藏顶部',
+            text: '新增至收藏頂部',
           ),
           Divider(thickness: 1),
           for (var group in groups)
@@ -569,16 +569,16 @@ class _DialogHelper {
           }
           var ok = await showYesNoAlertDialog(
             context: context,
-            title: Text('修改收藏备注'),
-            content: Text('是否放弃当前的输入并不做任何变更？'),
-            yesText: Text('放弃'),
-            noText: Text('继续编辑'),
+            title: Text('修改收藏備註'),
+            content: Text('是否放棄當前的輸入並不做任何變更？'),
+            yesText: Text('放棄'),
+            noText: Text('繼續編輯'),
             reverseYesNoOrder: true,
           );
           return ok == true;
         },
         child: AlertDialog(
-          title: Text('修改收藏备注'),
+          title: Text('修改收藏備註'),
           content: SizedBox(
             width: getDialogContentMaxWidth(context),
             child: TextField(
@@ -587,7 +587,7 @@ class _DialogHelper {
               autofocus: true,
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.symmetric(vertical: 5),
-                labelText: '漫画备注',
+                labelText: '漫畫備註',
                 icon: Icon(MdiIcons.commentBookmarkOutline),
               ),
             ),
@@ -595,21 +595,21 @@ class _DialogHelper {
           actions: [
             if (remark.isNotEmpty)
               TextButton(
-                child: Text('查看原备注'),
+                child: Text('檢視原備註'),
                 onPressed: () => showYesNoAlertDialog(
                   context: context,
-                  title: Text('收藏备注'),
+                  title: Text('收藏備註'),
                   content: Text(remark),
-                  yesText: Text('复制'),
-                  noText: Text('关闭'),
+                  yesText: Text('複製'),
+                  noText: Text('關閉'),
                   yesOnPressed: (c) => copyText(remark, showToast: true),
                 ),
               ),
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () async {
                 if (controller.text.trim() == remark) {
-                  Fluttertoast.showToast(msg: '备注没有变更');
+                  Fluttertoast.showToast(msg: '備註沒有變更');
                 } else {
                   Navigator.of(c).pop(true);
                 }
@@ -698,9 +698,9 @@ class _DialogHelper {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('已添加 "$chapterTitle" 至漫画下载任务'),
+        content: Text('已新增 "$chapterTitle" 至漫畫下載任務'),
         action: SnackBarAction(
-          label: '查看',
+          label: '檢視',
           onPressed: () => gotoDownloadPage(gotoDownloading: true),
         ),
       ),
@@ -744,14 +744,14 @@ class _DialogHelper {
           ? await ShelfCacheDao.addOrUpdateShelfCache(username: LOCAL_LIBRARY, cache: cache)
           : await ShelfCacheDao.deleteShelfCache(username: LOCAL_LIBRARY, mangaId: mangaId);
       if (!saved && (await ShelfCacheDao.checkExistence(username: LOCAL_LIBRARY, mid: mangaId)) != toAdd) {
-        throw StateError('无法保存本地书架');
+        throw StateError('無法儲存本地書架');
       }
       onUpdated?.call(toAdd);
       EventBusManager.instance.fire(ShelfUpdatedEvent(mangaId: mangaId, added: toAdd, fromShelfPage: fromShelfList, fromMangaPage: fromMangaPage));
       EventBusManager.instance.fire(ShelfCacheUpdatedEvent(mangaId: mangaId, added: toAdd));
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(toAdd ? '已加入本地书架' : '已移出本地书架')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(toAdd ? '已加入本地書架' : '已移出本地書架')));
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('更新本地书架失败：$e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('更新本地書架失敗：$e')));
     } finally {
       subscribing?.call(false);
     }
@@ -793,7 +793,7 @@ class _DialogHelper {
       await FavoriteDao.addOrUpdateFavorite(username: LOCAL_LIBRARY, favorite: newFavorite);
       onAdded?.call(newFavorite);
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('成功收藏漫画至 "${newFavorite.checkedGroupName}"')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('成功收藏漫畫至 "${newFavorite.checkedGroupName}"')));
       EventBusManager.instance.fire(FavoriteUpdatedEvent(mangaId: mangaId, group: newFavorite.groupName, reason: UpdateReason.added, fromFavoritePage: fromFavoriteList, fromMangaPage: fromMangaPage));
     } finally {
       subscribing?.call(false);
@@ -815,7 +815,7 @@ class _DialogHelper {
       await FavoriteDao.deleteFavorite(username: LOCAL_LIBRARY, mid: mangaId);
       onRemoved?.call();
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('成功取消收藏漫画')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('成功取消收藏漫畫')));
       EventBusManager.instance.fire(FavoriteUpdatedEvent(mangaId: mangaId, group: oldGroupName, reason: UpdateReason.deleted, fromFavoritePage: fromFavoriteList, fromMangaPage: fromMangaPage));
     } finally {
       subscribing?.call(false);
@@ -833,7 +833,7 @@ class _DialogHelper {
     await HistoryDao.deleteHistory(username: LOCAL_LIBRARY, mid: mangaId);
     onRemoved?.call();
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(oldHistory.read ? '漫画阅读历史已删除' : '漫画浏览历史已删除')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(oldHistory.read ? '漫畫閱讀歷史已刪除' : '漫畫瀏覽歷史已刪除')));
     EventBusManager.instance.fire(HistoryUpdatedEvent(mangaId: mangaId, reason: UpdateReason.deleted, fromHistoryPage: fromHistoryList, fromMangaPage: fromMangaPage));
   }
 
@@ -849,7 +849,7 @@ class _DialogHelper {
     await HistoryDao.addOrUpdateHistory(username: LOCAL_LIBRARY, history: newHistory);
     onUpdated?.call(newHistory);
     ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('章节阅读历史已删除')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('章節閱讀歷史已刪除')));
     EventBusManager.instance.fire(HistoryUpdatedEvent(mangaId: mangaId, reason: UpdateReason.updated, fromHistoryPage: fromHistoryList, fromMangaPage: fromMangaPage));
   }
 
@@ -883,7 +883,7 @@ class _DialogHelper {
     onUpdated?.call(newFavorite);
     if (showSnackBar) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已将漫画收藏于 "${group.checkedGroupName}"')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('已將漫畫收藏於 "${group.checkedGroupName}"')));
     }
     EventBusManager.instance.fire(FavoriteUpdatedEvent(mangaId: mangaId, group: newFavorite.groupName, oldGroup: oldFavorite.groupName, reason: UpdateReason.updated, fromFavoritePage: fromFavoriteList, fromMangaPage: fromMangaPage));
   }
@@ -924,7 +924,7 @@ class _DialogHelper {
     onUpdated(oldNewFavorites.map((t) => t.item2).toList(), addToTop);
     if (showToast) {
       await Fluttertoast.cancel();
-      Fluttertoast.showToast(msg: '已将 ${oldFavorites.length} 部漫画收藏于 "${group.checkedGroupName}"');
+      Fluttertoast.showToast(msg: '已將 ${oldFavorites.length} 部漫畫收藏於 "${group.checkedGroupName}"');
     }
     for (var tuple in oldNewFavorites) {
       var oldFavorite = tuple.item1;
@@ -953,7 +953,7 @@ class _DialogHelper {
     onUpdated(newFavorite);
     if (showSnackBar) {
       ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(newRemark == '' ? '已删除收藏备注' : '已将备注修改为 "$newRemark"')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(newRemark == '' ? '已刪除收藏備註' : '已將備註修改為 "$newRemark"')));
     }
     EventBusManager.instance.fire(FavoriteUpdatedEvent(mangaId: mangaId, group: newFavorite.groupName, reason: UpdateReason.updated, fromFavoritePage: fromFavoriteList, fromMangaPage: fromMangaPage));
   }

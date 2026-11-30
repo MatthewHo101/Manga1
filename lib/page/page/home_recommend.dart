@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -186,7 +187,7 @@ class _RecommendSubPageState extends State<RecommendSubPage> with AutomaticKeepA
         if (mounted) setState(() {});
         try {
           _shelves = await ShelfCacheDao.getShelfCaches(username: LOCAL_LIBRARY, page: 1);
-          if (_shelves == null) throw StateError('无法读取本地书架');
+          if (_shelves == null) throw StateError('無法讀取本地書架');
         } catch (e) {
           _shelves = [];
           _shelvesError = e.toString();
@@ -403,7 +404,7 @@ class _RecommendSubPageState extends State<RecommendSubPage> with AutomaticKeepA
           isLoading: _loading,
           errorText: _error,
           isEmpty: _data == null,
-          setting: PlaceholderSetting().copyWithChinese(),
+          setting: PlaceholderSetting().copyWithTraditionalChinese(),
           onRefresh: () => _loadData(considerOtherData: true),
           onChanged: (_, __) => _fabController.hide(),
           childBuilder: (c) => ExtendedScrollbar(
@@ -429,16 +430,16 @@ class _RecommendSubPageState extends State<RecommendSubPage> with AutomaticKeepA
                   child: Column(
                     children: [
                       ActionRowView.four(
-                        action1: ActionItem.simple('我的书架', MdiIcons.bookshelf, () => _openSepPage(SepShelfPage())),
+                        action1: ActionItem.simple('我的書架', MdiIcons.bookshelf, () => _openSepPage(SepShelfPage())),
                         action2: ActionItem.simple('本地收藏', MdiIcons.bookmarkBoxMultipleOutline, () => _openSepPage(SepFavoritePage())),
-                        action3: ActionItem.simple('阅读历史', Icons.history, () => _openSepPage(SepHistoryPage())),
-                        action4: ActionItem.simple('下载列表', Icons.download, () => Navigator.of(context).push(CustomPageRoute(context: context, builder: (c) => DownloadPage()))),
+                        action3: ActionItem.simple('閱讀歷史', Icons.history, () => _openSepPage(SepHistoryPage())),
+                        action4: ActionItem.simple('下載列表', Icons.download, () => Navigator.of(context).push(CustomPageRoute(context: context, builder: (c) => DownloadPage()))),
                       ),
                       ActionRowView.four(
                         action1: ActionItem.simple('最近更新', Icons.cached, () => _openSepPage(SepRecentPage())),
-                        action2: ActionItem.simple('漫画排行', Icons.trending_up, () => _openSepPage(SepRankingPage())),
-                        action3: ActionItem.simple('随机漫画', Icons.shuffle, () => Navigator.of(context).push(CustomPageRoute(context: context, builder: (c) => MangaRandomPage()))),
-                        action4: ActionItem.simple('外部浏览', Icons.open_in_browser, () => launchInBrowser(context: context, url: WEB_HOMEPAGE_URL)),
+                        action2: ActionItem.simple('漫畫排行', Icons.trending_up, () => _openSepPage(SepRankingPage())),
+                        action3: ActionItem.simple('隨機漫畫', Icons.shuffle, () => Navigator.of(context).push(CustomPageRoute(context: context, builder: (c) => MangaRandomPage()))),
+                        action4: ActionItem.simple('外部瀏覽', Icons.open_in_browser, () => launchInBrowser(context: context, url: WEB_HOMEPAGE_URL)),
                       ),
                     ],
                   ),
@@ -453,7 +454,7 @@ class _RecommendSubPageState extends State<RecommendSubPage> with AutomaticKeepA
                 Padding(
                   padding: EdgeInsets.only(top: 12),
                   child: HomepageColumnView(
-                    title: '所有的漫画剧情类别',
+                    title: '所有的漫畫劇情類別',
                     icon: Icons.category,
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 12),
@@ -465,7 +466,7 @@ class _RecommendSubPageState extends State<RecommendSubPage> with AutomaticKeepA
                 ), // 剧情类别
                 SizedBox(height: 12),
                 WarningTextView(
-                  text: '由于漫画柜官方主页的推荐已有很长一段时间没有更新，因此以下推荐列表也一直保持不变。',
+                  text: '由於漫畫櫃官方主頁的推薦已有很長一段時間沒有更新，因此以下推薦列表也一直保持不變。',
                   isWarning: false,
                 ),
                 _buildGroupList(_data!.serial), // 热门连载
@@ -475,7 +476,7 @@ class _RecommendSubPageState extends State<RecommendSubPage> with AutomaticKeepA
                   padding: EdgeInsets.symmetric(vertical: 12),
                   child: Center(
                     child: Text(
-                      '已经划到底了~',
+                      '已經劃到底了~',
                       style: TextStyle(color: Colors.grey),
                     ),
                   ),

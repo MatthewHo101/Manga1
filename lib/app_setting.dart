@@ -155,11 +155,11 @@ extension ViewDirectionExtension on ViewDirection {
   String toOptionTitle() {
     switch (this) {
       case ViewDirection.leftToRight:
-        return '从左往右';
+        return '從左往右';
       case ViewDirection.rightToLeft:
-        return '从右往左';
+        return '從右往左';
       case ViewDirection.topToBottom:
-        return '从上往下';
+        return '從上往下';
     }
   }
 
@@ -201,19 +201,19 @@ extension PageNoPositionExtension on PageNoPosition {
   String toOptionTitle() {
     switch (this) {
       case PageNoPosition.hide:
-        return '不显示';
+        return '不顯示';
       case PageNoPosition.topLeft:
-        return '顶部左侧';
+        return '頂部左側';
       case PageNoPosition.topCenter:
-        return '顶部居中';
+        return '頂部居中';
       case PageNoPosition.topRight:
-        return '顶部右侧';
+        return '頂部右側';
       case PageNoPosition.bottomLeft:
-        return '底部左侧';
+        return '底部左側';
       case PageNoPosition.bottomCenter:
         return '底部居中';
       case PageNoPosition.bottomRight:
-        return '底部右侧';
+        return '底部右側';
     }
   }
 
@@ -408,17 +408,17 @@ extension HomepageFavoriteExtension on HomepageFavorite {
   String toOptionTitle() {
     switch (this) {
       case HomepageFavorite.defaultAscOrder:
-        return '默认分组 (收藏正序)';
+        return '預設分組 (收藏正序)';
       case HomepageFavorite.defaultDescOrder:
-        return '默认分组 (收藏逆序)';
+        return '預設分組 (收藏逆序)';
       case HomepageFavorite.defaultAscTime:
-        return '默认分组 (时间正序)';
+        return '預設分組 (時間正序)';
       case HomepageFavorite.defaultDescTime:
-        return '默认分组 (时间逆序)';
+        return '預設分組 (時間逆序)';
       case HomepageFavorite.allAscTime:
-        return '所有收藏 (时间正序)';
+        return '所有收藏 (時間正序)';
       case HomepageFavorite.allDescTime:
-        return '所有收藏 (时间逆序)';
+        return '所有收藏 (時間逆序)';
     }
   }
 
@@ -485,11 +485,11 @@ extension HomepageRefreshDatarExtension on HomepageRefreshData {
   String toOptionTitle() {
     switch (this) {
       case HomepageRefreshData.onlyRecommend:
-        return '仅日排行和推荐';
+        return '僅日排行和推薦';
       case HomepageRefreshData.includeListIfEmpty:
-        return '日排行、空列表和推荐';
+        return '日排行、空列表和推薦';
       case HomepageRefreshData.allData:
-        return '首页所有数据';
+        return '首頁所有資料';
     }
   }
 
@@ -580,9 +580,9 @@ extension TimeoutBehaviorExtension on TimeoutBehavior {
       case TimeoutBehavior.normal:
         return '正常';
       case TimeoutBehavior.long:
-        return '较长';
+        return '較長';
       case TimeoutBehavior.longLong:
-        return '长';
+        return '長';
       case TimeoutBehavior.disable:
         return '禁用';
     }

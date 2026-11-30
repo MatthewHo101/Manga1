@@ -87,7 +87,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
     return SettingDialogView(
       children: [
         SettingComboBoxView<ViewDirection>(
-          title: '阅读方向',
+          title: '閱讀方向',
           value: _viewDirection,
           values: const [ViewDirection.leftToRight, ViewDirection.rightToLeft, ViewDirection.topToBottom],
           textBuilder: (s) => s.toOptionTitle(),
@@ -98,7 +98,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '显示阅读页面提示',
+          title: '顯示閱讀頁面提示',
           value: _showPageHint,
           onChanged: (b) {
             _showPageHint = b;
@@ -107,7 +107,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '显示当前时间提示',
+          title: '顯示當前時間提示',
           value: _showClock,
           enable: _showPageHint,
           onChanged: (b) {
@@ -117,7 +117,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '显示网络状态提示',
+          title: '顯示網路狀態提示',
           value: _showNetwork,
           enable: _showPageHint,
           onChanged: (b) {
@@ -127,7 +127,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '显示电源余量提示',
+          title: '顯示電源餘量提示',
           value: _showBattery,
           enable: _showPageHint,
           onChanged: (b) {
@@ -137,7 +137,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '显示页面间空白',
+          title: '顯示頁面間空白',
           value: _enablePageSpace,
           onChanged: (b) {
             _enablePageSpace = b;
@@ -146,7 +146,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '屏幕常亮',
+          title: '螢幕常亮',
           value: _keepScreenOn,
           onChanged: (b) {
             _keepScreenOn = b;
@@ -155,7 +155,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '全屏阅读',
+          title: '全屏閱讀',
           value: _fullscreen,
           onChanged: (b) {
             _fullscreen = b;
@@ -164,10 +164,10 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingComboBoxView<int>(
-          title: '预加载页数',
+          title: '預載入頁數',
           value: _preloadCount.clamp(0, 6),
           values: const [0, 1, 2, 3, 4, 5, 6],
-          textBuilder: (s) => s == 0 ? '禁用预加载' : '前后$s页',
+          textBuilder: (s) => s == 0 ? '禁用預載入' : '前後$s頁',
           onChanged: (c) {
             _preloadCount = c.clamp(0, 6);
             widget.onSettingChanged.call(_newestSetting);
@@ -175,7 +175,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingComboBoxView<PageNoPosition>(
-          title: '每页显示额外页码',
+          title: '每頁顯示額外頁碼',
           value: _pageNoPosition,
           values: const [PageNoPosition.hide, PageNoPosition.topLeft, PageNoPosition.topCenter, PageNoPosition.topRight, PageNoPosition.bottomLeft, PageNoPosition.bottomCenter, PageNoPosition.bottomRight],
           enable: _viewDirection == ViewDirection.topToBottom,
@@ -187,7 +187,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '进入时隐藏标题栏',
+          title: '進入時隱藏標題欄',
           value: _hideAppBarWhenEnter,
           onChanged: (b) {
             _hideAppBarWhenEnter = b;
@@ -196,7 +196,7 @@ class _ViewSettingSubPageState extends State<ViewSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '切换章节时保持标题栏',
+          title: '切換章節時保持標題欄',
           value: _keepAppBarWhenReplace,
           onChanged: (b) {
             _keepAppBarWhenReplace = b;
@@ -217,7 +217,7 @@ Future<bool> showViewSettingDialog({required BuildContext context, Widget Functi
     builder: (c) => AlertDialog(
       title: IconText(
         icon: Icon(CustomIcons.opened_book_cog, size: 26),
-        text: Text('漫画阅读设置'),
+        text: Text('漫畫閱讀設定'),
         space: 12,
       ),
       scrollable: true,
@@ -232,7 +232,7 @@ Future<bool> showViewSettingDialog({required BuildContext context, Widget Functi
           mainAxisSize: MainAxisSize.min,
           children: [
             TextButton(
-              child: Text('恢复默认'),
+              child: Text('恢復預設'),
               onPressed: () => action.invoke(),
             ),
             if (anotherButtonBuilder != null) //
@@ -243,7 +243,7 @@ Future<bool> showViewSettingDialog({required BuildContext context, Widget Functi
           mainAxisSize: MainAxisSize.min,
           children: [
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () async {
                 AppSetting.instance.update(view: setting, alsoFireEvent: true);
                 await AppSettingPrefs.saveViewSetting();

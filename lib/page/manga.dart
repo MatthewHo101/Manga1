@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -144,9 +145,9 @@ class _MangaPageState extends State<MangaPage> {
       var result = await client.getManga(mid: widget.id);
       if (result.data.title == '') {
         if (!result.data.copyright) {
-          throw SpecialException('该漫画暂无版权');
+          throw SpecialException('該漫畫暫無版權');
         }
-        throw SpecialException('未知错误'); // <<< 获取的漫画数据有问题
+        throw SpecialException('未知錯誤'); // <<< 获取的漫画数据有问题
       }
       _data = null;
       _error = '';
@@ -319,7 +320,7 @@ class _MangaPageState extends State<MangaPage> {
       // 未访问 or 未开始阅读 => 开始阅读
       var group = _data!.chapterGroups.getFirstNotEmptyGroup(); // 首要选【单话】分组，否则选首个拥有非空章节的分组
       if (group == null) {
-        Fluttertoast.showToast(msg: '该漫画还没有章节，无法开始阅读');
+        Fluttertoast.showToast(msg: '該漫畫還沒有章節，無法開始閱讀');
         return;
       }
       cid = group.chapters.last.cid; // get last chapter
@@ -335,9 +336,9 @@ class _MangaPageState extends State<MangaPage> {
           // 未找到下一个章节
           var ok = await showYesNoAlertDialog(
             context: context,
-            title: Text('继续阅读'),
-            content: Text('该章节 (${_history!.chapterTitle}) 已阅读至最后一页，且暂无下一章节，是否继续阅读该章节？'),
-            yesText: Text('阅读'),
+            title: Text('繼續閱讀'),
+            content: Text('該章節 (${_history!.chapterTitle}) 已閱讀至最後一頁，且暫無下一章節，是否繼續閱讀該章節？'),
+            yesText: Text('閱讀'),
             noText: Text('取消'),
           );
           if (ok != true) {
@@ -348,11 +349,11 @@ class _MangaPageState extends State<MangaPage> {
           var readNew = await showDialog<bool>(
             context: context,
             builder: (c) => AlertDialog(
-              title: Text('继续阅读'),
-              content: Text('该章节 (${_history!.chapterTitle}) 已阅读至最后一页，是否选择阅读下一章节 (${nextChapter.title})？'),
+              title: Text('繼續閱讀'),
+              content: Text('該章節 (${_history!.chapterTitle}) 已閱讀至最後一頁，是否選擇閱讀下一章節 (${nextChapter.title})？'),
               actions: [
-                TextButton(child: Text('开始阅读新章节'), onPressed: () => Navigator.of(c).pop(true)),
-                TextButton(child: Text('继续阅读该章节'), onPressed: () => Navigator.of(c).pop(false)),
+                TextButton(child: Text('開始閱讀新章節'), onPressed: () => Navigator.of(c).pop(true)),
+                TextButton(child: Text('繼續閱讀該章節'), onPressed: () => Navigator.of(c).pop(false)),
                 TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop()),
               ],
             ),
@@ -389,7 +390,7 @@ class _MangaPageState extends State<MangaPage> {
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('查看作者'),
+        title: Text('檢視作者'),
         children: [
           for (var author in _data!.authors)
             IconTextDialogOption(
@@ -411,7 +412,7 @@ class _MangaPageState extends State<MangaPage> {
             ),
           IconTextDialogOption(
             icon: Icon(Icons.people),
-            text: Text('查看已收藏的作者'),
+            text: Text('檢視已收藏的作者'),
             onPressed: () {
               Navigator.of(c).pop();
               Navigator.of(context).push(
@@ -435,25 +436,25 @@ class _MangaPageState extends State<MangaPage> {
 
     String text;
     if (noChapter) {
-      text = '尚未下载任何章节。';
+      text = '尚未下載任何章節。';
     } else if (success) {
-      text = '${_downloadEntity!.totalChaptersCount} 个章节已全部下载完成。';
+      text = '${_downloadEntity!.totalChaptersCount} 個章節已全部下載完成。';
     } else {
       var started = _downloadEntity!.triedChaptersCount;
       var success = _downloadEntity!.successChaptersCount;
       var tot = _downloadEntity!.totalChaptersCount;
-      text = (paused ? '下载已暂停' : '漫画正在下载') + '，已开始下载 $started/$tot 个章节，其中共 $success/$tot 个章节已下载完成。';
+      text = (paused ? '下載已暫停' : '漫畫正在下載') + '，已開始下載 $started/$tot 個章節，其中共 $success/$tot 個章節已下載完成。';
     }
 
     showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('漫画下载情况'),
+        title: Text('漫畫下載情況'),
         content: Text(text),
         actions: [
           if (noChapter)
             TextButton(
-              child: Text('去下载'),
+              child: Text('去下載'),
               onPressed: () {
                 Navigator.of(c).pop();
                 Navigator.of(context).push(
@@ -472,7 +473,7 @@ class _MangaPageState extends State<MangaPage> {
             ),
           if (!noChapter)
             TextButton(
-              child: Text('查看下载'),
+              child: Text('檢視下載'),
               onPressed: () {
                 Navigator.of(c).pop();
                 Navigator.of(context).push(
@@ -491,14 +492,14 @@ class _MangaPageState extends State<MangaPage> {
             ),
           if (!noChapter && !success && downloading)
             TextButton(
-              child: Text('暂停下载'),
+              child: Text('暫停下載'),
               onPressed: () {
                 Navigator.of(c).pop();
                 QueueManager.instance.getDownloadMangaQueueTask(_data!.mid)?.cancel();
               },
             ),
           TextButton(
-            child: Text('确定'),
+            child: Text('確定'),
             onPressed: () => Navigator.of(c).pop(),
           ),
         ],
@@ -512,12 +513,12 @@ class _MangaPageState extends State<MangaPage> {
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('漫画阅读历史'),
+        title: Text('漫畫閱讀歷史'),
         children: [
           if (_history != null && _history!.read)
             IconTextDialogOption(
               icon: Icon(MdiIcons.bookClock),
-              text: Text('仅保留浏览历史'),
+              text: Text('僅保留瀏覽歷史'),
               onPressed: () async {
                 Navigator.of(c).pop();
                 var newHistory = _history!.copyWith(chapterId: 0 /* 未开始阅读 */, chapterTitle: '', chapterPage: 1, lastTime: DateTime.now());
@@ -530,7 +531,7 @@ class _MangaPageState extends State<MangaPage> {
           if (_history != null)
             IconTextDialogOption(
               icon: Icon(MdiIcons.deleteClock),
-              text: Text(!_history!.read ? '删除浏览历史' : '删除阅读历史'),
+              text: Text(!_history!.read ? '刪除瀏覽歷史' : '刪除閱讀歷史'),
               onPressed: () async {
                 Navigator.of(c).pop();
                 _history = null;
@@ -542,7 +543,7 @@ class _MangaPageState extends State<MangaPage> {
           if (_history == null)
             IconTextDialogOption(
               icon: Icon(MdiIcons.bookClock),
-              text: Text('保留浏览历史'),
+              text: Text('保留瀏覽歷史'),
               onPressed: () async {
                 Navigator.of(c).pop();
                 _history = MangaHistory(
@@ -569,12 +570,12 @@ class _MangaPageState extends State<MangaPage> {
     showDialog(
       context: context,
       builder: (c) => SimpleDialog(
-        title: Text('漫画介绍'),
+        title: Text('漫畫介紹'),
         children: [
           if (_data!.aliases.isNotEmpty)
             IconTextDialogOption(
               icon: Icon(Icons.copy),
-              text: Text('复制漫画别名'),
+              text: Text('複製漫畫別名'),
               onPressed: () {
                 Navigator.of(c).pop();
                 copyText(_data!.aliases.map((a) => '《$a》').join(), showToast: true);
@@ -582,7 +583,7 @@ class _MangaPageState extends State<MangaPage> {
             ),
           IconTextDialogOption(
             icon: Icon(Icons.subject),
-            text: Text(_showBriefIntroduction ? '展开详细介绍' : '收起详细介绍'),
+            text: Text(_showBriefIntroduction ? '展開詳細介紹' : '收起詳細介紹'),
             onPressed: () {
               Navigator.of(c).pop();
               _showBriefIntroduction = !_showBriefIntroduction;
@@ -591,22 +592,22 @@ class _MangaPageState extends State<MangaPage> {
           ),
           IconTextDialogOption(
             icon: Icon(Icons.copy),
-            text: Text('复制简要介绍'),
+            text: Text('複製簡要介紹'),
             onPressed: () async {
               Navigator.of(c).pop();
               copyText(_data!.briefIntroduction, showToast: false);
               await Fluttertoast.cancel();
-              Fluttertoast.showToast(msg: '漫画简要介绍已经复制到剪贴板');
+              Fluttertoast.showToast(msg: '漫畫簡要介紹已經複製到剪貼簿');
             },
           ),
           IconTextDialogOption(
             icon: Icon(Icons.copy),
-            text: Text('复制详细介绍'),
+            text: Text('複製詳細介紹'),
             onPressed: () async {
               Navigator.of(c).pop();
               copyText(_data!.introduction, showToast: false);
               await Fluttertoast.cancel();
-              Fluttertoast.showToast(msg: '漫画详细介绍已经复制到剪贴板');
+              Fluttertoast.showToast(msg: '漫畫詳細介紹已經複製到剪貼簿');
             },
           ),
         ],
@@ -617,7 +618,7 @@ class _MangaPageState extends State<MangaPage> {
   void _showChapterPopupMenu({required int chapterId, required bool forMangaPage}) {
     var chapter = _data!.chapterGroups.findChapter(chapterId);
     if (chapter == null) {
-      Fluttertoast.showToast(msg: '未从漫画章节列表中找到章节'); // almost unreachable
+      Fluttertoast.showToast(msg: '未從漫畫章節列表中找到章節'); // almost unreachable
       return;
     }
 
@@ -662,7 +663,7 @@ class _MangaPageState extends State<MangaPage> {
         children: [
           IconTextDialogOption(
             icon: Icon(Icons.notes),
-            text: Text('查看全部漫画章节'),
+            text: Text('檢視全部漫畫章節'),
             onPressed: () {
               Navigator.of(c).pop();
               _gotoTocPage();
@@ -670,7 +671,7 @@ class _MangaPageState extends State<MangaPage> {
           ),
           IconTextDialogOption(
             icon: Icon(Icons.settings),
-            text: Text('漫画章节列表显示设置'),
+            text: Text('漫畫章節列表顯示設定'),
             onPressed: () {
               Navigator.of(c).pop();
               showUiSettingDialog(context: context);
@@ -690,7 +691,7 @@ class _MangaPageState extends State<MangaPage> {
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.open_in_browser),
-            tooltip: '用浏览器打开',
+            tooltip: '用瀏覽器開啟',
             onPressed: () => launchInBrowser(
               context: context,
               url: _data?.url ?? widget.url,
@@ -709,7 +710,7 @@ class _MangaPageState extends State<MangaPage> {
           isLoading: _loading,
           errorText: _error,
           isEmpty: _data == null,
-          setting: PlaceholderSetting().copyWithChinese(),
+          setting: PlaceholderSetting().copyWithTraditionalChinese(),
           onRefresh: () => _loadData(),
           childBuilder: (c) => ExtendedScrollbar(
             controller: _controller,
@@ -759,7 +760,7 @@ class _MangaPageState extends State<MangaPage> {
                               context: context,
                               builder: (c) => ImageViewerPage(
                                 url: _data!.cover,
-                                title: '漫画封面',
+                                title: '漫畫封面',
                               ),
                             ),
                           ),
@@ -808,7 +809,7 @@ class _MangaPageState extends State<MangaPage> {
                               icon: Icon(Icons.category, size: 20, color: Colors.orange),
                               text: TextGroup.normal(
                                 texts: [
-                                  PlainTextItem(text: '类别：'),
+                                  PlainTextItem(text: '類別：'),
                                   for (var i = 0; i < _data!.genres.length; i++) ...[
                                     LinkTextItem(
                                       text: _data!.genres[i].title,
@@ -832,7 +833,7 @@ class _MangaPageState extends State<MangaPage> {
                             ),
                             IconText(
                               icon: Icon(Icons.event, size: 20, color: Colors.orange),
-                              text: Text('发布于 ${_data!.publishYear} ${_data!.mangaZone.replaceAll('漫画', '')}'),
+                              text: Text('釋出於 ${_data!.publishYear} ${_data!.mangaZone.replaceAll('漫画', '')}'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 3.3),
                             ),
@@ -846,7 +847,7 @@ class _MangaPageState extends State<MangaPage> {
                               icon: Icon(Icons.notes, size: 20, color: Colors.orange),
                               text: Flexible(
                                 child: Text(
-                                  '最新章节：${_data!.newestChapter}',
+                                  '最新章節：${_data!.newestChapter}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -856,7 +857,7 @@ class _MangaPageState extends State<MangaPage> {
                             ),
                             IconText(
                               icon: Icon(Icons.update, size: 20, color: Colors.orange),
-                              text: Text('更新于 ${_data!.formattedNewestDate}・${_data!.finished ? '已完结' : '连载中'}'),
+                              text: Text('更新於 ${_data!.formattedNewestDate}・${_data!.finished ? '已完结' : '连载中'}'),
                               space: 8,
                               iconPadding: EdgeInsets.symmetric(vertical: 3.3),
                             ),
@@ -874,23 +875,23 @@ class _MangaPageState extends State<MangaPage> {
                   child: ActionRowView.five(
                     action1: ActionItem(
                       text: !_inShelf && !_inFavorite
-                          ? '订阅漫画'
+                          ? '訂閱漫畫'
                           : _inShelf && _inFavorite
-                              ? '查看订阅'
-                              : (_inShelf && !_inFavorite ? '已放书架' : '已加收藏'),
+                              ? '檢視訂閱'
+                              : (_inShelf && !_inFavorite ? '已放書架' : '已加收藏'),
                       icon: !_inShelf && !_inFavorite ? Icons.sell : Icons.loyalty,
                       action: _subscribing ? null : () => _subscribe(),
                       longPress: _subscribing ? null : () => _subscribe(),
                       enable: !_subscribing,
                     ),
                     action2: ActionItem(
-                      text: '查看作者',
+                      text: '檢視作者',
                       icon: Icons.person,
                       action: () => _showAuthor(),
                       longPress: () => _showAuthor(),
                     ),
                     action3: ActionItem(
-                      text: '下载漫画',
+                      text: '下載漫畫',
                       icon: Icons.download,
                       action: () => Navigator.of(context).push(
                         CustomPageRoute(
@@ -907,7 +908,7 @@ class _MangaPageState extends State<MangaPage> {
                       longPress: _showDownloadDetailDialog,
                     ),
                     action4: ActionItem(
-                      text: '漫画详情',
+                      text: '漫畫詳情',
                       icon: Icons.subject,
                       action: () => Navigator.of(context).push(
                         CustomPageRoute(
@@ -917,7 +918,7 @@ class _MangaPageState extends State<MangaPage> {
                       ),
                     ),
                     action5: ActionItem(
-                      text: '分享漫画',
+                      text: '分享漫畫',
                       icon: Icons.share,
                       action: () => shareText(text: '【${_data!.title}】${_data!.url}'),
                       longPress: () => shareText(text: _data!.url),
@@ -965,9 +966,9 @@ class _MangaPageState extends State<MangaPage> {
                           children: [
                             Text(
                               _history == null || !_history!.read //
-                                  ? '开始阅读该漫画 (${_firstChapter?.title ?? '未知话'})'
+                                  ? '開始閱讀該漫畫 (${_firstChapter?.title ?? '未知话'})'
                                   : (_data!.chapterGroups.findChapter(_history!.chapterId)?.pageCount == _history!.chapterPage).let(
-                                      (fin) => '继续阅读该漫画 (${_history!.chapterTitle} 第${_history!.chapterPage}页${fin ? ' 完' : ''})',
+                                      (fin) => '繼續閱讀該漫畫 (${_history!.chapterTitle} 第${_history!.chapterPage}頁${fin ? ' 完' : ''})',
                                     ),
                               style: Theme.of(context).textTheme.bodyText2!.copyWith(fontSize: 16),
                               maxLines: 1,
@@ -976,8 +977,8 @@ class _MangaPageState extends State<MangaPage> {
                             SizedBox(height: 1),
                             Text(
                               _history == null || !_history!.read //
-                                  ? '无阅读历史${_history == null ? '，且不保留浏览历史' : ''}'
-                                  : '最近阅读于 ${_history!.formattedLastTimeAndFullDuration}',
+                                  ? '無閱讀歷史${_history == null ? '，且不保留浏览历史' : ''}'
+                                  : '最近閱讀於 ${_history!.formattedLastTimeAndFullDuration}',
                               style: Theme.of(context).textTheme.bodyText2!.copyWith(fontSize: 13),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -1006,18 +1007,18 @@ class _MangaPageState extends State<MangaPage> {
                         style: Theme.of(context).textTheme.bodyText2?.copyWith(fontSize: 15, height: 1.5),
                         texts: [
                           if (_data!.aliases.isNotEmpty) //
-                            PlainTextItem(text: '漫画别名${_data!.aliases.map((a) => '《$a》').join()}\n'),
+                            PlainTextItem(text: '漫畫別名${_data!.aliases.map((a) => '《$a》').join()}\n'),
                           if (_showBriefIntroduction) ...[
                             PlainTextItem(text: _data!.briefIntroduction),
                             PlainTextItem(
-                              text: '　展开详情',
+                              text: '　展開詳情',
                               style: TextStyle(color: Theme.of(context).primaryColor),
                             ),
                           ],
                           if (!_showBriefIntroduction) ...[
                             PlainTextItem(text: _data!.introduction),
                             PlainTextItem(
-                              text: '　收起介绍',
+                              text: '　收起介紹',
                               style: TextStyle(color: Theme.of(context).primaryColor),
                             ),
                           ],
@@ -1047,7 +1048,7 @@ class _MangaPageState extends State<MangaPage> {
                     onTap: () => showDialog(
                       context: context,
                       builder: (c) => AlertDialog(
-                        title: Text('投票评分详情'),
+                        title: Text('投票評分詳情'),
                         scrollable: true,
                         content: MangaRatingDetailView(
                           averageScore: _data!.averageScore,
@@ -1056,7 +1057,7 @@ class _MangaPageState extends State<MangaPage> {
                         ),
                         actions: [
                           TextButton(
-                            child: Text('确定'),
+                            child: Text('確定'),
                             onPressed: () => Navigator.of(c).pop(),
                           ),
                         ],
@@ -1097,7 +1098,7 @@ class _MangaPageState extends State<MangaPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '评论区 (共 $_commentTotal 条)',
+                        '評論區 (共 $_commentTotal 條)',
                         style: Theme.of(context).textTheme.subtitle1,
                       ),
                     ],
@@ -1113,14 +1114,14 @@ class _MangaPageState extends State<MangaPage> {
                   child: PlaceholderText.from(
                     isEmpty: _comments.isEmpty,
                     isLoading: _commentLoading,
-                    errorText: _commentError.isEmpty ? '' : '加载漫画评论失败\n$_commentError',
+                    errorText: _commentError.isEmpty ? '' : '載入漫畫評論失敗\n$_commentError',
                     displayRule: PlaceholderDisplayRule.errorFirst,
                     setting: PlaceholderSetting(
                       useAnimatedSwitcher: false,
                       wholePaddingUnlessNormal: EdgeInsets.symmetric(vertical: 15),
-                    ).copyWithChinese(
-                      loadingText: '评论加载中...',
-                      nothingText: '暂无评论',
+                    ).copyWithTraditionalChinese(
+                      loadingText: '評論載入中...',
+                      nothingText: '暫無評論',
                     ),
                     onRefresh: () => _getComments(),
                     childBuilder: (_) => Column(
@@ -1173,7 +1174,7 @@ class _MangaPageState extends State<MangaPage> {
                               height: 42,
                               child: Center(
                                 child: Text(
-                                  '查看更多评论...',
+                                  '檢視更多評論...',
                                   style: Theme.of(context).textTheme.subtitle1,
                                 ),
                               ),

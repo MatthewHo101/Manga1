@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'dart:ui';
 
 import 'package:json_annotation/json_annotation.dart';
@@ -34,7 +35,7 @@ class Manga {
 
   const Manga({required this.mid, required this.title, required this.cover, required this.url, required this.publishYear, required this.mangaZone, required this.genres, required this.authors, required this.aliases, required this.finished, required this.newestChapter, required this.newestDate, required this.briefIntroduction, required this.introduction, required this.mangaRank, required this.averageScore, required this.scoreCount, required this.perScores, required this.banned, required this.copyright, required this.chapterGroups});
 
-  factory Manga.fromJson(Map<String, dynamic> json) => _$MangaFromJson(json);
+  factory Manga.fromJson(Map<String, dynamic> json) => _$MangaFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MangaToJson(this);
 
@@ -58,7 +59,7 @@ class SmallManga {
 
   const SmallManga({required this.mid, required this.title, required this.cover, required this.url, required this.publishYear, required this.mangaZone, required this.genres, required this.authors, required this.finished, required this.newestChapter, required this.newestDate, required this.briefIntroduction});
 
-  factory SmallManga.fromJson(Map<String, dynamic> json) => _$SmallMangaFromJson(json);
+  factory SmallManga.fromJson(Map<String, dynamic> json) => _$SmallMangaFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$SmallMangaToJson(this);
 
@@ -89,7 +90,7 @@ class TinyManga {
 
   const TinyManga({required this.mid, required this.title, required this.cover, required this.url, required this.finished, required this.newestChapter, required this.newestDate});
 
-  factory TinyManga.fromJson(Map<String, dynamic> json) => _$TinyMangaFromJson(json);
+  factory TinyManga.fromJson(Map<String, dynamic> json) => _$TinyMangaFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$TinyMangaToJson(this);
 
@@ -111,7 +112,7 @@ class RandomMangaInfo {
 
   const RandomMangaInfo({required this.mid, required this.url});
 
-  factory RandomMangaInfo.fromJson(Map<String, dynamic> json) => _$RandomMangaInfoFromJson(json);
+  factory RandomMangaInfo.fromJson(Map<String, dynamic> json) => _$RandomMangaInfoFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$RandomMangaInfoToJson(this);
 }
@@ -127,7 +128,7 @@ class TinyBlockManga {
 
   const TinyBlockManga({required this.mid, required this.title, required this.cover, required this.url, required this.finished, required this.newestChapter});
 
-  factory TinyBlockManga.fromJson(Map<String, dynamic> json) => _$TinyBlockMangaFromJson(json);
+  factory TinyBlockManga.fromJson(Map<String, dynamic> json) => _$TinyBlockMangaFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$TinyBlockMangaToJson(this);
 
@@ -159,7 +160,7 @@ class MangaGroup {
 
   const MangaGroup({required this.title, required this.mangas});
 
-  factory MangaGroup.fromJson(Map<String, dynamic> json) => _$MangaGroupFromJson(json);
+  factory MangaGroup.fromJson(Map<String, dynamic> json) => _$MangaGroupFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MangaGroupToJson(this);
 }
@@ -180,13 +181,13 @@ class MangaGroupList {
 
   const MangaGroupList({required this.title, required this.topGroup, required this.groups1, required this.groups2});
 
-  factory MangaGroupList.fromJson(Map<String, dynamic> json) => _$MangaGroupListFromJson(json);
+  factory MangaGroupList.fromJson(Map<String, dynamic> json) => _$MangaGroupListFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MangaGroupListToJson(this);
 
-  bool get isSerial => title == '热门连载';
+  bool get isSerial => title == '熱門連載';
 
-  bool get isFinish => title == '经典完结';
+  bool get isFinish => title == '經典完結';
 
   bool get isLatest => title == '最新上架';
 }
@@ -211,7 +212,7 @@ class HomepageMangaGroupList {
 
   const HomepageMangaGroupList({required this.serial, required this.finish, required this.latest, required this.daily, required this.genres, required this.ages, required this.zones});
 
-  factory HomepageMangaGroupList.fromJson(Map<String, dynamic> json) => _$HomepageMangaGroupListFromJson(json);
+  factory HomepageMangaGroupList.fromJson(Map<String, dynamic> json) => _$HomepageMangaGroupListFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$HomepageMangaGroupListToJson(this);
 
@@ -253,7 +254,7 @@ class MangaRanking {
 
   const MangaRanking({required this.mid, required this.title, required this.cover, required this.url, required this.finished, required this.authors, required this.newestChapter, required this.newestDate, required this.order, required this.score, required this.trend});
 
-  factory MangaRanking.fromJson(Map<String, dynamic> json) => _$MangaRankingFromJson(json);
+  factory MangaRanking.fromJson(Map<String, dynamic> json) => _$MangaRankingFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MangaRankingToJson(this);
 

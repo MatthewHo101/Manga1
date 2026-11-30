@@ -51,7 +51,7 @@ class _MangaAudRankingPageState extends State<MangaAudRankingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('漫画受众排行榜'),
+        title: Text('漫畫受眾排行榜'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
       ),
       drawer: AppDrawer(
@@ -71,12 +71,12 @@ class _MangaAudRankingPageState extends State<MangaAudRankingPage> {
             HomepageColumnView(
               title: '日排行榜 - ' +
                   (widget.type == MangaAudRankingType.all
-                      ? '全部漫画'
+                      ? '全部漫畫'
                       : widget.type == MangaAudRankingType.qingnian
-                          ? '青年漫画'
-                          : '少女漫画'),
+                          ? '青年漫畫'
+                          : '少女漫畫'),
               icon: Icons.emoji_events,
-              rightText: '更新于 ${formatDatetimeAndDuration(widget.rankingDatetime ?? DateTime.now(), FormatPattern.date)}',
+              rightText: '更新於 ${formatDatetimeAndDuration(widget.rankingDatetime ?? DateTime.now(), FormatPattern.date)}',
               padding: EdgeInsets.zero,
               childColor: Theme.of(context).scaffoldBackgroundColor,
               child: Column(

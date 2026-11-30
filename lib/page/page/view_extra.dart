@@ -57,7 +57,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
         padding: EdgeInsets.symmetric(vertical: 6),
         child: Center(
           child: Text(
-            '当前处于离线模式，但未在下载列表获取到章节跳转信息',
+            '當前處於離線模式，但未在下載列表獲取到章節跳轉資訊',
             style: Theme.of(context).textTheme.subtitle1?.copyWith(
                   fontSize: 18,
                   color: Colors.grey[600],
@@ -114,7 +114,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
 
     var prev = Expanded(
       child: _buildAction(
-        text: widget.data.prevChapterId! != 0 ? '阅读上一章节' : '暂无上一章节',
+        text: widget.data.prevChapterId! != 0 ? '閱讀上一章節' : '暫無上一章節',
         subText: widget.data.prevChapterTitle!,
         left: !widget.reverseScroll ? true : false,
         disable: widget.data.prevChapterId == 0,
@@ -124,7 +124,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
 
     var next = Expanded(
       child: _buildAction(
-        text: widget.data.nextChapterId! != 0 ? '阅读下一章节' : '暂无下一章节',
+        text: widget.data.nextChapterId! != 0 ? '閱讀下一章節' : '暫無下一章節',
         subText: widget.data.nextChapterTitle!,
         left: !widget.reverseScroll ? false : true,
         disable: widget.data.nextChapterId == 0,
@@ -162,32 +162,32 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
         ),
       ),
       action1: ActionItem(
-        text: '结束阅读',
+        text: '結束閱讀',
         icon: Icons.arrow_back,
         action: () => widget.toPop.call(),
       ),
       action2: ActionItem(
         text: !widget.inShelf && !widget.inFavorite
-            ? '订阅漫画'
+            ? '訂閱漫畫'
             : widget.inShelf && widget.inFavorite
-                ? '查看订阅'
-                : (widget.inShelf && !widget.inFavorite ? '已放书架' : '已加收藏'),
+                ? '檢視訂閱'
+                : (widget.inShelf && !widget.inFavorite ? '已放書架' : '已加收藏'),
         icon: !widget.inShelf && !widget.inFavorite ? Icons.sell : Icons.loyalty,
         action: widget.subscribing ? null : () => widget.toSubscribe.call(),
         enable: !widget.subscribing,
       ),
       action3: ActionItem(
-        text: '章节列表',
+        text: '章節列表',
         icon: Icons.menu,
         action: () => widget.toShowToc.call(),
       ),
       action4: ActionItem(
-        text: '下载漫画',
+        text: '下載漫畫',
         icon: Icons.download,
         action: () => widget.toDownload.call(),
       ),
       action5: ActionItem(
-        text: '查看评论',
+        text: '檢視評論',
         icon: Icons.forum,
         action: () => widget.toShowComments.call(),
       ),
@@ -228,7 +228,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                               color: Colors.grey[400]!,
                             ),
                           ),
-                          onTap: () => widget.toShowImage(widget.data.mangaCover, '漫画封面'),
+                          onTap: () => widget.toShowImage(widget.data.mangaCover, '漫畫封面'),
                         ),
                         SizedBox(width: 18),
                         Container(
@@ -268,7 +268,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                       height: 45,
                       width: 200,
                       child: ElevatedButton(
-                        child: Text('开始阅读'),
+                        child: Text('開始閱讀'),
                         onPressed: () => widget.toJumpToImage.call(0, true),
                       ),
                     ),
@@ -296,7 +296,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                           color: Colors.grey[400]!,
                         ),
                       ),
-                      onTap: () => widget.toShowImage(widget.data.chapterCover, '章节封面'),
+                      onTap: () => widget.toShowImage(widget.data.chapterCover, '章節封面'),
                     ),
                     SizedBox(height: 18),
                     Row(
@@ -323,7 +323,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                           height: 45,
                           width: 150,
                           child: ElevatedButton(
-                            child: Text('重新阅读'),
+                            child: Text('重新閱讀'),
                             onPressed: () => widget.toJumpToImage.call(0, false),
                           ),
                         ),
@@ -332,7 +332,7 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                           height: 45,
                           width: 150,
                           child: ElevatedButton(
-                            child: Text('返回上一页'),
+                            child: Text('返回上一頁'),
                             onPressed: () => widget.toJumpToImage.call(widget.data.pageCount - 1, true),
                           ),
                         ),
@@ -360,14 +360,14 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '当前正以离线模式阅读漫画章节',
+                              '當前正以離線模式閱讀漫畫章節',
                               style: Theme.of(context).textTheme.subtitle1!.copyWith(fontSize: 18),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                             SizedBox(height: 2),
                             Text(
-                              '下载数据更新于 ${widget.data.formattedMetadataUpdatedAt}',
+                              '下載資料更新於 ${widget.data.formattedMetadataUpdatedAt}',
                               style: Theme.of(context).textTheme.bodyText2!.copyWith(fontSize: 14),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -378,10 +378,10 @@ class _ViewExtraSubPageState extends State<ViewExtraSubPage> {
                     ),
                     onTap: () => showYesNoAlertDialog(
                       context: context,
-                      title: Text('离线模式'),
-                      content: Text('当前正以离线模式阅读漫画章节，如果漫画章节已更新，可切换至在线模式更新下载数据。'),
-                      yesText: Text('切换'),
-                      noText: Text('关闭'),
+                      title: Text('離線模式'),
+                      content: Text('當前正以離線模式閱讀漫畫章節，如果漫畫章節已更新，可切換至線上模式更新下載資料。'),
+                      yesText: Text('切換'),
+                      noText: Text('關閉'),
                       yesOnPressed: (c) {
                         Navigator.of(c).pop();
                         widget.toOnlineMode.call();

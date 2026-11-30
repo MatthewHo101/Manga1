@@ -26,7 +26,7 @@ class _HomeSubPageState extends State<HomeSubPage> with SingleTickerProviderStat
   late final _keys = List.generate(4, (_) => GlobalKey<State<StatefulWidget>>());
   late final _actions = List.generate(4, (_) => ActionController());
   late final _tabs = [
-    Tuple2('推荐', RecommendSubPage(key: _keys[0], action: _actions[0])),
+    Tuple2('推薦', RecommendSubPage(key: _keys[0], action: _actions[0])),
     Tuple2('更新', RecentSubPage(key: _keys[1], action: _actions[1])),
     Tuple2('全部', OverallSubPage(key: _keys[2], action: _actions[2])),
     Tuple2('排行', RankingSubPage(key: _keys[3], action: _actions[3])),
@@ -83,7 +83,7 @@ class _HomeSubPageState extends State<HomeSubPage> with SingleTickerProviderStat
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

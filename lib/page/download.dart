@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -106,11 +107,11 @@ class _DownloadPageState extends State<DownloadPage> {
   Future<void> _toSearch() async {
     var result = await showKeywordDialogForSearching(
       context: context,
-      title: '搜索漫画下载列表',
+      title: '搜尋漫畫下載列表',
       textValue: _searchKeyword,
-      optionTitle: '仅搜索漫画标题',
+      optionTitle: '僅搜尋漫畫標題',
       optionValue: _searchTitleOnly,
-      optionHint: (only) => only ? '当前选项使得本次仅搜索漫画标题' : '当前选项使得本次将搜索漫画ID以及漫画标题',
+      optionHint: (only) => only ? '當前選項使得本次僅搜尋漫畫標題' : '當前選項使得本次將搜尋漫畫ID以及漫畫標題',
     );
     if (result != null && result.item1.isNotEmpty) {
       _searchKeyword = result.item1;
@@ -248,7 +249,7 @@ class _DownloadPageState extends State<DownloadPage> {
     for (var entity in entities) {
       var task = QueueManager.instance.getDownloadMangaQueueTask(entity.mangaId);
       if (task != null) {
-        Fluttertoast.showToast(msg: '请先暂停下载《${entity.mangaTitle}》，然后再删除漫画');
+        Fluttertoast.showToast(msg: '請先暫停下載《${entity.mangaTitle}》，然後再刪除漫畫');
         return;
       }
     }
@@ -259,20 +260,20 @@ class _DownloadPageState extends State<DownloadPage> {
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, _setState) => AlertDialog(
-          title: Text('删除确认'),
+          title: Text('刪除確認'),
           scrollable: true,
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (entities.length == 1) Text('是否删除《${entities.first.mangaTitle}》漫画？\n'),
+              if (entities.length == 1) Text('是否刪除《${entities.first.mangaTitle}》漫畫？\n'),
               if (entities.length > 1)
                 Text(
-                  '是否删除以下 ${entities.length} 部漫画？\n\n' + //
+                  '是否刪除以下 ${entities.length} 部漫畫？\n\n' + //
                       ([for (int i = 0; i < entities.length; i++) '${i + 1}. 《${entities[i].mangaTitle}》'].join('\n') + '\n'),
                 ),
               CheckboxListTile(
-                title: Text('同时删除已下载的文件'),
+                title: Text('同時刪除已下載的檔案'),
                 value: alsoDeleteFile,
                 onChanged: (v) => _setState(() => alsoDeleteFile = v ?? false),
                 visualDensity: VisualDensity(horizontal: -4, vertical: -4),
@@ -282,7 +283,7 @@ class _DownloadPageState extends State<DownloadPage> {
             ],
           ),
           actions: [
-            TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+            TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
             TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
           ],
         ),
@@ -332,48 +333,48 @@ class _DownloadPageState extends State<DownloadPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('下载列表'),
+          title: Text('下載列表'),
           leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
           actions: [
             if (_searchKeyword.isNotEmpty)
               AppBarActionButton(
                 icon: Icon(Icons.search_off),
-                tooltip: '退出搜索',
+                tooltip: '退出搜尋',
                 onPressed: () => _exitSearch(),
               ),
             if (_searchKeyword.isEmpty)
               AppBarActionButton(
                 icon: Icon(Icons.play_arrow),
-                tooltip: '全部开始',
+                tooltip: '全部開始',
                 onPressed: () => _allStartOrPause(allStart: true),
               ),
             AppBarActionButton(
               icon: Icon(Icons.pause),
-              tooltip: '全部暂停',
+              tooltip: '全部暫停',
               onPressed: () => _allStartOrPause(allStart: false),
             ),
             PopupMenuButton(
               child: Builder(
                 builder: (c) => AppBarActionButton(
                   icon: Icon(Icons.more_vert),
-                  tooltip: '更多选项',
+                  tooltip: '更多選項',
                   onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
                 ),
               ),
               itemBuilder: (_) => [
                 PopupMenuItem(
-                  child: IconTextMenuItem(Icons.settings, '漫画下载设置'),
+                  child: IconTextMenuItem(Icons.settings, '漫畫下載設定'),
                   onTap: () => WidgetsBinding.instance?.addPostFrameCallback(
                     (_) => showDlSettingDialog(context: context),
                   ),
                 ),
                 PopupMenuItem(
-                  child: IconTextMenuItem(Icons.search, '搜索列表中的漫画'),
+                  child: IconTextMenuItem(Icons.search, '搜尋列表中的漫畫'),
                   onTap: () => WidgetsBinding.instance?.addPostFrameCallback((_) => _toSearch()),
                 ),
                 if (_searchKeyword.isNotEmpty)
                   PopupMenuItem(
-                    child: IconTextMenuItem(Icons.search_off, '退出搜索'),
+                    child: IconTextMenuItem(Icons.search_off, '退出搜尋'),
                     onTap: () => _exitSearch(),
                   ),
               ],
@@ -398,7 +399,7 @@ class _DownloadPageState extends State<DownloadPage> {
               interactiveScrollbar: true,
               scrollbarMainAxisMargin: 2,
               scrollbarCrossAxisMargin: 2,
-              placeholderSetting: PlaceholderSetting().copyWithChinese(),
+              placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
               onPlaceholderStateChanged: (_, __) => _fabController.hide(),
               refreshFirst: true /* <<< refresh first */,
               clearWhenRefresh: false,
@@ -434,8 +435,8 @@ class _DownloadPageState extends State<DownloadPage> {
             extra: UpdatableDataViewExtraWidgets(
               outerTopWidgets: [
                 ListHintView.textText(
-                  leftText: '本地的漫画下载列表' + //
-                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜索结果)' : ''),
+                  leftText: '本地的漫畫下載列表' + //
+                      (_searchKeyword.isNotEmpty ? ' ("$_searchKeyword" 的搜尋結果)' : ''),
                   rightText: '共 $_total 部',
                 ),
               ],
@@ -453,13 +454,13 @@ class _DownloadPageState extends State<DownloadPage> {
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => _showPopupMenu(mangaId: _msController.selectedItems.first.value),
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.play_arrow),
-              tooltip: '开始下载',
+              tooltip: '開始下載',
               onPressed: () {
                 var mangaIds = _msController.selectedItems.map((e) => e.value).toList();
                 _msController.exitMultiSelectionMode();
@@ -468,7 +469,7 @@ class _DownloadPageState extends State<DownloadPage> {
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.pause),
-              tooltip: '暂停下载',
+              tooltip: '暫停下載',
               onPressed: () {
                 var mangaIds = _msController.selectedItems.map((e) => e.value).toList();
                 _msController.exitMultiSelectionMode();
@@ -477,7 +478,7 @@ class _DownloadPageState extends State<DownloadPage> {
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.delete),
-              tooltip: '删除下载漫画',
+              tooltip: '刪除下載漫畫',
               onPressed: () => _deleteMangas(mangaIds: _msController.selectedItems.map((e) => e.value).toList()),
             ),
           ],

@@ -54,7 +54,7 @@ class ShelfCacheLineView extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   Text(
-                    '加入于 ${manga.formattedCachedAt}',
+                    '加入於 ${manga.formattedCachedAt}',
                     style: Theme.of(context).textTheme.bodyText2?.copyWith(color: Colors.grey[600]),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

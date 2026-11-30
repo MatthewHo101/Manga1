@@ -25,9 +25,9 @@ class _SubscribeSubPageState extends State<SubscribeSubPage> with SingleTickerPr
   late final _keys = List.generate(3, (_) => GlobalKey<State<StatefulWidget>>());
   late final _actions = List.generate(3, (_) => ActionController());
   late final _tabs = [
-    Tuple2('书架', ShelfSubPage(key: _keys[0], action: _actions[0])),
+    Tuple2('書架', ShelfSubPage(key: _keys[0], action: _actions[0])),
     Tuple2('收藏', FavoriteSubPage(key: _keys[1], action: _actions[1])),
-    Tuple2('阅读历史', HistorySubPage(key: _keys[2], action: _actions[2])),
+    Tuple2('閱讀歷史', HistorySubPage(key: _keys[2], action: _actions[2])),
   ];
   var _currentPageIndex = 0; // for app bar actions only
   final _cancelHandlers = <VoidCallback>[];
@@ -89,12 +89,12 @@ class _SubscribeSubPageState extends State<SubscribeSubPage> with SingleTickerPr
           if (_currentPageIndex == 2)
             AppBarActionButton(
               icon: Icon(Icons.delete),
-              tooltip: '清空阅读历史',
+              tooltip: '清空閱讀歷史',
               onPressed: () => _actions[2].invoke('clear'),
             ),
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

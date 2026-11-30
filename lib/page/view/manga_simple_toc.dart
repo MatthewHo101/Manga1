@@ -78,7 +78,7 @@ class MangaSimpleTocView extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 10),
         child: Center(
-          child: Text('暂无章节', style: Theme.of(context).textTheme.subtitle1),
+          child: Text('暫無章節', style: Theme.of(context).textTheme.subtitle1),
         ),
       );
     }

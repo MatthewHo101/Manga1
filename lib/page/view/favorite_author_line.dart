@@ -29,9 +29,9 @@ class FavoriteAuthorLineView extends StatelessWidget {
       icon1: Icons.place,
       text1: author.authorZone,
       icon2: MdiIcons.commentBookmarkOutline,
-      text2: author.remark.trim().isEmpty ? '暂无备注' : '备注 ${author.remark.trim()}',
+      text2: author.remark.trim().isEmpty ? '暫無備註' : '備註 ${author.remark.trim()}',
       icon3: Icons.access_time,
-      text3: '收藏于 ${author.formattedCreatedAtWithDuration}',
+      text3: '收藏於 ${author.formattedCreatedAtWithDuration}',
       cornerIcons: flags?.buildIcons(),
       twoColumns: twoColumns,
       onPressed: () => Navigator.of(context).push(

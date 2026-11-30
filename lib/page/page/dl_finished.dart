@@ -148,7 +148,7 @@ class _DlFinishedSubPageState extends State<DlFinishedSubPage> with AutomaticKee
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => chapters.where((el) => el.cid == _msController.selectedItems.first.value).firstOrNull?.let((chapter) {
                 _msController.exitMultiSelectionMode();
@@ -157,7 +157,7 @@ class _DlFinishedSubPageState extends State<DlFinishedSubPage> with AutomaticKee
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.delete),
-              tooltip: '删除下载章节',
+              tooltip: '刪除下載章節',
               onPressed: () => widget.toDeleteChapters.call(chapterIds: _msController.selectedItems.map((k) => k.value).toList()),
             ),
           ],

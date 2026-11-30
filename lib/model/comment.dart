@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:manhuagui_flutter/model/common.dart';
@@ -19,7 +20,7 @@ class Comment {
 
   const Comment({required this.cid, required this.uid, required this.username, required this.avatar, required this.gender, required this.content, required this.likeCount, required this.replyCount, required this.commentTime, required this.replyTimeline});
 
-  factory Comment.fromJson(Map<String, dynamic> json) => _$CommentFromJson(json);
+  factory Comment.fromJson(Map<String, dynamic> json) => _$CommentFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$CommentToJson(this);
 
@@ -40,7 +41,7 @@ class RepliedComment {
 
   const RepliedComment({required this.cid, required this.uid, required this.username, required this.avatar, required this.gender, required this.content, required this.likeCount, required this.replyCount, required this.commentTime});
 
-  factory RepliedComment.fromJson(Map<String, dynamic> json) => _$RepliedCommentFromJson(json);
+  factory RepliedComment.fromJson(Map<String, dynamic> json) => _$RepliedCommentFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$RepliedCommentToJson(this);
 
@@ -60,7 +61,7 @@ class AddedComment {
 
   const AddedComment({required this.cid, required this.mid, required this.repliedCid, required this.content});
 
-  factory AddedComment.fromJson(Map<String, dynamic> json) => _$AddedCommentFromJson(json);
+  factory AddedComment.fromJson(Map<String, dynamic> json) => _$AddedCommentFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$AddedCommentToJson(this);
 

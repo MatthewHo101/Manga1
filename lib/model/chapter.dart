@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -19,7 +20,7 @@ class MangaChapter {
 
   const MangaChapter({required this.cid, required this.title, required this.mid, required this.mangaTitle, required this.mangaCover, required this.mangaUrl, required this.url, required this.pages, required this.pageCount, required this.nextCid, required this.prevCid});
 
-  factory MangaChapter.fromJson(Map<String, dynamic> json) => _$MangaChapterFromJson(json);
+  factory MangaChapter.fromJson(Map<String, dynamic> json) => _$MangaChapterFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MangaChapterToJson(this);
 }
@@ -37,7 +38,7 @@ class TinyMangaChapter {
 
   const TinyMangaChapter({required this.cid, required this.title, required this.mid, required this.url, required this.pageCount, required this.isNew, required this.group, required this.number});
 
-  factory TinyMangaChapter.fromJson(Map<String, dynamic> json) => _$TinyMangaChapterFromJson(json);
+  factory TinyMangaChapter.fromJson(Map<String, dynamic> json) => _$TinyMangaChapterFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$TinyMangaChapterToJson(this);
 }
@@ -49,14 +50,14 @@ class MangaChapterGroup {
 
   const MangaChapterGroup({required this.title, required this.chapters});
 
-  factory MangaChapterGroup.fromJson(Map<String, dynamic> json) => _$MangaChapterGroupFromJson(json);
+  factory MangaChapterGroup.fromJson(Map<String, dynamic> json) => _$MangaChapterGroupFromJson(localizeFields(json));
 
   Map<String, dynamic> toJson() => _$MangaChapterGroupToJson(this);
 }
 
 extension MangaChapterGroupListExtension on List<MangaChapterGroup> {
   MangaChapterGroup? get regularGroup {
-    return where((g) => g.title == '单话').firstOrNull;
+    return where((g) => traditional(g.title) == '單話').firstOrNull;
   }
 
   List<MangaChapterGroup> makeSureRegularGroupIsFirst() {
@@ -66,7 +67,7 @@ extension MangaChapterGroupListExtension on List<MangaChapterGroup> {
     }
     return [
       rGroup,
-      ...where((g) => g.title != '单话'),
+      ...where((g) => traditional(g.title) != '單話'),
     ];
   }
 

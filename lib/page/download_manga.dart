@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -131,7 +132,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
       _history = await HistoryDao.getHistory(username: LOCAL_LIBRARY, mid: widget.mangaId);
       getDownloadedMangaBytes(mangaId: widget.mangaId).then((b) => mountedSetState(() => _byte = b)); // 在每次刷新时都重新统计文件大小
     } else {
-      _error = '暂无漫画下载记录';
+      _error = '暫無漫畫下載記錄';
     }
     _loading = false;
     if (mounted) setState(() {});
@@ -257,36 +258,36 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
         children: [
           IconTextDialogOption(
             icon: Icon(Icons.import_contacts),
-            text: Text('阅读该章节'),
+            text: Text('閱讀該章節'),
             onPressed: () => popAndCall(c, () => _readChapter(chapterId)),
           ),
           IconTextDialogOption(
             icon: Icon(Icons.delete),
-            text: Text('删除该章节'),
+            text: Text('刪除該章節'),
             onPressed: () => popAndCall(c, () => _deleteChapters(chapterIds: [chapterId])),
           ),
           if (canStart)
             IconTextDialogOption(
               icon: Icon(Icons.play_arrow),
-              text: Text('开始下载'),
+              text: Text('開始下載'),
               onPressed: () => popAndCall(c, () => _startOrPauseChapter(chapterId, start: true)),
             ),
           if (canPause)
             IconTextDialogOption(
               icon: Icon(Icons.pause),
-              text: Text('暂停下载'),
+              text: Text('暫停下載'),
               onPressed: () => popAndCall(c, () => _startOrPauseChapter(chapterId, start: false)),
             ),
           if (allFinished && !entity.needUpdate)
             IconTextDialogOption(
               icon: Icon(Icons.update),
-              text: Text('标记为需要更新数据'),
+              text: Text('標記為需要更新資料'),
               onPressed: () => popAndCall(c, () => updateNeedUpdate(true)),
             ),
           if (allFinished && entity.needUpdate)
             IconTextDialogOption(
               icon: Icon(Icons.update_disabled),
-              text: Text('标记为不需要更新数据'),
+              text: Text('標記為不需要更新資料'),
               onPressed: () => popAndCall(c, () => updateNeedUpdate(false)),
             ),
         ],
@@ -326,7 +327,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
     }
     _task = QueueManager.instance.getDownloadMangaQueueTask(widget.mangaId);
     if (_task != null) {
-      Fluttertoast.showToast(msg: '请先暂停下载，然后再删除章节');
+      Fluttertoast.showToast(msg: '請先暫停下載，然後再刪除章節');
       return;
     }
 
@@ -335,20 +336,20 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, _setState) => AlertDialog(
-          title: Text('删除确认'),
+          title: Text('刪除確認'),
           scrollable: true,
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (entities.length == 1) Text('是否删除《${entities.first.chapterTitle}》章节？\n'),
+              if (entities.length == 1) Text('是否刪除《${entities.first.chapterTitle}》章節？\n'),
               if (entities.length > 1)
                 Text(
-                  '是否删除以下 ${entities.length} 个章节？\n\n' + //
+                  '是否刪除以下 ${entities.length} 個章節？\n\n' + //
                       ([for (int i = 0; i < entities.length; i++) '${i + 1}. 《${entities[i].chapterTitle}》'].join('\n') + '\n'),
                 ),
               CheckboxListTile(
-                title: Text('同时删除已下载的文件'),
+                title: Text('同時刪除已下載的檔案'),
                 value: alsoDeleteFile,
                 onChanged: (v) => _setState(() => alsoDeleteFile = v ?? false),
                 visualDensity: VisualDensity(horizontal: -4, vertical: -4),
@@ -358,7 +359,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
             ],
           ),
           actions: [
-            TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+            TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
             TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
           ],
         ),
@@ -393,26 +394,26 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
   Widget build(BuildContext context) {
     return DrawerScaffold(
       appBar: AppBar(
-        title: Text('漫画下载管理'),
+        title: Text('漫畫下載管理'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: false),
         actions: [
           PopupMenuButton(
             child: Builder(
               builder: (c) => AppBarActionButton(
                 icon: Icon(Icons.more_vert),
-                tooltip: '更多选项',
+                tooltip: '更多選項',
                 onPressed: () => c.findAncestorStateOfType<PopupMenuButtonState>()?.showButtonMenu(),
               ),
             ),
             itemBuilder: (_) => [
               PopupMenuItem(
-                child: IconTextMenuItem(Icons.settings, '漫画下载设置'),
+                child: IconTextMenuItem(Icons.settings, '漫畫下載設定'),
                 onTap: () => WidgetsBinding.instance?.addPostFrameCallback(
                   (_) => showDlSettingDialog(context: context),
                 ),
               ),
               PopupMenuItem(
-                child: IconTextMenuItem(Icons.format_list_bulleted, '查看漫画下载列表'),
+                child: IconTextMenuItem(Icons.format_list_bulleted, '檢視漫畫下載列表'),
                 onTap: () => WidgetsBinding.instance?.addPostFrameCallback(
                   (_) => Navigator.of(context).push(
                     CustomPageRoute(
@@ -425,7 +426,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
               PopupMenuItem(
                 child: IconTextMenuItem(
                   _showAllChapters ? Icons.check_box_outlined : Icons.check_box_outline_blank,
-                  '显示所有章节的下载状态',
+                  '顯示所有章節的下載狀態',
                 ),
                 onTap: () => mountedSetState(() => _showAllChapters = !_showAllChapters),
               ),
@@ -433,7 +434,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
                 PopupMenuItem(
                   child: IconTextMenuItem(
                     !_data!.needUpdate ? Icons.update : Icons.update_disabled,
-                    !_data!.needUpdate ? '标记为需要更新数据' : '标记为不需要更新数据',
+                    !_data!.needUpdate ? '標記為需要更新資料' : '標記為不需要更新資料',
                   ),
                   onTap: () async {
                     // 更新数据库、更新数据、发送通知
@@ -462,7 +463,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
           isLoading: _loading,
           errorText: _error,
           isEmpty: _data == null,
-          setting: PlaceholderSetting().copyWithChinese(),
+          setting: PlaceholderSetting().copyWithTraditionalChinese(),
           onRefresh: () => _loadData(),
           childBuilder: (c) => ExtendedNestedScrollView(
             controller: _scrollController,
@@ -489,7 +490,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
                       color: Colors.white,
                       child: ActionRowView.five(
                         action1: ActionItem.simple(
-                          '查看漫画',
+                          '檢視漫畫',
                           MdiIcons.bookOutline,
                           () => Navigator.of(context).push(
                             CustomPageRoute(
@@ -511,7 +512,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
                           ),
                         ),
                         action2: ActionItem.simple(
-                          _onlineMode ? '在线模式' : '离线模式',
+                          _onlineMode ? '線上模式' : '離線模式',
                           _onlineMode ? Icons.travel_explore : Icons.public_off,
                           () async {
                             _onlineMode = !_onlineMode;
@@ -521,24 +522,24 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
                           longPress: () => showDialog(
                             context: context,
                             builder: (c) => AlertDialog(
-                              title: Text('在线模式与离线模式'),
-                              content: Text('从下载列表中阅读章节时，若使用"在线模式"则会通过网络在线获取最新的章节数据，若使用"离线模式"则会使用下载时保存的章节数据。'),
-                              actions: [TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop())],
+                              title: Text('線上模式與離線模式'),
+                              content: Text('從下載列表中閱讀章節時，若使用"線上模式"則會透過網路線上獲取最新的章節資料，若使用"離線模式"則會使用下載時儲存的章節資料。'),
+                              actions: [TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop())],
                             ),
                           ),
                         ),
                         action3: ActionItem.simple(
-                          _invertOrder ? '逆序显示' : '正序显示',
+                          _invertOrder ? '逆序顯示' : '正序顯示',
                           _invertOrder ? MdiIcons.sortDescending : MdiIcons.sortAscending,
                           () => mountedSetState(() => _invertOrder = !_invertOrder),
                         ),
                         action4: ActionItem.simple(
-                          '开始下载',
+                          '開始下載',
                           Icons.play_arrow,
                           () => _startOrPauseManga(start: true),
                         ),
                         action5: ActionItem.simple(
-                          '暂停下载',
+                          '暫停下載',
                           Icons.pause,
                           () => _startOrPauseManga(start: false),
                         ),
@@ -570,7 +571,7 @@ class _DownloadMangaPageState extends State<DownloadMangaPage> with SingleTicker
                             indicatorSize: TabBarIndicatorSize.label,
                             tabs: [
                               const SizedBox(height: 36.0, child: Center(child: Text('已完成'))),
-                              SizedBox(height: 36.0, child: Center(child: Text(!_showAllChapters ? '未完成' : '所有章节'))),
+                              SizedBox(height: 36.0, child: Center(child: Text(!_showAllChapters ? '未完成' : '所有章節'))),
                             ],
                           ),
                         ),

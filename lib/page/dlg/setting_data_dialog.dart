@@ -47,7 +47,7 @@ class _ExportDataSubPageState extends State<ExportDataSubPage> {
     return SettingDialogView(
       children: [
         Text(
-          '提醒：导出的数据可供当前版本或更新版本的APP导入使用，但无法导入至更老版本的APP。',
+          '提醒：匯出的資料可供當前版本或更新版本的APP匯入使用，但無法匯入至更老版本的APP。',
           style: Theme.of(context).textTheme.bodyText1,
         ),
         SizedBox(height: 8),
@@ -115,17 +115,17 @@ Future<void> showExportDataDialog({required BuildContext context}) async {
   var ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text('导出数据'),
+      title: Text('匯出資料'),
       scrollable: true,
       content: ExportDataSubPage(
         onTypesChanged: (t) => allTypes = t,
       ),
       actions: [
         TextButton(
-          child: Text('导出'),
+          child: Text('匯出'),
           onPressed: () {
             if (allTypes.isEmpty) {
-              Fluttertoast.showToast(msg: '没有指定需要导出的数据');
+              Fluttertoast.showToast(msg: '沒有指定需要匯出的資料');
             } else {
               Navigator.of(c).pop(true);
             }
@@ -142,11 +142,11 @@ Future<void> showExportDataDialog({required BuildContext context}) async {
     return;
   }
 
-  await _showFakeProgressDialog(context, '导出数据中...');
+  await _showFakeProgressDialog(context, '匯出資料中...');
   var nameAndCounter = await exportData(allTypes);
   Navigator.of(context).pop(); // dismiss progress dialog
   if (nameAndCounter == null) {
-    Fluttertoast.showToast(msg: '导出数据失败');
+    Fluttertoast.showToast(msg: '匯出資料失敗');
     return;
   }
 
@@ -156,10 +156,10 @@ Future<void> showExportDataDialog({required BuildContext context}) async {
   showDialog(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text('导出数据'),
-      content: Text('数据已导出至 "$name"。\n\n数据内包括：\n$resultString。'),
+      title: Text('匯出資料'),
+      content: Text('資料已匯出至 "$name"。\n\n資料內包括：\n$resultString。'),
       actions: [
-        TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop()),
+        TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop()),
       ],
     ),
   );
@@ -168,7 +168,7 @@ Future<void> showExportDataDialog({required BuildContext context}) async {
 Future<void> showImportDataDialog({required BuildContext context}) async {
   var names = await getImportDataNames();
   if (names.isEmpty) {
-    Fluttertoast.showToast(msg: '目前没有能够导入的数据');
+    Fluttertoast.showToast(msg: '目前沒有能夠匯入的資料');
     return;
   }
 
@@ -177,7 +177,7 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
     context: context,
     builder: (c) => StatefulBuilder(
       builder: (_, _setState) => SimpleDialog(
-        title: Text('导入数据'),
+        title: Text('匯入資料'),
         children: [
           for (var name in names)
             TextDialogOption(
@@ -186,10 +186,10 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
                 var ok = await showDialog<bool>(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: Text('导入数据'),
-                    content: Text('是否导入数据 "$name"，并' + (mergeData ? '与现有数据合并？' : '覆盖现有数据？')),
+                    title: Text('匯入資料'),
+                    content: Text('是否匯入資料 "$name"，並' + (mergeData ? '與現有資料合併？' : '覆蓋現有資料？')),
                     actions: [
-                      TextButton(child: Text('导入'), onPressed: () => Navigator.of(c).pop(true)),
+                      TextButton(child: Text('匯入'), onPressed: () => Navigator.of(c).pop(true)),
                       TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
                     ],
                   ),
@@ -202,10 +202,10 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
                 var ok = await showDialog<bool>(
                   context: context,
                   builder: (c) => AlertDialog(
-                    title: Text('删除数据'),
-                    content: Text('是否删除导入数据 "$name"？'),
+                    title: Text('刪除資料'),
+                    content: Text('是否刪除匯入資料 "$name"？'),
                     actions: [
-                      TextButton(child: Text('删除'), onPressed: () => Navigator.of(c).pop(true)),
+                      TextButton(child: Text('刪除'), onPressed: () => Navigator.of(c).pop(true)),
                       TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
                     ],
                   ),
@@ -215,9 +215,9 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
                   if (ok) {
                     names.remove(name);
                     _setState(() {});
-                    Fluttertoast.showToast(msg: '"$name" 已删除');
+                    Fluttertoast.showToast(msg: '"$name" 已刪除');
                   } else {
-                    Fluttertoast.showToast(msg: '"$name" 删除失败');
+                    Fluttertoast.showToast(msg: '"$name" 刪除失敗');
                   }
                 }
               },
@@ -226,7 +226,7 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
           CheckBoxDialogOption(
             initialValue: mergeData,
             onChanged: (b) => mergeData = b,
-            text: '与现有数据合并',
+            text: '與現有資料合併',
           ),
         ],
       ),
@@ -236,25 +236,25 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
     return;
   }
 
-  await _showFakeProgressDialog(context, '导入数据中...');
+  await _showFakeProgressDialog(context, '匯入資料中...');
   var counter = await importData(name, merge: mergeData);
   Navigator.of(context).pop(); // dismiss progress dialog
   if (counter == null) {
-    Fluttertoast.showToast(msg: '导入数据失败');
+    Fluttertoast.showToast(msg: '匯入資料失敗');
     return;
   }
 
   if (counter.isEmpty) {
-    Fluttertoast.showToast(msg: '"$name" 内不包括数据');
+    Fluttertoast.showToast(msg: '"$name" 內不包括資料');
   } else {
     var resultString = counter.formatToString(includeZero: false, includeTypes: ExportDataType.values);
     showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('导入数据'),
-        content: Text('数据 "$name" 已导入。\n\n数据内包括：$resultString。'),
+        title: Text('匯入資料'),
+        content: Text('資料 "$name" 已匯入。\n\n資料內包括：$resultString。'),
         actions: [
-          TextButton(child: Text('确定'), onPressed: () => Navigator.of(c).pop()),
+          TextButton(child: Text('確定'), onPressed: () => Navigator.of(c).pop()),
         ],
       ),
     );
@@ -262,19 +262,19 @@ Future<void> showImportDataDialog({required BuildContext context}) async {
 }
 
 Future<void> showClearCacheDialog({required BuildContext context}) async {
-  await _showFakeProgressDialog(context, '检查图像缓存中...');
+  await _showFakeProgressDialog(context, '檢查影象快取中...');
   var cachedBytes = await getDefaultCacheManagerDirectoryBytes();
   Navigator.of(context).pop(); // dismiss progress dialog
   if (cachedBytes < 2048) {
-    Fluttertoast.showToast(msg: '当前不存在图像缓存。'); // <2KB
+    Fluttertoast.showToast(msg: '當前不存在影象快取。'); // <2KB
     return;
   }
 
   var ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text('清除图像缓存'),
-      content: Text('当前图像缓存共占用 ${filesize(cachedBytes)} 空间，是否清除？\n\n注意：该操作仅清除图像缓存，不会对阅读历史、搜索历史等数据造成影响。'),
+      title: Text('清除影象快取'),
+      content: Text('當前影象快取共佔用 ${filesize(cachedBytes)} 空間，是否清除？\n\n注意：該操作僅清除影象快取，不會對閱讀歷史、搜尋歷史等資料造成影響。'),
       actions: [
         TextButton(child: Text('清除'), onPressed: () => Navigator.of(c).pop(true)),
         TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
@@ -285,18 +285,18 @@ Future<void> showClearCacheDialog({required BuildContext context}) async {
     return;
   }
 
-  await _showFakeProgressDialog(context, '清除图像缓存...');
+  await _showFakeProgressDialog(context, '清除影象快取...');
   await DefaultCacheManager().store.emptyCache();
   Navigator.of(context).pop(); // dismiss progress dialog
-  Fluttertoast.showToast(msg: '已清除所有图像缓存');
+  Fluttertoast.showToast(msg: '已清除所有影象快取');
 }
 
 Future<void> showClearUnusedDlDialog({required BuildContext context}) async {
   var ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text('清理无用的下载文件'),
-      content: Text('是否清理下载目录中不需要的文件？\n\n注意：该操作仅删除不下载任务中的漫画和章节文件，不会对下载目录中的其他文件造成影响。'),
+      title: Text('清理無用的下載檔案'),
+      content: Text('是否清理下載目錄中不需要的檔案？\n\n注意：該操作僅刪除不下載任務中的漫畫和章節檔案，不會對下載目錄中的其他檔案造成影響。'),
       actions: [
         TextButton(child: Text('清理'), onPressed: () => Navigator.of(c).pop(true)),
         TextButton(child: Text('取消'), onPressed: () => Navigator.of(c).pop(false)),
@@ -307,17 +307,17 @@ Future<void> showClearUnusedDlDialog({required BuildContext context}) async {
     return;
   }
 
-  await _showFakeProgressDialog(context, '清除图像缓存...');
+  await _showFakeProgressDialog(context, '清除影象快取...');
   var result = await deleteUnusedFilesInDownloadDirectory();
   Navigator.of(context).pop(); // dismiss progress dialog
 
   var successChapters = result.item1, failedChapters = result.item2, allChecked = result.item3;
   if (!allChecked) {
-    Fluttertoast.showToast(msg: '清理文件时出错，已清理 $successChapters 个章节，剩余部分章节未检查');
+    Fluttertoast.showToast(msg: '清理檔案時出錯，已清理 $successChapters 個章節，剩餘部分章節未檢查');
   } else if (failedChapters == 0) {
-    Fluttertoast.showToast(msg: '已成功清理 $successChapters 个章节');
+    Fluttertoast.showToast(msg: '已成功清理 $successChapters 個章節');
   } else {
-    Fluttertoast.showToast(msg: '已清理 $successChapters 个章节，有 $failedChapters 个章节清理失败');
+    Fluttertoast.showToast(msg: '已清理 $successChapters 個章節，有 $failedChapters 個章節清理失敗');
   }
 }
 

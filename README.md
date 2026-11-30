@@ -1,5 +1,7 @@
 # Manga
 
+[下載繁體中文版 Android 安裝檔（1.3.2）](https://github.com/MatthewHo101/Manga1/raw/refs/heads/main/downloads/Manga-1.3.2.apk)
+
 An account-free Android manga reader based on AoiHosizora's Manhuagui Flutter client. The bookshelf, favorites, reading history, and downloaded chapters are stored on the device. Search, rankings, and chapter images use the upstream public API. If it returns incomplete series details, the reader loads the chapter links displayed on the public Manhuagui series page.
 
 The app installs alongside the upstream reader under the package name `com.matthewho101.manga`. Each installation has its own library.

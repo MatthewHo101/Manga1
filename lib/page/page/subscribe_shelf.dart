@@ -1,3 +1,4 @@
+import 'package:manhuagui_flutter/traditional_chinese.dart';
 import 'package:manhuagui_flutter/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_ahlib/flutter_ahlib.dart';
@@ -54,7 +55,7 @@ class _ShelfSubPageState extends State<ShelfSubPage> with AutomaticKeepAliveClie
 
   Future<PagedList<ShelfCache>> _getData({required int page}) async {
     final entries = await ShelfCacheDao.getShelfCaches(username: LOCAL_LIBRARY, page: page);
-    if (entries == null) throw StateError('无法读取本地书架');
+    if (entries == null) throw StateError('無法讀取本地書架');
     _total = await ShelfCacheDao.getShelfCacheCount(username: LOCAL_LIBRARY) ?? entries.length;
     if (mounted) setState(() {});
     return PagedList(list: entries, next: entries.length < 20 ? 0 : page + 1);
@@ -97,7 +98,7 @@ class _ShelfSubPageState extends State<ShelfSubPage> with AutomaticKeepAliveClie
           interactiveScrollbar: true,
           scrollbarMainAxisMargin: 2,
           scrollbarCrossAxisMargin: 2,
-          placeholderSetting: PlaceholderSetting().copyWithChinese(),
+          placeholderSetting: PlaceholderSetting().copyWithTraditionalChinese(),
           onPlaceholderStateChanged: (_, __) => _fabController.hide(),
           refreshFirst: true /* <<< refresh first */,
           clearWhenRefresh: false,
@@ -125,7 +126,7 @@ class _ShelfSubPageState extends State<ShelfSubPage> with AutomaticKeepAliveClie
           outerTopWidgets: [
             ListHintView.textWidget(
               padding: EdgeInsets.fromLTRB(10, 5, 10 - 3, 5), // for popup btn
-              leftText: '本地书架',
+              leftText: '本地書架',
               rightWidget: Text('共 $_total 部'),
             ),
           ],

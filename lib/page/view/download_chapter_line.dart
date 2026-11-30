@@ -101,31 +101,31 @@ class DownloadChapterLineView extends StatelessWidget {
     void Function() onIconPressed;
     switch (progress.status) {
       case DownloadChapterLineStatus.waiting: // use successXXX
-        subTitle = '$successProgressText (等待下载中)';
+        subTitle = '$successProgressText (等待下載中)';
         progressValue = successProgressValue;
         icon = Icons.pause;
         onIconPressed = onPauseIconPressed;
         break;
       case DownloadChapterLineStatus.preparing: // use successXXX
-        subTitle = '$successProgressText (正在获取章节信息)';
+        subTitle = '$successProgressText (正在獲取章節資訊)';
         progressValue = null;
         icon = Icons.pause;
         onIconPressed = onPauseIconPressed;
         break;
       case DownloadChapterLineStatus.downloading: // use triedXXX
-        subTitle = '下载中，$triedProgressText';
+        subTitle = '下載中，$triedProgressText';
         progressValue = triedProgressValue;
         icon = Icons.pause;
         onIconPressed = onPauseIconPressed;
         break;
       case DownloadChapterLineStatus.pausing: // use triedXXX
-        subTitle = '$triedProgressText (暂停中)';
+        subTitle = '$triedProgressText (暫停中)';
         progressValue = null;
         icon = Icons.block;
         onIconPressed = () {};
         break;
       case DownloadChapterLineStatus.paused: // use successXXX
-        subTitle = '$successProgressText (${progress.unfinishedPageCount} 页未完成)';
+        subTitle = '$successProgressText (${progress.unfinishedPageCount} 頁未完成)';
         progressValue = successProgressValue;
         icon = Icons.play_arrow;
         onIconPressed = onStartIconPressed;
@@ -137,13 +137,13 @@ class DownloadChapterLineView extends StatelessWidget {
         onIconPressed = onStartIconPressed;
         break;
       case DownloadChapterLineStatus.nupdate: // use successXXX
-        subTitle = '已完成 (需要更新数据)';
+        subTitle = '已完成 (需要更新資料)';
         progressValue = successProgressValue;
         icon = Icons.update;
         onIconPressed = onStartIconPressed;
         break;
       case DownloadChapterLineStatus.failed: // use successXXX
-        subTitle = '$successProgressText (${progress.unfinishedPageCount} 页未完成)';
+        subTitle = '$successProgressText (${progress.unfinishedPageCount} 頁未完成)';
         progressValue = successProgressValue;
         icon = Icons.priority_high;
         onIconPressed = onStartIconPressed;

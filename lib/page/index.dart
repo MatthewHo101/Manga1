@@ -22,9 +22,9 @@ class _IndexPageState extends State<IndexPage> with SingleTickerProviderStateMix
   final _physicsController = CustomScrollPhysicsController();
   late final _actions = List.generate(3, (_) => ActionController());
   late final _tabs = [
-    Tuple3('首页', Icons.home, HomeSubPage(action: _actions[0])),
-    Tuple3('分类', Icons.category, CategorySubPage(action: _actions[1])),
-    Tuple3('订阅', Icons.loyalty, SubscribeSubPage(action: _actions[2])),
+    Tuple3('首頁', Icons.home, HomeSubPage(action: _actions[0])),
+    Tuple3('分類', Icons.category, CategorySubPage(action: _actions[1])),
+    Tuple3('訂閱', Icons.loyalty, SubscribeSubPage(action: _actions[2])),
   ];
   final _cancelHandlers = <VoidCallback>[];
 

@@ -70,14 +70,14 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
     return SettingDialogView(
       children: [
         SettingComboBoxView<TimeoutBehavior>(
-          title: '网络请求超时时间',
-          hint: '当前设置对应的网络连接、发送请求、获取响应的超时时间为：' + //
+          title: '網路請求超時時間',
+          hint: '當前設定對應的網路連線、傳送請求、獲取響應的超時時間為：' + //
               (_timeoutBehavior.determineValue(
                     normal: [CONNECT_TIMEOUT, SEND_TIMEOUT, RECEIVE_TIMEOUT],
                     long: [CONNECT_LTIMEOUT, SEND_LTIMEOUT, RECEIVE_LTIMEOUT],
                     longLong: [CONNECT_LLTIMEOUT, SEND_LLTIMEOUT, RECEIVE_LLTIMEOUT],
                   )?.let((l) => '${l[0] / 1000}s + ${l[1] / 1000}s + ${l[2] / 1000}s') ??
-                  '无超时时间设置'),
+                  '無超時時間設定'),
           width: 75,
           value: _timeoutBehavior,
           values: const [TimeoutBehavior.normal, TimeoutBehavior.long, TimeoutBehavior.longLong, TimeoutBehavior.disable],
@@ -89,14 +89,14 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
           },
         ),
         SettingComboBoxView<TimeoutBehavior>(
-          title: '漫画下载超时时间',
-          hint: '当前设置对应的漫画下载超时时间为：' + //
+          title: '漫畫下載超時時間',
+          hint: '當前設定對應的漫畫下載超時時間為：' + //
               (_dlTimeoutBehavior.determineValue(
                     normal: [DOWNLOAD_HEAD_TIMEOUT, DOWNLOAD_IMAGE_TIMEOUT],
                     long: [DOWNLOAD_HEAD_LTIMEOUT, DOWNLOAD_IMAGE_LTIMEOUT],
                     longLong: [DOWNLOAD_HEAD_LLTIMEOUT, DOWNLOAD_IMAGE_LLTIMEOUT],
                   )?.let((l) => '${l[0] / 1000}s + ${l[1] / 1000}s') ??
-                  '无超时时间设置'),
+                  '無超時時間設定'),
           width: 75,
           value: _dlTimeoutBehavior,
           values: const [TimeoutBehavior.normal, TimeoutBehavior.long, TimeoutBehavior.longLong, TimeoutBehavior.disable],
@@ -108,8 +108,8 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
           },
         ),
         SettingComboBoxView<TimeoutBehavior>(
-          title: '图片浏览超时时间',
-          hint: '当前设置对应的图片浏览 (即浏览章节页面) 超时时间为：' + //
+          title: '圖片瀏覽超時時間',
+          hint: '當前設定對應的圖片瀏覽 (即瀏覽章節頁面) 超時時間為：' + //
               (_imgTimeoutBehavior
                       .determineValue(
                         normal: GALLERY_IMAGE_TIMEOUT,
@@ -117,7 +117,7 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
                         longLong: GALLERY_IMAGE_LLTIMEOUT,
                       )
                       ?.let((l) => '${l / 1000}s') ??
-                  '无超时时间设置'),
+                  '無超時時間設定'),
           width: 75,
           value: _imgTimeoutBehavior,
           values: const [TimeoutBehavior.normal, TimeoutBehavior.long, TimeoutBehavior.longLong, TimeoutBehavior.disable],
@@ -129,8 +129,8 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '记录调试日志',
-          hint: '启用该选项会在出现网络异常等错误时记录日志，可在【设置-查看调试日志】查看，目前应用最多仅保留 $LOG_CONSOLE_BUFFER 条调试日志。',
+          title: '記錄除錯日誌',
+          hint: '啟用該選項會在出現網路異常等錯誤時記錄日誌，可在【設定-檢視除錯日誌】檢視，目前應用最多僅保留 $LOG_CONSOLE_BUFFER 條除錯日誌。',
           value: _enableLogger,
           onChanged: (b) {
             _enableLogger = b;
@@ -139,9 +139,9 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '使用更详细的错误信息',
-          hint: '该选项所指的更详细的错误信息包括 "未格式化的异常信息" 以及 "出错的源代码信息"。\n\n'
-              '此外，一些 "服务器错误" 会附带错误细节，可以在调试日志中的 "WrapError" 块内查看。',
+          title: '使用更詳細的錯誤資訊',
+          hint: '該選項所指的更詳細的錯誤資訊包括 "未格式化的異常資訊" 以及 "出錯的原始碼資訊"。\n\n'
+              '此外，一些 "伺服器錯誤" 會附帶錯誤細節，可以在除錯日誌中的 "WrapError" 塊內檢視。',
           value: _showDebugErrorMsg,
           onChanged: (b) {
             _showDebugErrorMsg = b;
@@ -150,8 +150,8 @@ class _OtherSettingSubPageState extends State<OtherSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '使用原生的分享菜单',
-          hint: '该选项仅针对第三方安卓ROM。由于部分安卓系统不支持手动启用或禁用原生的分享菜单，所以该选项在一些系统中可能不起作用。',
+          title: '使用原生的分享選單',
+          hint: '該選項僅針對第三方安卓ROM。由於部分安卓系統不支援手動啟用或禁用原生的分享選單，所以該選項在一些系統中可能不起作用。',
           value: _useNativeShareSheet,
           onChanged: (b) {
             _useNativeShareSheet = b;
@@ -172,7 +172,7 @@ Future<bool> showOtherSettingDialog({required BuildContext context}) async {
     builder: (c) => AlertDialog(
       title: IconText(
         icon: Icon(MdiIcons.cogs, size: 26),
-        text: Text('其他设置'),
+        text: Text('其他設定'),
         space: 12,
       ),
       scrollable: true,
@@ -184,14 +184,14 @@ Future<bool> showOtherSettingDialog({required BuildContext context}) async {
       actionsAlignment: MainAxisAlignment.spaceBetween,
       actions: [
         TextButton(
-          child: Text('恢复默认'),
+          child: Text('恢復預設'),
           onPressed: () => action.invoke(),
         ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () async {
                 AppSetting.instance.update(other: setting, alsoFireEvent: true);
                 await AppSettingPrefs.saveOtherSetting();

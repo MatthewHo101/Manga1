@@ -37,17 +37,17 @@ class _SepHistoryPageState extends State<SepHistoryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('阅读历史'),
+        title: Text('閱讀歷史'),
         leading: AppBarActionButton.leading(context: context, allowDrawerButton: true),
         actions: [
           AppBarActionButton(
             icon: Icon(Icons.delete),
-            tooltip: '清空阅读历史',
+            tooltip: '清空閱讀歷史',
             onPressed: () => _action.invoke('clear'),
           ),
           AppBarActionButton(
             icon: Icon(Icons.search),
-            tooltip: '搜索漫画',
+            tooltip: '搜尋漫畫',
             onPressed: () => Navigator.of(context).push(
               CustomPageRoute(
                 context: context,

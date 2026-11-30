@@ -113,7 +113,7 @@ class _DlUnfinishedSubPageState extends State<DlUnfinishedSubPage> with Automati
                     padding: EdgeInsets.symmetric(vertical: 15, horizontal: 15),
                     child: Center(
                       child: Text(
-                        '暂无章节',
+                        '暫無章節',
                         style: Theme.of(context).textTheme.subtitle1,
                       ),
                     ),
@@ -169,7 +169,7 @@ class _DlUnfinishedSubPageState extends State<DlUnfinishedSubPage> with Automati
           fabForMultiSelection: [
             MultiSelectionFabOption(
               child: Icon(Icons.more_horiz),
-              tooltip: '查看更多选项',
+              tooltip: '檢視更多選項',
               show: _msController.selectedItems.length == 1,
               onPressed: () => chapters.where((el) => el.chapterId == _msController.selectedItems.first.value).firstOrNull?.let((chapter) {
                 _msController.exitMultiSelectionMode();
@@ -178,7 +178,7 @@ class _DlUnfinishedSubPageState extends State<DlUnfinishedSubPage> with Automati
             ),
             MultiSelectionFabOption(
               child: Icon(Icons.delete),
-              tooltip: '删除下载章节',
+              tooltip: '刪除下載章節',
               onPressed: () => widget.toDeleteChapters.call(chapterIds: _msController.selectedItems.map((k) => k.value).toList()),
             ),
           ],

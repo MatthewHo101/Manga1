@@ -150,7 +150,7 @@ class DownloadBlockView extends StatelessWidget {
                 context: context,
                 builder: (c) => ImageViewerPage(
                   url: imageUrl,
-                  title: '漫画封面',
+                  title: '漫畫封面',
                 ),
               ),
             ),

@@ -2,16 +2,16 @@
 
 // app metadata
 const APP_NAME = 'Manhuagui';
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.3.2';
 const APP_LEGALESE = 'Copyright © 2020-2023 AoiHosizora';
 const APP_DESCRIPTION = //
-    '第三方漫画柜 ($WEB_HOMEPAGE_URL) 安卓客户端，使用 Flutter 开发，当前版本为 $APP_VERSION。\n'
+    '第三方漫畫櫃 ($WEB_HOMEPAGE_URL) 安卓客戶端，使用 Flutter 開發，當前版本為 $APP_VERSION。\n'
     '\n'
-    '开发者: GitHub @Aoi-hosizora (青いほしぞら) <aoihosizora@hotmail.com>\n'
+    '開發者: GitHub @Aoi-hosizora (青いほしぞら) <aoihosizora@hotmail.com>\n'
     '\n'
-    '本应用仅供学习使用，客户端和服务端代码完全开源，仅供非商业用途。\n'
+    '本應用僅供學習使用，客戶端和服務端程式碼完全開源，僅供非商業用途。\n'
     '\n'
-    '本应用与漫画柜内容提供方无任何关系，若有问题，请发邮件或 Issue 联系。';
+    '本應用與漫畫櫃內容提供方無任何關係，若有問題，請發郵件或 Issue 聯絡。';
 
 // data and related
 const ASSETS_PREFIX = 'lib/assets/';
@@ -19,8 +19,8 @@ const ASSETS_PREFIX = 'lib/assets/';
 const LOCAL_LIBRARY = '';
 const DB_NAME = 'db_manhuagui';
 const DL_NTFC_ID = 'com.aoihosizora.manhuagui:download';
-const DL_NTFC_NAME = '漫画下载通知';
-const DL_NTFC_DESCRIPTION = '显示当前的漫画下载进度';
+const DL_NTFC_NAME = '漫畫下載通知';
+const DL_NTFC_DESCRIPTION = '顯示當前的漫畫下載進度';
 const LOG_CONSOLE_BUFFER = 200;
 
 // network timeout
@@ -55,6 +55,6 @@ const DEFAULT_AUTHOR_COVER_URL = 'https://cf.hamreus.com/zpic/none.jpg';
 
 // website urls
 const WEB_HOMEPAGE_URL = 'https://www.manhuagui.com/';
-const SOURCE_CODE_URL = 'https://github.com/MatthewHo101/Manga';
-const FEEDBACK_URL = 'https://github.com/MatthewHo101/Manga/issues';
-const RELEASE_URL = 'https://github.com/MatthewHo101/Manga/releases';
+const SOURCE_CODE_URL = 'https://github.com/MatthewHo101/Manga1';
+const FEEDBACK_URL = 'https://github.com/MatthewHo101/Manga1/issues';
+const RELEASE_URL = 'https://github.com/MatthewHo101/Manga1/releases';

@@ -76,10 +76,10 @@ class _DlSettingSubPageState extends State<DlSettingSubPage> {
     return SettingDialogView(
       children: [
         SettingComboBoxView<bool>(
-          title: '漫画章节下载顺序',
+          title: '漫畫章節下載順序',
           value: _invertDownloadOrder,
           values: const [false, true],
-          textBuilder: (s) => !s ? '正序 (旧到新)' : '逆序 (新到旧)',
+          textBuilder: (s) => !s ? '正序 (舊到新)' : '逆序 (新到舊)',
           onChanged: (c) {
             _invertDownloadOrder = c;
             widget.onSettingChanged.call(_newestSetting);
@@ -87,7 +87,7 @@ class _DlSettingSubPageState extends State<DlSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '默认删除已下载的文件',
+          title: '預設刪除已下載的檔案',
           value: _defaultToDeleteFiles,
           onChanged: (b) {
             _defaultToDeleteFiles = b;
@@ -96,12 +96,12 @@ class _DlSettingSubPageState extends State<DlSettingSubPage> {
           },
         ),
         SettingComboBoxView<int>(
-          title: '同时下载的页面数量',
-          hint: '本应用为第三方漫画柜客户端，请不要同时下载过多页面，避免因短时间内的频繁访问而导致当前IP被漫画柜封禁。',
+          title: '同時下載的頁面數量',
+          hint: '本應用為第三方漫畫櫃客戶端，請不要同時下載過多頁面，避免因短時間內的頻繁訪問而導致當前IP被漫畫櫃封禁。',
           width: 75,
           value: _downloadPagesTogether.clamp(1, 6),
           values: const [1, 2, 3, 4, 5, 6],
-          textBuilder: (s) => '$s页',
+          textBuilder: (s) => '$s頁',
           onChanged: (c) {
             _downloadPagesTogether = c.clamp(1, 6);
             widget.onSettingChanged.call(_newestSetting);
@@ -109,8 +109,8 @@ class _DlSettingSubPageState extends State<DlSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '默认以在线模式阅读',
-          hint: '从下载列表中阅读章节时，若使用"在线模式"则会通过网络在线获取最新的章节数据，若使用"离线模式"则会使用下载时保存的章节数据。',
+          title: '預設以線上模式閱讀',
+          hint: '從下載列表中閱讀章節時，若使用"線上模式"則會透過網路線上獲取最新的章節資料，若使用"離線模式"則會使用下載時儲存的章節資料。',
           value: _defaultToOnlineMode,
           onChanged: (b) {
             _defaultToOnlineMode = b;
@@ -119,8 +119,8 @@ class _DlSettingSubPageState extends State<DlSettingSubPage> {
           },
         ),
         SettingSwitcherView(
-          title: '在线阅读载入已下载页面',
-          hint: '处于在线模式阅读已下载的章节时，部分安卓系统可能会因没有文件访问权限而出现无法阅读漫画的问题。\n\n若存在该问题，请将此选项关闭，从而在阅读漫画时禁止载入已下载的页面文件。',
+          title: '線上閱讀載入已下載頁面',
+          hint: '處於線上模式閱讀已下載的章節時，部分安卓系統可能會因沒有檔案訪問許可權而出現無法閱讀漫畫的問題。\n\n若存在該問題，請將此選項關閉，從而在閱讀漫畫時禁止載入已下載的頁面檔案。',
           value: _usingDownloadedPage,
           onChanged: (b) {
             _usingDownloadedPage = b;
@@ -129,28 +129,28 @@ class _DlSettingSubPageState extends State<DlSettingSubPage> {
           },
         ),
         SettingButtonView(
-          title: '漫画下载存储路径',
+          title: '漫畫下載儲存路徑',
           hint: _lowerThanAndroidR == null || _lowerThanAndroidR == true
               ? null //
-              : '当前设备搭载着 Android 11 或以上版本的系统。\n\n由于 Android 系统限制，漫画将被下载至应用私有沙盒存储中。若需要在卸载本应用时保留已下载的漫画，请选择保留本应用的数据。',
-          buttonChild: Text('查看'),
+              : '當前裝置搭載著 Android 11 或以上版本的系統。\n\n由於 Android 系統限制，漫畫將被下載至應用私有沙盒儲存中。若需要在解除安裝本應用時保留已下載的漫畫，請選擇保留本應用的資料。',
+          buttonChild: Text('檢視'),
           onPressed: () async {
             var directoryPath = await getDownloadedMangaDirectoryPath();
             if (directoryPath == null) {
-              Fluttertoast.showToast(msg: '无法打开漫画下载的存储路径');
+              Fluttertoast.showToast(msg: '無法開啟漫畫下載的儲存路徑');
             } else {
               showDialog(
                 context: context,
                 builder: (c) => AlertDialog(
-                  title: Text('漫画下载存储路径'),
+                  title: Text('漫畫下載儲存路徑'),
                   content: SelectableText(directoryPath),
                   actions: [
                     TextButton(
-                      child: Text('复制'),
+                      child: Text('複製'),
                       onPressed: () => copyText(directoryPath, showToast: true),
                     ),
                     TextButton(
-                      child: Text('关闭'),
+                      child: Text('關閉'),
                       onPressed: () => Navigator.of(c).pop(),
                     ),
                   ],
@@ -172,7 +172,7 @@ Future<bool> showDlSettingDialog({required BuildContext context}) async {
     builder: (c) => AlertDialog(
       title: IconText(
         icon: Icon(CustomIcons.download_cog, size: 26),
-        text: Text('漫画下载设置'),
+        text: Text('漫畫下載設定'),
         space: 12,
       ),
       scrollable: true,
@@ -184,14 +184,14 @@ Future<bool> showDlSettingDialog({required BuildContext context}) async {
       actionsAlignment: MainAxisAlignment.spaceBetween,
       actions: [
         TextButton(
-          child: Text('恢复默认'),
+          child: Text('恢復預設'),
           onPressed: () => action.invoke(),
         ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextButton(
-              child: Text('确定'),
+              child: Text('確定'),
               onPressed: () async {
                 AppSetting.instance.update(dl: setting, alsoFireEvent: true);
                 await AppSettingPrefs.saveDlSetting();
